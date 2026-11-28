@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Legal Project By Alusindo</title>
+    <title>Legal Kontraktor | Premium Project Legal Solutions</title>
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,9 +47,7 @@
             text-transform: uppercase; letter-spacing: 2px; transition: all 0.4s ease;
             box-shadow: 0 4px 20px rgba(212, 175, 55, 0.2); border: 1px solid #D4AF37; cursor: pointer; position: relative; overflow: hidden;
         }
-        .btn-gold::after { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transition: all 0.5s ease; }
         .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4); color: #000; }
-        .btn-gold:hover::after { left: 100%; }
 
         .btn-outline-gold {
             display: inline-block; background: transparent; color: var(--gold-primary); padding: 14px 35px;
@@ -64,89 +62,130 @@
         .logo { color: var(--text-light); font-size: 1.2rem; }
         .logo span { color: var(--gold-primary); }
 
-        /* --- HERO SECTION --- */
-        .hero { padding: 100px 0 80px; text-align: center; position: relative; border-bottom: 1px solid var(--border-gold); }
-        .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('https://www.transparenttextures.com/patterns/stardust.png'); opacity: 0.3; pointer-events: none; }
-        .hero-badge { display: inline-block; color: var(--gold-primary); font-size: 0.75rem; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 25px; border-bottom: 1px solid var(--gold-primary); padding-bottom: 5px; }
+        /* =========================================
+           PERBAIKAN HERO SECTION (GRID SYSTEM)
+           ========================================= */
+        .hero {
+            padding: 80px 0 100px;
+            position: relative;
+            border-bottom: 1px solid var(--border-gold);
+            display: flex;
+            align-items: center;
+            min-height: 80vh;
+        }
+        .hero::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3; pointer-events: none;
+        }
+        
+        /* Grid untuk membagi kiri (teks) dan kanan (gambar) di Desktop */
+        .hero-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* 2 kolom sama besar */
+            gap: 50px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text { text-align: left; }
+        
+        .hero-badge {
+            display: inline-block; color: var(--gold-primary); font-size: 0.75rem; letter-spacing: 3px;
+            text-transform: uppercase; margin-bottom: 25px; border-bottom: 1px solid var(--gold-primary); padding-bottom: 5px;
+        }
+        
         .hero h1 { font-size: 2.8rem; margin-bottom: 25px; line-height: 1.3; color: var(--text-light); }
         .hero h1 span { color: var(--gold-primary); background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero p { font-size: 1.1rem; max-width: 800px; margin: 0 auto 45px; color: var(--text-muted); font-weight: 300; }
-        
-        .hero-image-wrapper { margin-top: 40px; position: relative; display: inline-block; }
-        .hero-image { max-width: 100%; width: 800px; border-radius: 10px; border: 2px solid var(--gold-dark); box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(212, 175, 55, 0.2); transition: transform 0.4s ease; }
-        .hero-image:hover { transform: scale(1.02); }
+        .hero p { font-size: 1rem; margin-bottom: 35px; color: var(--text-muted); font-weight: 300; }
 
-        /* --- SECTION TITLES --- */
+        /* Gambar di Kanan */
+        .hero-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: flex-end; /* Gambar merapat ke kanan */
+        }
+        
+        .hero-image {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 10px;
+            border: 2px solid var(--gold-dark);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(212, 175, 55, 0.15);
+            transition: transform 0.4s ease;
+        }
+        .hero-image:hover { transform: translateY(-5px) scale(1.02); }
+
+
+        /* =========================================
+           RESPONSIVE (TAMPILAN HP)
+           ========================================= */
+        @media (max-width: 900px) {
+            .hero {
+                padding: 60px 0 80px;
+                text-align: center;
+            }
+            /* Ubah grid menjadi 1 kolom agar gambar turun ke bawah */
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .hero-text { text-align: center; }
+            .hero-image-wrapper { justify-content: center; }
+            .hero h1 { font-size: 1.8rem; }
+            .hero p { font-size: 0.95rem; }
+            .hero-image { max-width: 100%; }
+        }
+
+        /* CSS Untuk Section Lainnya (Tetap sama) */
         .section-title { text-align: center; font-size: 2rem; margin-bottom: 20px; color: var(--text-light); line-height: 1.4; }
         .section-title span { color: var(--gold-primary); }
         .section-divider { width: 80px; height: 2px; background: var(--gold-gradient); margin: 0 auto 50px; }
-
-        /* --- PAIN POINTS (DENGAN GAMBAR) --- */
+        
         .pain-points { padding: 100px 0; background-color: var(--bg-panel); }
         .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .luxury-card { background: var(--bg-panel-light); border: 1px solid #2a2a2a; position: relative; transition: all 0.4s ease; overflow: hidden; display: flex; flex-direction: column; }
-        .luxury-card::before { content: ''; position: absolute; top: 0; left: 0; width: 2px; height: 0; background: var(--gold-primary); transition: height 0.4s ease; z-index: 2; }
-        .luxury-card:hover { border-color: var(--border-gold); box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform: translateY(-5px); }
-        .luxury-card:hover::before { height: 100%; }
-        
-        /* Gambar di dalam Card */
-        .card-image { width: 100%; height: 180px; object-fit: cover; border-bottom: 1px solid #2a2a2a; filter: grayscale(30%) brightness(0.8); transition: filter 0.4s ease; }
-        .luxury-card:hover .card-image { filter: grayscale(0%) brightness(1); }
-        .card-content { padding: 30px; flex-grow: 1; }
-        
+        .luxury-card { background: var(--bg-panel-light); border: 1px solid #2a2a2a; position: relative; overflow: hidden; }
+        .card-image { width: 100%; height: 180px; object-fit: cover; border-bottom: 1px solid #2a2a2a; filter: grayscale(30%) brightness(0.8); }
+        .card-content { padding: 30px; }
         .luxury-card i { font-size: 1.8rem; color: var(--gold-primary); margin-bottom: 20px; }
         .luxury-card h3 { font-size: 1rem; margin-bottom: 15px; color: var(--gold-light); line-height: 1.5; }
         .luxury-card p { color: var(--text-muted); font-size: 0.95rem; }
 
-        /* --- ISI PAKET --- */
         .paket-section { padding: 100px 0; background-color: var(--bg-dark); border-top: 1px solid var(--border-gold); border-bottom: 1px solid var(--border-gold); }
-        .paket-preview-image { display: block; max-width: 100%; width: 900px; margin: 0 auto 50px; border-radius: 8px; border: 1px solid var(--border-gold); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .paket-preview-image { display: block; max-width: 100%; width: 900px; margin: 0 auto 50px; border-radius: 8px; border: 1px solid var(--border-gold); }
         .grid-paket { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
         .paket-box { background: linear-gradient(180deg, #141414 0%, #0a0a0a 100%); padding: 30px; border: 1px solid #2a2a2a; border-top: 3px solid var(--gold-primary); }
-        .paket-box h3 { font-size: 0.85rem; margin-bottom: 20px; color: var(--gold-primary); text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #2a2a2a; padding-bottom: 15px; line-height: 1.5; }
+        .paket-box h3 { font-size: 0.85rem; margin-bottom: 20px; color: var(--gold-primary); text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #2a2a2a; padding-bottom: 15px; }
         .paket-box ul { list-style: none; }
-        .paket-box ul li { margin-bottom: 12px; font-size: 0.9rem; display: flex; align-items: flex-start; gap: 12px; color: var(--text-muted); font-family: 'Montserrat', sans-serif; }
+        .paket-box ul li { margin-bottom: 12px; font-size: 0.9rem; display: flex; align-items: flex-start; gap: 12px; color: var(--text-muted); }
         .paket-box ul li i { color: var(--gold-primary); margin-top: 3px; }
 
-        /* --- BENEFIT (DENGAN GAMBAR JABAT TANGAN) --- */
         .benefit { padding: 100px 0; background-color: var(--bg-panel); }
         .benefit-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
-        .benefit-image-wrapper { position: relative; border: 2px solid var(--gold-dark); border-radius: 5px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.6); }
-        .benefit-image { width: 100%; display: block; filter: brightness(0.8) contrast(1.1); transition: transform 0.5s ease; }
-        .benefit-image-wrapper:hover .benefit-image { transform: scale(1.05); }
-        
+        .benefit-image-wrapper { border: 2px solid var(--gold-dark); border-radius: 5px; overflow: hidden; }
+        .benefit-image { width: 100%; display: block; }
         .grid-benefit { display: grid; grid-template-columns: 1fr; gap: 30px; }
         .benefit-item { display: flex; gap: 20px; align-items: flex-start; }
         .benefit-icon { font-size: 1.2rem; color: var(--gold-primary); background: rgba(212, 175, 55, 0.1); padding: 15px; border: 1px solid var(--border-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; min-width: 50px; min-height: 50px; }
-        .benefit-item h4 { font-size: 0.95rem; margin-bottom: 5px; color: var(--text-light); line-height: 1.5; }
+        .benefit-item h4 { font-size: 0.95rem; margin-bottom: 5px; color: var(--text-light); }
         .benefit-item p { color: var(--text-muted); font-size: 0.9rem; }
 
-        /* --- CTA PENUTUP --- */
-        .cta-penutup { padding: 100px 0; background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%); text-align: center; position: relative; border-top: 1px solid var(--gold-dark); }
-        .cta-penutup::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 100%; background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 70%); pointer-events: none; }
-        .cta-penutup h2 { font-size: 2rem; margin-bottom: 20px; color: var(--gold-light); line-height: 1.4; }
+        .cta-penutup { padding: 100px 0; background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%); text-align: center; border-top: 1px solid var(--gold-dark); }
+        .cta-penutup h2 { font-size: 2rem; margin-bottom: 20px; color: var(--gold-light); }
         .cta-penutup p { font-size: 1.1rem; margin-bottom: 40px; color: var(--text-muted); font-weight: 300; }
 
-        /* --- FOOTER --- */
-        footer { background-color: #050505; color: #666; text-align: center; padding: 40px 0; font-size: 0.85rem; border-top: 1px solid #1a1a1a; letter-spacing: 1px; font-family: 'Montserrat', sans-serif; }
+        footer { background-color: #050505; color: #666; text-align: center; padding: 40px 0; font-size: 0.85rem; border-top: 1px solid #1a1a1a; letter-spacing: 1px; }
 
-        /* --- RESPONSIVE --- */
         @media (max-width: 900px) {
             .benefit-wrapper { grid-template-columns: 1fr; }
         }
         @media (max-width: 768px) {
-            .hero h1 { font-size: 1.8rem; }
-            .hero p { font-size: 0.95rem; }
             .section-title { font-size: 1.4rem; }
             .cta-penutup h2 { font-size: 1.4rem; }
             .nav-content { flex-direction: column; gap: 15px; }
             .btn-gold { padding: 14px 25px; font-size: 0.85rem; }
             .logo { font-size: 1rem; }
-            .luxury-card h3 { font-size: 0.9rem; }
-            .paket-box h3 { font-size: 0.8rem; }
-            .benefit-item h4 { font-size: 0.85rem; }
-            .hero-image-wrapper { margin-top: 30px; }
-            .card-image { height: 150px; }
         }
     </style>
 </head>
@@ -160,53 +199,52 @@
         </div>
     </nav>
 
-    <!-- HERO SECTION (Gambar 1: Mockup Laptop) -->
+    <!-- HERO SECTION (SUDAH DIPERBAIKI) -->
     <header class="hero">
-        <div class="container">
-            <div class="hero-badge">Premium Project Legal Solutions</div>
-            <h1>Standar Baru <span>Legalitas Proyek</span><br>Untuk Profesional Konstruksi.</h1>
-            <p>Amankan bisnis dan proyek Anda dengan perangkat hukum komprehensif. Mulai dari <strong>Surat Izin Tetangga, Kontrak Kerja Eksklusif, Sistem Termin & Retensi, hingga Berita Acara Serah Terima (BAST)</strong> yang dirancang dengan presisi.</p>
-            <a href="#beli" class="btn-gold">Ya, Saya Butuh Paket Ini</a>
+        <div class="container hero-container">
             
+            <!-- Bagian Kiri: Teks -->
+            <div class="hero-text">
+                <div class="hero-badge">Premium Project Legal Solutions</div>
+                <h1>Standar Baru <span>Legalitas Proyek</span> Untuk Profesional Konstruksi.</h1>
+                <p>Amankan bisnis dan proyek Anda dengan perangkat hukum komprehensif. Mulai dari <strong>Surat Izin Tetangga, Kontrak Kerja Eksklusif, Sistem Termin & Retensi, hingga Berita Acara Serah Terima (BAST)</strong> yang dirancang dengan presisi.</p>
+                <a href="#beli" class="btn-gold">Ya, Saya Butuh Paket Ini</a>
+                <p style="margin-top: 25px; font-size: 0.8rem; color: #666; letter-spacing: 1px;">EXCLUSIVE ACCESS • INSTANT DOWNLOAD • PDF & WORD</p>
+            </div>
+
+            <!-- Bagian Kanan: Gambar -->
             <div class="hero-image-wrapper">
-                <!-- GANTI URL INI DENGAN GAMBAR 1 DARI BLOGSPOT -->
-                <img src="https://via.placeholder.com/800x450/1a1a1a/D4AF37?text=Mockup+Laptop+Dokumen+Legal" alt="Preview Dokumen Legal Kontraktor" class="hero-image">
+                <!-- GANTI URL INI DENGAN GAMBAR DARI BLOGSPOT -->
+                <img src="https://via.placeholder.com/600x450/1a1a1a/D4AF37?text=Mockup+Laptop+Dokumen+Legal" alt="Preview Dokumen Legal Kontraktor" class="hero-image">
             </div>
             
-            <p style="margin-top: 25px; font-size: 0.8rem; color: #666; letter-spacing: 1px;">EXCLUSIVE ACCESS • INSTANT DOWNLOAD • PDF & WORD</p>
         </div>
     </header>
 
-    <!-- PAIN POINTS (Gambar 2, 3, 4 di dalam Card) -->
+    <!-- PAIN POINTS (Gambar di Dalam Card) -->
     <section class="pain-points">
         <div class="container">
             <h2 class="section-title">Risiko <span>Tersembunyi</span> di Balik Proyek Anda</h2>
             <div class="section-divider"></div>
             <div class="grid-3">
-                <!-- Card 1 -->
                 <div class="luxury-card">
-                    <!-- GANTI URL INI DENGAN GAMBAR 2 DARI BLOGSPOT (Kontrak/Sengketa) -->
-                    <img src="https://via.placeholder.com/400x180/1a1a1a/666666?text=Kontrak+Lemah" alt="Kontrak Tanpa Kekuatan Hukum" class="card-image">
+                    <img src="https://via.placeholder.com/400x180/1a1a1a/666666?text=Kontrak+Lemah" alt="Kontrak" class="card-image">
                     <div class="card-content">
                         <i class="fas fa-file-contract"></i>
                         <h3>Kontrak Tanpa Kekuatan Hukum</h3>
                         <p>Tanpa SPK dan perjanjian yang kuat, klien atau vendor dapat bertindak di luar kesepakatan dan merugikan Anda secara finansial.</p>
                     </div>
                 </div>
-                <!-- Card 2 -->
                 <div class="luxury-card">
-                    <!-- GANTI URL INI DENGAN GAMBAR 3 DARI BLOGSPOT (Uang/Kuitansi) -->
-                    <img src="https://via.placeholder.com/400x180/1a1a1a/666666?text=Arus+Kas+Macet" alt="Arus Kas Tidak Terkontrol" class="card-image">
+                    <img src="https://via.placeholder.com/400x180/1a1a1a/666666?text=Arus+Kas+Macet" alt="Arus Kas" class="card-image">
                     <div class="card-content">
                         <i class="fas fa-money-bill-wave"></i>
                         <h3>Arus Kas Tidak Terkontrol</h3>
                         <p>Tanpa sistem penagihan Termin dan Retensi yang rapi, cash flow proyek Anda berisiko macet dan sulit dipertanggungjawabkan.</p>
                     </div>
                 </div>
-                <!-- Card 3 -->
                 <div class="luxury-card">
-                    <!-- GANTI URL INI DENGAN GAMBAR 4 DARI BLOGSPOT (Proyek/Perizinan) -->
-                    <img src="https://via.placeholder.com/400x180/1a1a1a/666666?text=Izin+Proyek" alt="Hambatan Sosial & Perizinan" class="card-image">
+                    <img src="https://via.placeholder.com/400x180/1a1a1a/666666?text=Izin+Proyek" alt="Izin" class="card-image">
                     <div class="card-content">
                         <i class="fas fa-users-slash"></i>
                         <h3>Hambatan Sosial & Perizinan</h3>
@@ -217,14 +255,13 @@
         </div>
     </section>
 
-    <!-- ISI PAKET (Gambar 5: Preview Dokumen) -->
+    <!-- ISI PAKET -->
     <section class="paket-section" id="paket">
         <div class="container">
             <h2 class="section-title">Eksklusivitas <span>Paket Dokumen</span></h2>
             <div class="section-divider"></div>
             
-            <!-- GANTI URL INI DENGAN GAMBAR 5 DARI BLOGSPOT (Flatlay/Preview Isi Dokumen) -->
-            <img src="https://via.placeholder.com/900x400/1a1a1a/D4AF37?text=Preview+Isi+Dokumen+SPK+Invoice+BAST" alt="Isi Dokumen Paket Legal Project" class="paket-preview-image">
+            <img src="https://via.placeholder.com/900x400/1a1a1a/D4AF37?text=Preview+Isi+Dokumen+SPK+Invoice+BAST" alt="Isi Dokumen" class="paket-preview-image">
 
             <p style="text-align: center; margin-bottom: 50px; color: var(--text-muted); font-weight: 300;">Koleksi dokumen legal dan finansial kelas atas, siap disesuaikan dengan identitas perusahaan Anda.</p>
             
@@ -236,7 +273,6 @@
                         <li><i class="fas fa-file-pdf"></i> Contoh Surat Kesepakatan Kerja (Kontrak Kerja Project)</li>
                     </ul>
                 </div>
-
                 <div class="paket-box">
                     <h3><i class="fas fa-file-invoice-dollar"></i> Invoice Pembayaran</h3>
                     <ul>
@@ -248,14 +284,12 @@
                         <li><i class="fas fa-file-pdf"></i> Invoice Pembayaran Retensi Project</li>
                     </ul>
                 </div>
-
                 <div class="paket-box">
                     <h3><i class="fas fa-id-card"></i> Perizinan</h3>
                     <ul>
                         <li><i class="fas fa-file-pdf"></i> Contoh Surat Izin Tetangga</li>
                     </ul>
                 </div>
-
                 <div class="paket-box">
                     <h3><i class="fas fa-clipboard-list"></i> Form Pendukung</h3>
                     <ul>
@@ -267,16 +301,15 @@
         </div>
     </section>
 
-    <!-- BENEFIT (Gambar 6: Jabat Tangan / Deal) -->
+    <!-- BENEFIT -->
     <section class="benefit">
         <div class="container">
             <h2 class="section-title">Nilai Lebih <span>Bagi Anda</span></h2>
             <div class="section-divider"></div>
             
             <div class="benefit-wrapper">
-                <!-- GANTI URL INI DENGAN GAMBAR 6 DARI BLOGSPOT (Jabat Tangan Kontraktor & Klien) -->
                 <div class="benefit-image-wrapper">
-                    <img src="https://via.placeholder.com/600x400/1a1a1a/D4AF37?text=Kesepakatan+Aman+dan+Nyaman" alt="Kesepakatan Kontraktor dan Klien" class="benefit-image">
+                    <img src="https://via.placeholder.com/600x400/1a1a1a/D4AF37?text=Kesepakatan+Aman+dan+Nyaman" alt="Kesepakatan" class="benefit-image">
                 </div>
                 
                 <div class="grid-benefit">
@@ -319,9 +352,8 @@
             <h2>Amankan Reputasi & Proyek Anda.</h2>
             <p>Investasi kecil untuk standar legalitas kelas premium.<br>Dapatkan akses instan menuju ketenangan pikiran.</p>
             <a href="https://wa.me/6281234567890?text=Halo,%20saya%20tertarik%20dengan%20Paket%20Legal%20Project%20Premium" target="_blank" class="btn-gold">
-                <i class="fa-solid fa-cart-shopping"></i> PESAN SEKARANG !!
+                <i class="fab fa-whatsapp" style="margin-right: 8px;"></i> Dapatkan Paket via WhatsApp
             </a>
-            <p style="margin-top: 25px; font-size: 0.8rem; color: #666; letter-spacing: 1px;">*Akses file langsung dikirim via Email/WhatsApp setelah konfirmasi.</p>
         </div>
     </section>
 
