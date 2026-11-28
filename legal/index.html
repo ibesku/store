@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legal Kontraktor | Premium Project Legal Solutions</title>
+    
+    <!-- Google Fonts: Michroma untuk Judul, Montserrat untuk Narasi -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome untuk Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- LUXURY COLOR PALETTE & VARIABLES --- */
+        :root {
+            --bg-dark: #0a0a0a; /* Hitam pekat elegan */
+            --bg-panel: #121212; /* Hitam panel */
+            --bg-panel-light: #1a1a1a;
+            --gold-primary: #D4AF37; /* Emas Klasik */
+            --gold-light: #F3E5AB; /* Emas Terang */
+            --gold-dark: #AA7F1B; /* Emas Gelap */
+            --text-light: #E0E0E0;
+            --text-muted: #A0A0A0;
+            --border-gold: rgba(212, 175, 55, 0.3);
+            --gold-gradient: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif; /* NARASI UTAMA */
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            line-height: 1.7;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #0a0a0a 70%);
+        }
+
+        /* --- FONT MICHROMA UNTUK SEMUA JUDUL --- */
+        h1, h2, h3, h4, .logo, .hero-badge {
+            font-family: 'Michroma', sans-serif;
+            font-weight: 400; /* Michroma hanya punya 1 weight */
+            letter-spacing: 1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* --- LUXURY GOLD BUTTONS --- */
+        .btn-gold {
+            display: inline-block;
+            background: var(--gold-gradient);
+            color: #111;
+            padding: 16px 40px;
+            font-family: 'Montserrat', sans-serif; /* Tombol tetap Montserrat agar tegas */
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 2px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.2);
+            border: 1px solid #D4AF37;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-gold::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: all 0.5s ease;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+            color: #000;
+        }
+
+        .btn-gold:hover::after {
+            left: 100%;
+        }
+
+        .btn-outline-gold {
+            display: inline-block;
+            background: transparent;
+            color: var(--gold-primary);
+            padding: 14px 35px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: 2px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: 1px solid var(--gold-primary);
+            transition: all 0.4s ease;
+            cursor: pointer;
+        }
+
+        .btn-outline-gold:hover {
+            background: rgba(212, 175, 55, 0.1);
+            color: var(--gold-light);
+            border-color: var(--gold-light);
+        }
+
+        /* --- NAVBAR --- */
+        nav {
+            background: rgba(10, 10, 10, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: var(--text-light);
+            font-size: 1.2rem;
+        }
+
+        .logo span {
+            color: var(--gold-primary);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 120px 0 100px;
+            text-align: center;
+            position: relative;
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: url('https://www.transparenttextures.com/patterns/stardust.png');
+            opacity: 0.3;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            color: var(--gold-primary);
+            font-size: 0.75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--gold-primary);
+            padding-bottom: 5px;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem; /* Disesuaikan agar Michroma muat */
+            margin-bottom: 25px;
+            line-height: 1.3;
+            color: var(--text-light);
+        }
+
+        .hero h1 span {
+            color: var(--gold-primary);
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 45px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* --- SECTION TITLES --- */
+        .section-title {
+            text-align: center;
+            font-size: 2rem; /* Disesuaikan untuk Michroma */
+            margin-bottom: 20px;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        .section-title span {
+            color: var(--gold-primary);
+        }
+
+        .section-divider {
+            width: 80px;
+            height: 2px;
+            background: var(--gold-gradient);
+            margin: 0 auto 50px;
+        }
+
+        /* --- PAIN POINTS (Luxury Cards) --- */
+        .pain-points {
+            padding: 100px 0;
+            background-color: var(--bg-panel);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .luxury-card {
+            background: var(--bg-panel-light);
+            padding: 40px 30px;
+            border: 1px solid #2a2a2a;
+            position: relative;
+            transition: all 0.4s ease;
+        }
+
+        .luxury-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 2px; height: 0;
+            background: var(--gold-primary);
+            transition: height 0.4s ease;
+        }
+
+        .luxury-card:hover {
+            border-color: var(--border-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transform: translateY(-5px);
+        }
+
+        .luxury-card:hover::before {
+            height: 100%;
+        }
+
+        .luxury-card i {
+            font-size: 1.8rem;
+            color: var(--gold-primary);
+            margin-bottom: 20px;
+        }
+
+        .luxury-card h3 {
+            font-size: 1rem;
+            margin-bottom: 15px;
+            color: var(--gold-light);
+            line-height: 1.5;
+        }
+
+        .luxury-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- ISI PAKET (Luxury Box) --- */
+        .paket-section {
+            padding: 100px 0;
+            background-color: var(--bg-dark);
+            border-top: 1px solid var(--border-gold);
+            border-bottom: 1px solid var(--border-gold);
+        }
+
+        .grid-paket {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .paket-box {
+            background: linear-gradient(180deg, #141414 0%, #0a0a0a 100%);
+            padding: 30px;
+            border: 1px solid #2a2a2a;
+            border-top: 3px solid var(--gold-primary);
+        }
+
+        .paket-box h3 {
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+            color: var(--gold-primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid #2a2a2a;
+            padding-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .paket-box ul {
+            list-style: none;
+        }
+
+        .paket-box ul li {
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: var(--text-muted);
+            font-family: 'Montserrat', sans-serif; /* Tetap Montserrat */
+        }
+
+        .paket-box ul li i {
+            color: var(--gold-primary);
+            margin-top: 3px;
+        }
+
+        /* --- BENEFIT --- */
+        .benefit {
+            padding: 100px 0;
+            background-color: var(--bg-panel);
+        }
+
+        .grid-benefit {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .benefit-icon {
+            font-size: 1.2rem;
+            color: var(--gold-primary);
+            background: rgba(212, 175, 55, 0.1);
+            padding: 15px;
+            border: 1px solid var(--border-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 50px;
+            min-height: 50px;
+        }
+
+        .benefit-item h4 {
+            font-size: 0.95rem;
+            margin-bottom: 5px;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        .benefit-item p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- CTA PENUTUP --- */
+        .cta-penutup {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            text-align: center;
+            position: relative;
+            border-top: 1px solid var(--gold-dark);
+        }
+
+        .cta-penutup::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 100%;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .cta-penutup h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--gold-light);
+            line-height: 1.4;
+        }
+
+        .cta-penutup p {
+            font-size: 1.1rem;
+            margin-bottom: 40px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #050505;
+            color: #666;
+            text-align: center;
+            padding: 40px 0;
+            font-size: 0.85rem;
+            border-top: 1px solid #1a1a1a;
+            letter-spacing: 1px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* --- RESPONSIVE (Penyesuaian Michroma untuk Mobile) --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            .hero p { font-size: 0.95rem; }
+            .section-title { font-size: 1.4rem; }
+            .cta-penutup h2 { font-size: 1.4rem; }
+            .nav-content { flex-direction: column; gap: 15px; }
+            .btn-gold { padding: 14px 25px; font-size: 0.85rem; }
+            .logo { font-size: 1rem; }
+            .luxury-card h3 { font-size: 0.9rem; }
+            .paket-box h3 { font-size: 0.8rem; }
+            .benefit-item h4 { font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="container nav-content">
+            <div class="logo">LEGAL<span>KONTRAKTOR</span></div>
+            <a href="#beli" class="btn-outline-gold">Ambil Paket</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-badge">Premium Project Legal Solutions</div>
+            <h1>Standar Baru <span>Legalitas Proyek</span><br>Untuk Profesional Konstruksi.</h1>
+            <p>Amankan bisnis dan proyek Anda dengan perangkat hukum komprehensif. Mulai dari <strong>Surat Izin Tetangga, Kontrak Kerja Eksklusif, Sistem Termin & Retensi, hingga Berita Acara Serah Terima (BAST)</strong> yang dirancang dengan presisi.</p>
+            <a href="#beli" class="btn-gold">Ya, Saya Butuh Paket Ini</a>
+            <p style="margin-top: 25px; font-size: 0.8rem; color: #666; letter-spacing: 1px;">EXCLUSIVE ACCESS • INSTANT DOWNLOAD • PDF & WORD</p>
+        </div>
+    </header>
+
+    <!-- PAIN POINTS -->
+    <section class="pain-points">
+        <div class="container">
+            <h2 class="section-title">Risiko <span>Tersembunyi</span> di Balik Proyek Anda</h2>
+            <div class="section-divider"></div>
+            <div class="grid-3">
+                <div class="luxury-card">
+                    <i class="fas fa-file-contract"></i>
+                    <h3>Kontrak Tanpa Kekuatan Hukum</h3>
+                    <p>Tanpa SPK dan perjanjian yang kuat, klien atau vendor dapat bertindak di luar kesepakatan dan merugikan Anda secara finansial.</p>
+                </div>
+                <div class="luxury-card">
+                    <i class="fas fa-money-bill-wave"></i>
+                    <h3>Arus Kas Tidak Terkontrol</h3>
+                    <p>Tanpa sistem penagihan Termin dan Retensi yang rapi, cash flow proyek Anda berisiko macet dan sulit dipertanggungjawabkan.</p>
+                </div>
+                <div class="luxury-card">
+                    <i class="fas fa-users-slash"></i>
+                    <h3>Hambatan Sosial & Perizinan</h3>
+                    <p>Kelalaian dalam mengurus Surat Izin Tetangga dapat memicu protes warga dan menghentikan operasional proyek secara sepihak.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ISI PAKET -->
+    <section class="paket-section" id="paket">
+        <div class="container">
+            <h2 class="section-title">Eksklusivitas <span>Paket Dokumen</span></h2>
+            <div class="section-divider"></div>
+            <p style="text-align: center; margin-bottom: 50px; color: var(--text-muted); font-weight: 300;">Koleksi dokumen legal dan finansial kelas atas, siap disesuaikan dengan identitas perusahaan Anda.</p>
+            
+            <div class="grid-paket">
+                <div class="paket-box">
+                    <h3><i class="fas fa-gavel"></i> Perjanjian & Kesepakatan</h3>
+                    <ul>
+                        <li><i class="fas fa-file-pdf"></i> Contoh Surat Perintah Kerja (SPK) Ke Vendor</li>
+                        <li><i class="fas fa-file-pdf"></i> Contoh Surat Kesepakatan Kerja (Kontrak Kerja Project)</li>
+                    </ul>
+                </div>
+
+                <div class="paket-box">
+                    <h3><i class="fas fa-file-invoice-dollar"></i> Invoice Pembayaran</h3>
+                    <ul>
+                        <li><i class="fas fa-file-pdf"></i> Invoice Pembayaran DP Project</li>
+                        <li><i class="fas fa-file-pdf"></i> Invoice Pembayaran Termin 1 Project</li>
+                        <li><i class="fas fa-file-pdf"></i> Invoice Pembayaran Termin 2 Project</li>
+                        <li><i class="fas fa-file-pdf"></i> Invoice Pembayaran Termin 3 Project</li>
+                        <li><i class="fas fa-file-pdf"></i> Invoice Pembayaran Pelunasan Project</li>
+                        <li><i class="fas fa-file-pdf"></i> Invoice Pembayaran Retensi Project</li>
+                    </ul>
+                </div>
+
+                <div class="paket-box">
+                    <h3><i class="fas fa-id-card"></i> Perizinan</h3>
+                    <ul>
+                        <li><i class="fas fa-file-pdf"></i> Contoh Surat Izin Tetangga</li>
+                    </ul>
+                </div>
+
+                <div class="paket-box">
+                    <h3><i class="fas fa-clipboard-list"></i> Form Pendukung</h3>
+                    <ul>
+                        <li><i class="fas fa-file-pdf"></i> Form Survey Project</li>
+                        <li><i class="fas fa-star"></i> (Bonus) Format Berita Acara Serah Terima (BAST)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BENEFIT -->
+    <section class="benefit">
+        <div class="container">
+            <h2 class="section-title">Nilai Lebih <span>Bagi Anda</span></h2>
+            <div class="section-divider"></div>
+            <div class="grid-benefit">
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-gem"></i></div>
+                    <div>
+                        <h4>Efisiensi Biaya Hukum</h4>
+                        <p>Hemat biaya konsultan hukum mahal untuk drafting dokumen dasar.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-shield-alt"></i></div>
+                    <div>
+                        <h4>Proteksi Maksimal</h4>
+                        <p>Segala kesepakatan tertuang hitam di atas putih, meminimalisir sengketa.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-chart-line"></i></div>
+                    <div>
+                        <h4>Manajemen Finansial</h4>
+                        <p>Sistem penagihan DP, Termin, dan Retensi yang transparan dan profesional.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon"><i class="fas fa-crown"></i></div>
+                    <div>
+                        <h4>Citra Profesional</h4>
+                        <p>Tingkatkan kredibilitas Anda di mata klien besar dan vendor terpercaya.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA PENUTUP -->
+    <section class="cta-penutup" id="beli">
+        <div class="container">
+            <h2>Amankan Reputasi & Proyek Anda.</h2>
+            <p>Investasi kecil untuk standar legalitas kelas premium.<br>Dapatkan akses instan menuju ketenangan pikiran.</p>
+            <a href="https://wa.me/6281234567890?text=Halo,%20saya%20tertarik%20dengan%20Paket%20Legal%20Project%20Premium" target="_blank" class="btn-gold">
+                <i class="fa-solid fa-cart-shopping"></i> PESAN SEKARANG !!
+            </a>
+            <p style="margin-top: 25px; font-size: 0.8rem; color: #666; letter-spacing: 1px;">*Akses file langsung setelah klik pesan sekarang.</p>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 LEGAL KONTRAKTOR By ALUSINDO. All Rights Reserved.</p>
+            <p style="margin-top: 10px; font-size: 0.75rem; color: #333;">Elevating Construction Standards Through Legal Excellence.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
