@@ -5,37 +5,30 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Legal Kontraktor | Premium Project Legal Solutions</title>
     
-    <!-- Google Fonts: Michroma untuk Judul, Montserrat untuk Narasi -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
-    
-    <!-- Font Awesome untuk Icon -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
-        /* --- LUXURY COLOR PALETTE & VARIABLES --- */
+        /* --- CSS VARIABLES --- */
         :root {
-            --bg-dark: #0a0a0a; /* Hitam pekat elegan */
-            --bg-panel: #121212; /* Hitam panel */
+            --bg-dark: #0a0a0a;
+            --bg-panel: #121212;
             --bg-panel-light: #1a1a1a;
-            --gold-primary: #D4AF37; /* Emas Klasik */
-            --gold-light: #F3E5AB; /* Emas Terang */
-            --gold-dark: #AA7F1B; /* Emas Gelap */
+            --gold-primary: #D4AF37;
+            --gold-light: #F3E5AB;
+            --gold-dark: #AA7F1B;
             --text-light: #E0E0E0;
             --text-muted: #A0A0A0;
             --border-gold: rgba(212, 175, 55, 0.3);
             --gold-gradient: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Montserrat', sans-serif; /* NARASI UTAMA */
+            font-family: 'Montserrat', sans-serif;
             background-color: var(--bg-dark);
             color: var(--text-light);
             line-height: 1.7;
@@ -43,32 +36,22 @@
             background-image: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #0a0a0a 70%);
         }
 
-        /* --- FONT MICHROMA UNTUK SEMUA JUDUL --- */
         h1, h2, h3, h4, .logo, .hero-badge {
             font-family: 'Michroma', sans-serif;
-            font-weight: 400; /* Michroma hanya punya 1 weight */
+            font-weight: 400;
             letter-spacing: 1px;
         }
 
-        a {
-            text-decoration: none;
-            color: inherit;
-        }
+        a { text-decoration: none; color: inherit; }
+        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 15px; }
 
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-
-        /* --- LUXURY GOLD BUTTONS --- */
+        /* --- BUTTONS --- */
         .btn-gold {
             display: inline-block;
             background: var(--gold-gradient);
             color: #111;
             padding: 16px 40px;
-            font-family: 'Montserrat', sans-serif; /* Tombol tetap Montserrat agar tegas */
+            font-family: 'Montserrat', sans-serif;
             font-size: 1rem;
             font-weight: 700;
             border-radius: 2px;
@@ -81,7 +64,6 @@
             position: relative;
             overflow: hidden;
         }
-
         .btn-gold::after {
             content: '';
             position: absolute;
@@ -89,16 +71,8 @@
             background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
             transition: all 0.5s ease;
         }
-
-        .btn-gold:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
-            color: #000;
-        }
-
-        .btn-gold:hover::after {
-            left: 100%;
-        }
+        .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4); color: #000; }
+        .btn-gold:hover::after { left: 100%; }
 
         .btn-outline-gold {
             display: inline-block;
@@ -115,12 +89,7 @@
             transition: all 0.4s ease;
             cursor: pointer;
         }
-
-        .btn-outline-gold:hover {
-            background: rgba(212, 175, 55, 0.1);
-            color: var(--gold-light);
-            border-color: var(--gold-light);
-        }
+        .btn-outline-gold:hover { background: rgba(212, 175, 55, 0.1); color: var(--gold-light); border-color: var(--gold-light); }
 
         /* --- NAVBAR --- */
         nav {
@@ -132,30 +101,17 @@
             z-index: 100;
             border-bottom: 1px solid var(--border-gold);
         }
+        .nav-content { display: flex; justify-content: space-between; align-items: center; }
+        .logo { color: var(--text-light); font-size: 1.2rem; }
+        .logo span { color: var(--gold-primary); }
 
-        .nav-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .logo {
-            color: var(--text-light);
-            font-size: 1.2rem;
-        }
-
-        .logo span {
-            color: var(--gold-primary);
-        }
-
-        /* --- HERO SECTION --- */
+        /* --- HERO SECTION (DIUPDATE DENGAN GAMBAR) --- */
         .hero {
-            padding: 120px 0 100px;
+            padding: 100px 0 80px;
             text-align: center;
             position: relative;
             border-bottom: 1px solid var(--border-gold);
         }
-
         .hero::before {
             content: '';
             position: absolute;
@@ -164,7 +120,6 @@
             opacity: 0.3;
             pointer-events: none;
         }
-
         .hero-badge {
             display: inline-block;
             color: var(--gold-primary);
@@ -175,61 +130,36 @@
             border-bottom: 1px solid var(--gold-primary);
             padding-bottom: 5px;
         }
+        .hero h1 { font-size: 2.8rem; margin-bottom: 25px; line-height: 1.3; color: var(--text-light); }
+        .hero h1 span { color: var(--gold-primary); background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.1rem; max-width: 800px; margin: 0 auto 45px; color: var(--text-muted); font-weight: 300; }
 
-        .hero h1 {
-            font-size: 2.8rem; /* Disesuaikan agar Michroma muat */
-            margin-bottom: 25px;
-            line-height: 1.3;
-            color: var(--text-light);
+        /* STYLE UNTUK GAMBAR DI HERO */
+        .hero-image-wrapper {
+            margin-top: 40px;
+            position: relative;
+            display: inline-block;
         }
-
-        .hero h1 span {
-            color: var(--gold-primary);
-            background: var(--gold-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+        .hero-image {
+            max-width: 100%;
+            width: 800px;
+            border-radius: 10px;
+            border: 2px solid var(--gold-dark);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(212, 175, 55, 0.2); /* Efek Glow Emas */
+            transition: transform 0.4s ease;
         }
-
-        .hero p {
-            font-size: 1.1rem;
-            max-width: 800px;
-            margin: 0 auto 45px;
-            color: var(--text-muted);
-            font-weight: 300;
+        .hero-image:hover {
+            transform: scale(1.02);
         }
 
         /* --- SECTION TITLES --- */
-        .section-title {
-            text-align: center;
-            font-size: 2rem; /* Disesuaikan untuk Michroma */
-            margin-bottom: 20px;
-            color: var(--text-light);
-            line-height: 1.4;
-        }
+        .section-title { text-align: center; font-size: 2rem; margin-bottom: 20px; color: var(--text-light); line-height: 1.4; }
+        .section-title span { color: var(--gold-primary); }
+        .section-divider { width: 80px; height: 2px; background: var(--gold-gradient); margin: 0 auto 50px; }
 
-        .section-title span {
-            color: var(--gold-primary);
-        }
-
-        .section-divider {
-            width: 80px;
-            height: 2px;
-            background: var(--gold-gradient);
-            margin: 0 auto 50px;
-        }
-
-        /* --- PAIN POINTS (Luxury Cards) --- */
-        .pain-points {
-            padding: 100px 0;
-            background-color: var(--bg-panel);
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
+        /* --- PAIN POINTS --- */
+        .pain-points { padding: 100px 0; background-color: var(--bg-panel); }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
         .luxury-card {
             background: var(--bg-panel-light);
             padding: 40px 30px;
@@ -237,185 +167,52 @@
             position: relative;
             transition: all 0.4s ease;
         }
+        .luxury-card::before { content: ''; position: absolute; top: 0; left: 0; width: 2px; height: 0; background: var(--gold-primary); transition: height 0.4s ease; }
+        .luxury-card:hover { border-color: var(--border-gold); box-shadow: 0 10px 30px rgba(0,0,0,0.5); transform: translateY(-5px); }
+        .luxury-card:hover::before { height: 100%; }
+        .luxury-card i { font-size: 1.8rem; color: var(--gold-primary); margin-bottom: 20px; }
+        .luxury-card h3 { font-size: 1rem; margin-bottom: 15px; color: var(--gold-light); line-height: 1.5; }
+        .luxury-card p { color: var(--text-muted); font-size: 0.95rem; }
 
-        .luxury-card::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 2px; height: 0;
-            background: var(--gold-primary);
-            transition: height 0.4s ease;
-        }
-
-        .luxury-card:hover {
-            border-color: var(--border-gold);
+        /* --- ISI PAKET (DIUPDATE DENGAN PREVIEW GAMBAR) --- */
+        .paket-section { padding: 100px 0; background-color: var(--bg-dark); border-top: 1px solid var(--border-gold); border-bottom: 1px solid var(--border-gold); }
+        
+        /* STYLE UNTUK GAMBAR PREVIEW PAKET */
+        .paket-preview-image {
+            display: block;
+            max-width: 100%;
+            width: 900px;
+            margin: 0 auto 50px;
+            border-radius: 8px;
+            border: 1px solid var(--border-gold);
             box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            transform: translateY(-5px);
         }
 
-        .luxury-card:hover::before {
-            height: 100%;
-        }
-
-        .luxury-card i {
-            font-size: 1.8rem;
-            color: var(--gold-primary);
-            margin-bottom: 20px;
-        }
-
-        .luxury-card h3 {
-            font-size: 1rem;
-            margin-bottom: 15px;
-            color: var(--gold-light);
-            line-height: 1.5;
-        }
-
-        .luxury-card p {
-            color: var(--text-muted);
-            font-size: 0.95rem;
-        }
-
-        /* --- ISI PAKET (Luxury Box) --- */
-        .paket-section {
-            padding: 100px 0;
-            background-color: var(--bg-dark);
-            border-top: 1px solid var(--border-gold);
-            border-bottom: 1px solid var(--border-gold);
-        }
-
-        .grid-paket {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 20px;
-        }
-
-        .paket-box {
-            background: linear-gradient(180deg, #141414 0%, #0a0a0a 100%);
-            padding: 30px;
-            border: 1px solid #2a2a2a;
-            border-top: 3px solid var(--gold-primary);
-        }
-
-        .paket-box h3 {
-            font-size: 0.85rem;
-            margin-bottom: 20px;
-            color: var(--gold-primary);
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            border-bottom: 1px solid #2a2a2a;
-            padding-bottom: 15px;
-            line-height: 1.5;
-        }
-
-        .paket-box ul {
-            list-style: none;
-        }
-
-        .paket-box ul li {
-            margin-bottom: 12px;
-            font-size: 0.9rem;
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            color: var(--text-muted);
-            font-family: 'Montserrat', sans-serif; /* Tetap Montserrat */
-        }
-
-        .paket-box ul li i {
-            color: var(--gold-primary);
-            margin-top: 3px;
-        }
+        .grid-paket { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+        .paket-box { background: linear-gradient(180deg, #141414 0%, #0a0a0a 100%); padding: 30px; border: 1px solid #2a2a2a; border-top: 3px solid var(--gold-primary); }
+        .paket-box h3 { font-size: 0.85rem; margin-bottom: 20px; color: var(--gold-primary); text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #2a2a2a; padding-bottom: 15px; line-height: 1.5; }
+        .paket-box ul { list-style: none; }
+        .paket-box ul li { margin-bottom: 12px; font-size: 0.9rem; display: flex; align-items: flex-start; gap: 12px; color: var(--text-muted); font-family: 'Montserrat', sans-serif; }
+        .paket-box ul li i { color: var(--gold-primary); margin-top: 3px; }
 
         /* --- BENEFIT --- */
-        .benefit {
-            padding: 100px 0;
-            background-color: var(--bg-panel);
-        }
-
-        .grid-benefit {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-        }
-
-        .benefit-item {
-            display: flex;
-            gap: 20px;
-            align-items: flex-start;
-        }
-
-        .benefit-icon {
-            font-size: 1.2rem;
-            color: var(--gold-primary);
-            background: rgba(212, 175, 55, 0.1);
-            padding: 15px;
-            border: 1px solid var(--border-gold);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-width: 50px;
-            min-height: 50px;
-        }
-
-        .benefit-item h4 {
-            font-size: 0.95rem;
-            margin-bottom: 5px;
-            color: var(--text-light);
-            line-height: 1.5;
-        }
-
-        .benefit-item p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-        }
+        .benefit { padding: 100px 0; background-color: var(--bg-panel); }
+        .grid-benefit { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        .benefit-item { display: flex; gap: 20px; align-items: flex-start; }
+        .benefit-icon { font-size: 1.2rem; color: var(--gold-primary); background: rgba(212, 175, 55, 0.1); padding: 15px; border: 1px solid var(--border-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; min-width: 50px; min-height: 50px; }
+        .benefit-item h4 { font-size: 0.95rem; margin-bottom: 5px; color: var(--text-light); line-height: 1.5; }
+        .benefit-item p { color: var(--text-muted); font-size: 0.9rem; }
 
         /* --- CTA PENUTUP --- */
-        .cta-penutup {
-            padding: 100px 0;
-            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
-            text-align: center;
-            position: relative;
-            border-top: 1px solid var(--gold-dark);
-        }
-
-        .cta-penutup::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; right: 0; height: 100%;
-            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 70%);
-            pointer-events: none;
-        }
-
-        .cta-penutup h2 {
-            font-size: 2rem;
-            margin-bottom: 20px;
-            color: var(--gold-light);
-            line-height: 1.4;
-        }
-
-        .cta-penutup p {
-            font-size: 1.1rem;
-            margin-bottom: 40px;
-            color: var(--text-muted);
-            font-weight: 300;
-        }
+        .cta-penutup { padding: 100px 0; background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%); text-align: center; position: relative; border-top: 1px solid var(--gold-dark); }
+        .cta-penutup::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 100%; background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, transparent 70%); pointer-events: none; }
+        .cta-penutup h2 { font-size: 2rem; margin-bottom: 20px; color: var(--gold-light); line-height: 1.4; }
+        .cta-penutup p { font-size: 1.1rem; margin-bottom: 40px; color: var(--text-muted); font-weight: 300; }
 
         /* --- FOOTER --- */
-        footer {
-            background-color: #050505;
-            color: #666;
-            text-align: center;
-            padding: 40px 0;
-            font-size: 0.85rem;
-            border-top: 1px solid #1a1a1a;
-            letter-spacing: 1px;
-            font-family: 'Montserrat', sans-serif;
-        }
+        footer { background-color: #050505; color: #666; text-align: center; padding: 40px 0; font-size: 0.85rem; border-top: 1px solid #1a1a1a; letter-spacing: 1px; font-family: 'Montserrat', sans-serif; }
 
-        /* --- RESPONSIVE (Penyesuaian Michroma untuk Mobile) --- */
+        /* --- RESPONSIVE --- */
         @media (max-width: 768px) {
             .hero h1 { font-size: 1.8rem; }
             .hero p { font-size: 0.95rem; }
@@ -427,6 +224,7 @@
             .luxury-card h3 { font-size: 0.9rem; }
             .paket-box h3 { font-size: 0.8rem; }
             .benefit-item h4 { font-size: 0.85rem; }
+            .hero-image-wrapper { margin-top: 30px; }
         }
     </style>
 </head>
@@ -447,6 +245,13 @@
             <h1>Standar Baru <span>Legalitas Proyek</span><br>Untuk Profesional Konstruksi.</h1>
             <p>Amankan bisnis dan proyek Anda dengan perangkat hukum komprehensif. Mulai dari <strong>Surat Izin Tetangga, Kontrak Kerja Eksklusif, Sistem Termin & Retensi, hingga Berita Acara Serah Terima (BAST)</strong> yang dirancang dengan presisi.</p>
             <a href="#beli" class="btn-gold">Ya, Saya Butuh Paket Ini</a>
+            
+            <!-- GAMBAR HERO (MOCKUP LAPTOP) -->
+            <div class="hero-image-wrapper">
+                <!-- GANTI SRC DENGAN LINK GAMBAR BLOGSPOT ANDA -->
+                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg.../s1600/mockup-laptop-legal.jpg" alt="Preview Dokumen Legal Kontraktor" class="hero-image">
+            </div>
+            
             <p style="margin-top: 25px; font-size: 0.8rem; color: #666; letter-spacing: 1px;">EXCLUSIVE ACCESS • INSTANT DOWNLOAD • PDF & WORD</p>
         </div>
     </header>
@@ -481,6 +286,11 @@
         <div class="container">
             <h2 class="section-title">Eksklusivitas <span>Paket Dokumen</span></h2>
             <div class="section-divider"></div>
+            
+            <!-- GAMBAR PREVIEW ISI PAKET -->
+            <!-- GANTI SRC DENGAN LINK GAMBAR BLOGSPOT ANDA (Gambar isi dokumen/SPK/Invoice) -->
+            <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh.../s1600/preview-dokumen.jpg" alt="Isi Dokumen Paket Legal Project" class="paket-preview-image">
+
             <p style="text-align: center; margin-bottom: 50px; color: var(--text-muted); font-weight: 300;">Koleksi dokumen legal dan finansial kelas atas, siap disesuaikan dengan identitas perusahaan Anda.</p>
             
             <div class="grid-paket">
@@ -566,16 +376,16 @@
             <h2>Amankan Reputasi & Proyek Anda.</h2>
             <p>Investasi kecil untuk standar legalitas kelas premium.<br>Dapatkan akses instan menuju ketenangan pikiran.</p>
             <a href="https://wa.me/6281234567890?text=Halo,%20saya%20tertarik%20dengan%20Paket%20Legal%20Project%20Premium" target="_blank" class="btn-gold">
-                <i class="fa-solid fa-cart-shopping"></i> PESAN SEKARANG !!
+                <i class="fa-solid fa-cart-shopping"></i> PESAN SEKARANG
             </a>
-            <p style="margin-top: 25px; font-size: 0.8rem; color: #666; letter-spacing: 1px;">*Akses file langsung setelah klik pesan sekarang.</p>
+            <p style="margin-top: 25px; font-size: 0.8rem; color: #666; letter-spacing: 1px;">*Akses file akan di dapat setelah klik Pesan Sekarang !!.</p>
         </div>
     </section>
 
     <!-- FOOTER -->
     <footer>
         <div class="container">
-            <p>&copy; 2026 LEGAL KONTRAKTOR By ALUSINDO. All Rights Reserved.</p>
+            <p>&copy; 2024 LEGAL KONTRAKTOR. All Rights Reserved.</p>
             <p style="margin-top: 10px; font-size: 0.75rem; color: #333;">Elevating Construction Standards Through Legal Excellence.</p>
         </div>
     </footer>
