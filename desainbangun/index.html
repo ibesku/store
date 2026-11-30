@@ -1,957 +1,2063 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Desain Siap Bangun by ALUSINDO</title>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Desain Siap Bangun By Alusindo</title>
 
-  <style>
-    :root {
-      --ink: #17191c;
-      --muted: #5a626a;
-      --gold: #bd9654;
-      --gold-dark: #9b783f;
-      --cream: #f6f3ed;
-      --line: #e7e2d9;
-      --white: #fff;
-      --red: #c93b2b;
-      --blue: #2563eb;
-      --yellow: #facc15;
-      --font-title: 'Michroma', sans-serif;
-      --font-body: 'Montserrat', sans-serif;
+    <!-- Import Fonts: Michroma (Judul) & Montserrat (Isi) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================
+           VARIABEL & RESET
+           ========================================= */
+        :root {
+            --bg-dark: #0A0A0A;
+            --bg-card: rgba(255, 255, 255, 0.02);
+            --gold-gradient: linear-gradient(135deg, #B67B03 0%, #DAAF08 45%, #FEE9A0 70%, #DAAF08 85%, #B67B03 100%);
+            --gold-solid: #DAAF08;
+            --text-light: #F5F5F5;
+            --text-muted: #A0A0A0;
+            --font-heading: 'Michroma', sans-serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* =========================================
+           UTILITAS & TIPOGRAFI
+           ========================================= */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 0;
+        }
+
+        .gold-text {
+            background: var(--gold-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: var(--font-heading);
+            font-weight: 400;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: var(--gold-solid);
+        }
+
+        p {
+            margin-bottom: 15px;
+            color: var(--text-muted);
+        }
+
+        strong {
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .eyebrow {
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+            color: var(--gold-solid);
+            font-weight: 600;
+        }
+
+        /* =========================================
+           TOMBOL (BUTTONS)
+           ========================================= */
+        .btn {
+            display: inline-block;
+            background: var(--gold-gradient);
+            color: #000;
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            font-weight: bold;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(218, 175, 8, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(218, 175, 8, 0.6);
+        }
+
+        /* =========================================
+           HEADER / NAVIGASI (STICKY)
+           ========================================= */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(218, 175, 8, 0.2);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            color: var(--text-light);
+            text-decoration: none;
+        }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            padding-top: 150px;
+            padding-bottom: 80px;
+            text-align: center;
+            border-bottom: 1px solid rgba(218, 175, 8, 0.1);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 800px;
+            margin: 0 auto 30px auto;
+            color: var(--text-light);
+        }
+        /* NOTE DI BAWAH TOMBOL */
+.hero p.hero-note {
+    font-size: 12px;
+    color: #A0A0A0;
+    letter-spacing: 0.5px;
+    font-weight: 400;
+    margin: 15px auto 0;
+    max-width: 100%;
+    text-align: center;
+    line-height: 1.5;
+}
+
+        /* =========================================
+           PROBLEM SECTION (3 KARTU)
+           ========================================= */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid rgba(218, 175, 8, 0.2);
+            border-radius: 10px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            border-color: var(--gold-solid);
+            box-shadow: 0 10px 30px rgba(218, 175, 8, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .icon-box {
+            width: 50px;
+            height: 50px;
+            border: 1px solid var(--gold-solid);
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--gold-solid);
+        }
+
+        /* =========================================
+           SOLUTION SECTION
+           ========================================= */
+        .solution {
+            background: linear-gradient(to right, rgba(218, 175, 8, 0.05), transparent, rgba(218, 175, 8, 0.05));
+            border-top: 1px solid rgba(218, 175, 8, 0.2);
+            border-bottom: 1px solid rgba(218, 175, 8, 0.2);
+            text-align: center;
+        }
+        
+/* SOLUTION 3 LANGKAH */
+.solution-steps-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-top: 50px;
+    text-align: left;
+}
+
+.solution-step-card {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(218, 175, 8, 0.25);
+    border-radius: 12px;
+    padding: 35px;
+    min-height: 330px;
+    transition: all 0.3s ease;
+}
+
+.solution-step-card:hover {
+    border-color: var(--gold-solid);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(218, 175, 8, 0.1);
+}
+
+.solution-step-icon {
+    width: 62px;
+    height: 62px;
+    border: 1px solid var(--gold-solid);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-solid);
+    margin-bottom: 28px;
+}
+
+.solution-step-icon svg {
+    width: 30px;
+    height: 30px;
+}
+
+.solution-step-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--gold-solid);
+    margin-bottom: 15px;
+}
+
+.solution-step-card p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+.solution-step-card strong {
+    color: var(--text-light);
+}
+
+.solution-bottom-note {
+    margin-top: 40px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    line-height: 1.8;
+    color: var(--gold-solid);
+    text-align: center;
+    text-transform: uppercase;
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 768px) {
+    .solution-steps-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background-color: #ffffff;
-      background-image: 
-        radial-gradient(circle at 10% 10%, rgba(250, 204, 21, 0.15) 0%, transparent 40%),
-        radial-gradient(circle at 90% 20%, rgba(37, 99, 235, 0.12) 0%, transparent 45%),
-        radial-gradient(circle at 50% 50%, rgba(189, 150, 84, 0.1) 0%, transparent 60%),
-        radial-gradient(circle at 10% 90%, rgba(37, 99, 235, 0.08) 0%, transparent 40%),
-        radial-gradient(circle at 90% 80%, rgba(250, 204, 21, 0.12) 0%, transparent 40%);
-      background-attachment: fixed;
-      background-size: cover;
-      color: var(--ink);
-      font-family: var(--font-body);
-      font-size: 15px;
-      line-height: 1.7;
+    .solution-step-card {
+        min-height: auto;
+        padding: 28px;
     }
 
-    a { color: inherit; text-decoration: none; }
-
-    .wrap {
-      width: min(1120px, 92%);
-      margin: auto;
+    .solution-step-card h3 {
+        font-size: 1rem;
     }
 
-    /* HEADER ATAS */
-    .top {
-      background: #2a2a2a;
-      color: #fff;
-      padding: 14px 0;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: .12em;
+    .solution-bottom-note {
+        font-size: 0.75rem;
+        letter-spacing: 1px;
+    }
+}
+
+        /* =========================================
+           DELIVERABLES SECTION
+           ========================================= */
+        .deliverables-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .deliverables-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .deliverables-list li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            color: var(--text-muted);
+        }
+
+        .deliverables-list li::before {
+            content: '✦';
+            color: var(--gold-solid);
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+        
+/* KOTAK DELIVERABLES */
+.deliverables-grid > div {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(218, 175, 8, 0.25);
+    border-radius: 12px;
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+
+/* LUXURY DARK BRONZE CARD */
+.deliverables-grid > div {
+    background: linear-gradient(
+        145deg,
+        #19160F 0%,
+        #12110D 55%,
+        #17140D 100%
+    );
+
+    border: 1px solid rgba(214, 173, 69, 0.28);
+    border-radius: 12px;
+    padding: 30px;
+
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.035),
+        0 8px 25px rgba(0, 0, 0, 0.25);
+
+    transition: all 0.3s ease;
+}
+
+.deliverables-grid > div:hover {
+    background: linear-gradient(
+        145deg,
+        #211C11 0%,
+        #15130F 100%
+    );
+
+    border-color: rgba(214, 173, 69, 0.65);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.4),
+        0 0 18px rgba(214, 173, 69, 0.07);
+
+    transform: translateY(-5px);
+}
+
+/* NOTE KECIL DI BAWAH JUDUL DELIVERABLES */
+.deliverable-note {
+    font-size: 0.78rem;
+    color: #B7A77D;
+    font-style: italic;
+    letter-spacing: 0.3px;
+    margin: -10px 0 18px 0;
+    line-height: 1.5;
+}
+
+
+/* JUDUL KOTAK */
+.deliverables-grid h3 {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+}
+
+/* DAFTAR ISI */
+.deliverables-list {
+    margin-top: 15px;
+}
+
+.deliverables-list li {
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+
+        /* =========================================
+           PRODUCT CATALOG & SEARCH SECTION
+           ========================================= */
+        .products-section {
+            border-top: 1px solid rgba(218, 175, 8, 0.1);
+        }
+
+        .search-wrapper {
+            max-width: 500px;
+            margin: 0 auto 40px auto;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(218, 175, 8, 0.3);
+            border-radius: 30px;
+            color: var(--text-light);
+            font-family: var(--font-body);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: var(--gold-solid);
+            box-shadow: 0 0 15px rgba(218, 175, 8, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold-solid);
+        }
+
+        .product-scroll-container {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            padding-bottom: 20px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: thin;
+            scrollbar-color: var(--gold-solid) rgba(255, 255, 255, 0.05);
+        }
+
+        .product-scroll-container::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .product-scroll-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .product-scroll-container::-webkit-scrollbar-thumb {
+            background: var(--gold-gradient);
+            border-radius: 10px;
+        }
+
+        .product-card {
+            flex: 0 0 300px;
+            background: #111111;
+            border: 1px solid rgba(218, 175, 8, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            scroll-snap-align: start;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            border-color: var(--gold-solid);
+            box-shadow: 0 10px 30px rgba(218, 175, 8, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(218, 175, 8, 0.2);
+        }
+
+        .product-info {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .product-category {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .product-title {
+            font-family: var(--font-heading);
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.4;
+            flex-grow: 1;
+        }
+
+        .product-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+            border-top: 1px solid rgba(218, 175, 8, 0.1);
+            padding-top: 15px;
+        }
+
+        .product-price {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+
+        .product-btn-arrow {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 1px solid rgba(218, 175, 8, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--gold-solid);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover .product-btn-arrow {
+            background: var(--gold-gradient);
+            color: #000;
+            border-color: transparent;
+        }
+
+        .no-result {
+            display: none;
+            text-align: center;
+            color: var(--text-muted);
+            width: 100%;
+            padding: 40px 0;
+            font-size: 1.1rem;
+        }
+
+
+/* =========================================
+   GUARANTEE SECTION
+   ========================================= */
+
+.guarantee-box {
+    margin-top: 30px;
+    padding: 25px;
+    border-left: 3px solid #D6AD45;
+    background: rgba(255, 255, 255, 0.025);
+    text-align: left;
+}
+
+
+/* =========================================
+   SECTION 5 - CREDIBILITY & GUARANTEE
+   ========================================= */
+
+.trust-section {
+    background: linear-gradient(
+        180deg,
+        #0A0A0A 0%,
+        #11100D 50%,
+        #0A0A0A 100%
+    );
+
+    border-top: 1px solid rgba(214, 173, 69, 0.15);
+    border-bottom: 1px solid rgba(214, 173, 69, 0.15);
+}
+
+.trust-intro {
+    max-width: 850px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+
+/* KARTU LAMA */
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.trust-card {
+    background: linear-gradient(
+        145deg,
+        #19160F,
+        #12110D,
+        #17140D
+    );
+
+    border: 1px solid rgba(214, 173, 69, 0.28);
+    border-radius: 12px;
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+.trust-card:hover {
+    border-color: rgba(214, 173, 69, 0.7);
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.trust-icon {
+    width: 58px;
+    height: 58px;
+    border: 1px solid rgba(214, 173, 69, 0.7);
+    border-radius: 12px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    color: #D6AD45;
+    font-size: 1.7rem;
+    margin-bottom: 25px;
+}
+
+.trust-card h3 {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #D6AD45;
+    margin-bottom: 15px;
+}
+
+.trust-card p {
+    font-size: 0.9rem;
+    color: #B7B0A2;
+    line-height: 1.8;
+    margin-bottom: 0;
+}
+
+.trust-card strong {
+    color: #F5F5F5;
+}
+
+
+/* =========================================
+   TRUST EVIDENCE - 3 KARTU SLIDER
+   ========================================= */
+
+.trust-evidence-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 40px;
+}
+
+.trust-evidence-card {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 30px;
+    align-items: center;
+
+    padding: 28px;
+
+    background: linear-gradient(
+        145deg,
+        #19160F,
+        #12110D,
+        #17140D
+    );
+
+    border: 1px solid rgba(214, 173, 69, 0.28);
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.trust-evidence-card:hover {
+    border-color: rgba(214, 173, 69, 0.65);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+.trust-evidence-content h3 {
+    color: #D6AD45;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.trust-evidence-content p {
+    color: #B7B0A2;
+    font-size: 0.95rem;
+    line-height: 1.8;
+    margin-bottom: 12px;
+}
+
+.trust-evidence-content strong {
+    color: #F5F5F5;
+}
+
+
+/* =========================================
+   FOTO SLIDER
+   ========================================= */
+
+.evidence-slider {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+
+    border-radius: 10px;
+    border: 1px solid rgba(214,173,69,0.35);
+    background: #111;
+}
+
+.evidence-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+}
+
+.evidence-track::-webkit-scrollbar {
+    display: none;
+}
+
+.evidence-track img {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    scroll-snap-align: start;
+}
+
+
+/* TOMBOL SLIDER */
+.evidence-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 38px;
+    height: 38px;
+
+    border-radius: 50%;
+    border: 1px solid rgba(214,173,69,0.7);
+
+    background: rgba(10,10,10,0.8);
+    color: #D6AD45;
+
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.evidence-arrow.prev {
+    left: 10px;
+}
+
+.evidence-arrow.next {
+    right: 10px;
+}
+
+.evidence-arrow:hover {
+    background: #D6AD45;
+    color: #000;
+}
+
+
+/* CAPTION FOTO */
+.evidence-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding: 22px 12px 12px;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0,0,0,0.85)
+    );
+
+    color: #F5D98A;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    z-index: 1;
+}
+
+
+/* =========================================
+   GARANSI KELENGKAPAN FILE
+   ========================================= */
+
+.file-guarantee {
+    margin-top: 30px;
+    padding: 25px;
+
+    border-left: 3px solid #D6AD45;
+    background: rgba(255, 255, 255, 0.025);
+    text-align: left;
+}
+
+.file-guarantee h3 {
+    margin-bottom: 10px;
+}
+
+.file-guarantee p {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   PENEGASAN AKHIR SECTION 5
+   ========================================= */
+
+.trust-highlight {
+    display: block !important;
+    width: 100% !important;
+    max-width: 900px !important;
+
+    margin: 0 auto !important;
+    padding: 75px 20px 50px !important;
+
+    text-align: center !important;
+
+    background: transparent !important;
+    border: none !important;
+}
+
+.trust-highlight p {
+    display: block;
+    width: 100%;
+    max-width: 750px;
+
+    margin: 0 auto !important;
+
+    color: #B7B0A2;
+    font-size: 1rem;
+    line-height: 1.9;
+    letter-spacing: 0.5px;
+
+    text-align: center !important;
+}
+
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    .trust-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
     }
 
-    .top .wrap {
-      display: flex;
-      justify-content: space-between;
-      gap: 15px;
-      align-items: center;
+    .trust-card {
+        padding: 25px;
     }
 
-    .brand {
-      font-family: var(--font-title);
-      font-weight: 400;
-      font-size: 15px;
-      letter-spacing: .15em;
-      cursor: pointer;
-      user-select: none;
+    .trust-intro {
+        margin-bottom: 30px;
     }
 
-    .brand span { color: var(--gold); }
+    .trust-evidence-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 20px;
+    }
 
-    /* HERO SECTION */
+    .evidence-slider {
+        max-width: 100%;
+    }
+
+    .trust-evidence-content h3 {
+        font-size: 1rem;
+    }
+
+    .trust-evidence-content p {
+        font-size: 0.88rem;
+    }
+
+    .trust-highlight {
+        padding: 55px 15px 35px !important;
+    }
+
+    .trust-highlight p {
+        font-size: 0.88rem;
+    }
+
+}
+
+
+        /* =========================================
+           PRICING & CTA SECTION
+           ========================================= */
+        .pricing {
+            text-align: center;
+            border-top: 1px solid rgba(218, 175, 8, 0.2);
+        }
+
+        .price-box {
+            margin: 40px 0;
+        }
+
+        .old-price {
+            font-size: 1.5rem;
+            text-decoration: line-through;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .new-price {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            color: var(--gold-solid);
+            margin-bottom: 10px;
+        }
+
+        /* =========================================
+           FAQ SECTION
+           ========================================= */
+        .faq-container {
+            max-width: 800px;
+            margin: 50px auto 0 auto;
+        }
+
+        details {
+            background: var(--bg-card);
+            border: 1px solid rgba(218, 175, 8, 0.2);
+            border-radius: 5px;
+            margin-bottom: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        details:hover {
+            border-color: var(--gold-solid);
+        }
+
+        summary {
+            font-family: var(--font-heading);
+            font-size: 1rem;
+            color: var(--text-light);
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: '+';
+            color: var(--gold-solid);
+            font-size: 1.5rem;
+            font-family: var(--font-body);
+        }
+
+        details[open] summary::after {
+            content: '-';
+        }
+
+        details p {
+            margin-top: 15px;
+            border-top: 1px solid rgba(218, 175, 8, 0.1);
+            padding-top: 15px;
+        }
+
+        /* =========================================
+           FOMO / LAST CHANCE SECTION
+           ========================================= */
+        .fomo-section {
+            background: radial-gradient(circle at top, rgba(218, 175, 8, 0.05), transparent 70%);
+            border-top: 1px solid rgba(218, 175, 8, 0.1);
+            padding: 80px 0;
+        }
+
+        .fomo-headline {
+            font-family: var(--font-body);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #FF4C4C;
+            margin-bottom: 10px;
+        }
+
+        .fomo-sub {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 30px;
+        }
+
+        .fomo-list {
+            list-style: none;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: left;
+        }
+
+        .fomo-list li {
+            position: relative;
+            padding-left: 35px;
+            margin-bottom: 15px;
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        .fomo-list li::before {
+            content: '✕';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: #FF4C4C;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .fomo-quote {
+            font-size: 1.3rem;
+            font-style: italic;
+            color: var(--gold-solid);
+            margin: 30px 0;
+            font-weight: 600;
+        }
+
+        .highlight-box {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(218, 175, 8, 0.3);
+            border-radius: 10px;
+            padding: 30px;
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .highlight-box.fact {
+            border: none;
+            background: rgba(218, 175, 8, 0.05);
+        }
+
+        /* =========================================
+           FOOTER & MOBILE STICKY BAR
+           ========================================= */
+        footer {
+            text-align: center;
+            padding: 50px 0;
+            border-top: 1px solid rgba(218, 175, 8, 0.2);
+        }
+
+        .mobile-sticky {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(10, 10, 10, 0.98);
+            border-top: 1px solid var(--gold-solid);
+            padding: 15px;
+            z-index: 1000;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 -5px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .mobile-sticky .price-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .mobile-sticky .price-val {
+            font-family: var(--font-heading);
+            color: var(--gold-solid);
+            font-size: 1.2rem;
+        }
+
+        /* =========================================
+           RESPONSIVE (MOBILE)
+           ========================================= */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+
+            .new-price {
+                font-size: 2.5rem;
+            }
+
+
+
+/* FIX HEADER MOBILE - ANTI TABRAKAN */
+@media (max-width: 768px) {
+
+    header {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 12px;
+    }
+
+    .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        gap: 8px;
+    }
+
+    .header-content .logo {
+        font-size: clamp(11px, 3vw, 17px) !important;
+        white-space: nowrap;
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .header-content .btn {
+        display: inline-block !important;
+        font-size: clamp(10px, 2.5vw, 13px) !important;
+        padding: 11px 10px !important;
+        white-space: nowrap;
+        flex-shrink: 0;
+        margin: 0;
+    }
+
+}
+
+/* LAYAR PONSEL KECIL */
+@media (max-width: 380px) {
+
+    .header-content .logo {
+        font-size: 11px !important;
+    }
+
+    .header-content .btn {
+        font-size: 10px !important;
+        padding: 10px 8px !important;
+    }
+
+}
+
+/* FIX JARAK HERO DARI STICKY BUY BAR */
+@media (max-width: 768px) {
+
     .hero {
-      background: transparent; 
-      color: var(--ink);
-      padding: 80px 0 0 0;
-      text-align: center;
+        padding-bottom: 110px !important;
     }
 
-    .eyebrow {
-      font-family: var(--font-title);
-      color: var(--gold-dark);
-      letter-spacing: .14em;
-      font-size: 11px;
-      font-weight: 700;
+    .hero-note {
+        margin-bottom: 20px !important;
     }
 
-    .hero h1 {
-      font-family: var(--font-title);
-      font-weight: 400;
-      font-size: clamp(26px, 4.2vw, 44px);
-      line-height: 1.25;
-      max-width: 900px;
-      margin: 18px auto;
-      color: #111;
+}
+
+
+
+            .mobile-sticky {
+                display: flex;
+            }
+
+            body {
+                padding-bottom: 80px;
+            }
+
+            .container {
+                padding: 50px 0;
+            }
+
+            .product-card {
+                flex: 0 0 260px;
+            }
+
+            .product-img {
+                height: 200px;
+            }
+        }
+        
+        
+/* =========================================
+   TRUST SECTION - PHOTO SLIDER
+   ========================================= */
+
+.trust-evidence-list {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-top: 40px;
+}
+
+.trust-evidence-card {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 30px;
+    align-items: center;
+    padding: 28px;
+    background: linear-gradient(
+        145deg,
+        #19160F,
+        #12110D,
+        #17140D
+    );
+    border: 1px solid rgba(214, 173, 69, 0.28);
+    border-radius: 12px;
+    transition: 0.3s ease;
+}
+
+.trust-evidence-card:hover {
+    border-color: rgba(214, 173, 69, 0.65);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+.trust-evidence-content h3 {
+    color: #DAAF08;
+    font-size: 1.15rem;
+    line-height: 1.7;
+    margin-bottom: 15px;
+}
+
+.trust-evidence-content p {
+    color: #B7B0A2;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+/* SLIDER FOTO */
+.evidence-slider {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 1px solid rgba(214,173,69,0.35);
+    background: #111;
+}
+
+.evidence-track {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    scroll-behavior: smooth;
+}
+
+.evidence-track::-webkit-scrollbar {
+    display: none;
+}
+
+.evidence-track img {
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    scroll-snap-align: start;
+}
+
+/* TOMBOL SLIDER */
+.evidence-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(214,173,69,0.7);
+    background: rgba(10,10,10,0.8);
+    color: #D6AD45;
+    font-size: 22px;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.evidence-arrow.prev {
+    left: 10px;
+}
+
+.evidence-arrow.next {
+    right: 10px;
+}
+
+.evidence-arrow:hover {
+    background: #D6AD45;
+    color: #000;
+}
+
+/* KETERANGAN FOTO */
+.evidence-caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 22px 12px 12px;
+    background: linear-gradient(
+        transparent,
+        rgba(0,0,0,0.85)
+    );
+    color: #F5D98A;
+    font-size: 0.72rem;
+    letter-spacing: 1px;
+    z-index: 1;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .trust-evidence-card {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 20px;
     }
 
-    .hero p {
-      max-width: 760px;
-      color: #444;
-      font-size: 16px;
-      font-weight: 500;
-      line-height: 1.7;
-      margin: 0 auto 30px auto;
+    .evidence-slider {
+        max-width: 100%;
     }
 
-    .btn-promo {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--red);
-      color: #fff;
-      padding: 15px 30px;
-      font-family: var(--font-title);
-      font-size: 14px;
-      letter-spacing: .05em;
-      border-radius: 4px;
-      cursor: pointer;
-      transition: transform .15s ease, opacity .15s ease;
-      margin-bottom: 40px;
-      border: none;
-      box-shadow: 0 4px 15px rgba(201, 59, 43, 0.3);
+    .trust-evidence-content h3 {
+        font-size: 1rem;
     }
 
-    .btn-promo:hover { opacity: .9; transform: translateY(-2px); }
+    .trust-evidence-content p {
+        font-size: 0.88rem;
+    }
+}
 
-    /* SLIDER HERO (RASIO 16:9) */
-    .hero-slider {
-      position: relative;
-      width: 100%;
-      max-width: 1120px;
-      margin: 0 auto;
-      overflow: hidden;
-      border-top-left-radius: 12px;
-      border-top-right-radius: 12px;
-      box-shadow: 0 -10px 30px rgba(0,0,0,0.05);
-      background: #fff;
-      aspect-ratio: 16 / 9;
+/* FIX JARAK HERO SECTION PADA MOBILE */
+@media (max-width: 530px) {
+
+    .hero {
+        padding-top: 125px !important;
+        padding-bottom: 60px !important;
     }
 
-    .slider-track {
-      display: flex;
-      height: 100%;
-      transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+/* =========================================
+   HEADER RESPONSIVE MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+
+    header {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 10px 14px;
     }
 
-    .slider-track img {
-      flex: 0 0 100%;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        width: 100%;
+        box-sizing: border-box;
     }
 
-    .slider-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: rgba(255,255,255,0.85);
-      border: 1px solid #ccc;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      font-size: 20px;
-      cursor: pointer;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #333;
+    .header-content .logo {
+        font-size: clamp(12px, 3.6vw, 19px);
+        white-space: nowrap;
+        flex-shrink: 1;
+        min-width: 0;
     }
 
-    .slider-nav:hover { background: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-    .slider-nav.prev { left: 15px; }
-    .slider-nav.next { right: 15px; }
-
-    /* SECTION UMUM */
-    .section { padding: 80px 0; }
-    .section.soft { 
-      background: rgba(255, 255, 255, 0.4); 
-      backdrop-filter: blur(10px);
-      border-top: 1px solid rgba(255,255,255,0.5);
-      border-bottom: 1px solid rgba(255,255,255,0.5);
-    }
-    
-    .kicker { font-family: var(--font-title); font-size: 11px; color: var(--gold-dark); letter-spacing: .16em; font-weight: 700; margin-bottom: 10px; }
-    .heading { font-family: var(--font-title); font-weight: 400; font-size: clamp(22px, 3.1vw, 34px); line-height: 1.3; margin: 0 0 16px; color: #111; }
-    .lead { font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 20px; }
-
-    /* ========================================================
-       DESAIN ULANG KARTU PRODUK (RESPONSIVE & TIDAK KEPOTONG)
-    ======================================================== */
-    
-    .product-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr); 
-      gap: 20px;
-      margin-top: 40px;
+    .header-content .btn {
+        font-size: clamp(10px, 2.8vw, 14px);
+        padding: 11px 12px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        margin: 0;
     }
 
-    .product-card {
-      background: #fff;
-      border-radius: 8px;
-      overflow: hidden;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-      border: 1px solid #eee;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.3s, box-shadow 0.3s;
-      height: 100%;
+}
+
+/* PONSEL LAYAR SANGAT KECIL */
+@media (max-width: 360px) {
+
+    header {
+        padding: 10px 9px;
     }
 
-    .product-card:hover { 
-      transform: translateY(-5px); 
-      box-shadow: 0 12px 25px rgba(37, 99, 235, 0.15); 
-    }
-    
-    /* Gambar tidak terpotong, rasio 3:4 (karena poster blogspot memanjang) */
-    .product-img { 
-      width: 100%; 
-      aspect-ratio: 3 / 4; 
-      object-fit: cover; /* Tetap cover agar memenuhi kotak 3:4, tidak gepeng */
-      object-position: top; /* Fokus ke bagian atas poster */
-      background: #e9ecef; 
+    .header-content {
+        gap: 5px;
     }
 
-    .product-info {
-      padding: 15px;
-      background: var(--gold);
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      flex-grow: 1;
+    .header-content .logo {
+        font-size: 12px;
     }
 
-    /* Mengecilkan font di PC agar rapi */
-    .product-info h4 { margin: 0 0 5px 0; font-size: 11px; font-weight: 600; color: #fff; opacity: 0.9; text-transform: uppercase; letter-spacing: 1px;}
-    .product-info h3 { margin: 0 0 15px 0; font-family: var(--font-title); font-size: 14px; font-weight: 400; color: #fff; line-height: 1.4; }
-    
-    .product-price-row { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
-    .product-price { font-weight: 800; font-size: 16px; color: #fff; white-space: nowrap; }
-
-    .btn-arrow {
-      background: rgba(255,255,255,0.2);
-      border: 1px solid rgba(255,255,255,0.5);
-      color: #fff;
-      width: 32px; height: 32px; border-radius: 50%;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px; transition: background 0.3s; flex-shrink: 0;
-    }
-    .btn-arrow:hover { background: #fff; color: var(--gold); }
-
-    /* Slider Produk Ekstra */
-    .extra-products-container {
-      display: none; 
-      position: relative;
-      margin-top: 40px;
-      background: rgba(255, 255, 255, 0.6);
-      border-radius: 8px;
-      padding: 20px 10px;
-      border: 1px dashed var(--gold);
-    }
-    
-    .extra-products-container.active { display: block; }
-
-    .extra-slider-track {
-      display: flex;
-      gap: 20px;
-      overflow-x: auto;
-      scroll-behavior: smooth;
-      padding-bottom: 15px;
-      scrollbar-width: thin;
+    .header-content .btn {
+        font-size: 10px;
+        padding: 10px 9px;
     }
 
-    .extra-slider-track::-webkit-scrollbar { height: 6px; }
-    .extra-slider-track::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 10px; }
+}
 
-    .extra-slider-track .product-card { flex: 0 0 220px; margin-bottom: 0; }
 
-    .extra-slider-btn {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      background: rgba(0,0,0,0.6); color: white;
-      border: none; width: 35px; height: 35px;
-      border-radius: 50%; cursor: pointer; z-index: 10;
-      display: flex; justify-content: center; align-items: center;
-    }
-    .extra-slider-btn:hover { background: var(--gold); }
-    .extra-slider-btn.prev { left: -15px; }
-    .extra-slider-btn.next { right: -15px; }
-
-    /* RESPONSIVE LAYOUT (PENTING) */
-    
-    /* Tablet (<=1024px): Jadi 4 kolom */
-    @media (max-width: 1024px) {
-      .product-grid { grid-template-columns: repeat(4, 1fr); }
-    }
-    
-    /* HP Besar (<=768px): Jadi 2 kolom */
-    @media (max-width: 768px) {
-      .product-grid { grid-template-columns: repeat(2, 1fr); }
-      .product-info h3 { font-size: 13px; }
-    }
-    
-    /* HP Kecil (<=480px): Ubah jadi layout HORIZONTAL (Kiri Gambar, Kanan Teks) */
-    @media (max-width: 480px) {
-      .product-grid { grid-template-columns: 1fr; } /* 1 baris 1 produk */
-      
-      .product-card {
-        flex-direction: row; /* Sejajarkan ke samping */
-        height: auto;
-      }
-      
-      .product-img {
-        width: 45%; /* Gambar ambil 45% lebar */
-        aspect-ratio: 3 / 4;
-        border-radius: 8px 0 0 8px;
-      }
-      
-      .product-info {
-        width: 55%; /* Teks ambil 55% lebar */
-        padding: 15px 10px;
-        border-radius: 0 8px 8px 0;
-      }
-      
-      .product-info h3 { font-size: 14px; margin-bottom: 10px; }
-      .product-price { font-size: 15px; }
-    }
-
-    /* ========================================================
-       SECTION LAINNYA (SAMA SEPERTI SEBELUMNYA)
-    ======================================================== */
-
-    .custom-list { list-style: none; padding: 0; margin: 0; }
-    .custom-list li { position: relative; padding-left: 26px; margin-bottom: 12px; font-size: 15px; color: #333; }
-    .custom-list li::before { content: "✓"; position: absolute; left: 0; color: var(--gold); font-weight: 800; font-size: 16px; }
-
-    .comparison-table { width: 100%; border-collapse: collapse; margin-top: 20px; background: #fff; border: 1px solid #e2e8f0; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-radius: 8px; overflow: hidden; }
-    .comparison-table th, .comparison-table td { padding: 16px 20px; text-align: left; border-bottom: 1px solid #e2e8f0; font-size: 14.5px; border-right: 1px solid #e2e8f0; }
-    .comparison-table th { background: #f8fafc; padding: 25px 20px 15px 20px; vertical-align: top; }
-    .comparison-table th .label { font-family: var(--font-body); font-size: 11px; font-weight: 800; letter-spacing: 1.5px; display: block; margin-bottom: 8px; }
-    .comparison-table th .title { font-family: var(--font-title); font-weight: 400; font-size: 15px; line-height: 1.4; display: block; }
-    .comparison-table th.col-before { background: #fff1f2; }
-    .comparison-table th.col-before .label { color: #e11d48; }
-    .comparison-table th.col-before .title { color: #64748b; } 
-    .comparison-table th.col-after { background: #f0fdf4; border-bottom: 2px solid #10b981; }
-    .comparison-table th.col-after .label { color: #059669; }
-    .comparison-table th.col-after .title { color: #0f172a; font-weight: 600; }
-    .comparison-table td { color: var(--muted); }
-    .comparison-table .highlight-col { background: #f0fdf4; font-weight: 600; color: #0f172a; }
-    .comparison-table th:last-child, .comparison-table td:last-child { border-right: none; }
-    .comparison-table tr:last-child td { border-bottom: none; }
-
-    .cta-box { background: #17191c; color: #fff; padding: 45px; border-radius: 8px; text-align: center; margin-top: 40px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
-    .cta-box h2 { font-family: var(--font-title); font-weight: 400; font-size: clamp(20px, 3vw, 30px); color: #fff; margin-top: 0; }
-    .cta-box p { color: #d2d2d2; max-width: 700px; margin: 0 auto 20px auto; }
-    .btn-cta { display: block; width: 100%; max-width: 450px; margin: 20px auto 0 auto; background: var(--gold); color: #151515; padding: 16px 20px; font-family: var(--font-title); font-size: 15px; border-radius: 4px; font-weight: 700; transition: 0.3s; }
-    .btn-cta:hover { background: #d1a862; transform: translateY(-2px); }
-
-    .notice { font-size: 12.5px; color: #555; margin-top: 14px; line-height: 1.65; }
-    .footer { background: #111; color: #bbb; padding: 35px 0; font-size: 13.5px; text-align: center; }
-
-    /* MODAL ADMIN PANEL */
-    #adminOverlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 9999; backdrop-filter: blur(3px); }
-    #adminPanel { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 95%; max-width: 1000px; max-height: 90vh; background: #fff; border-radius: 10px; z-index: 10000; overflow-y: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.3); font-family: 'Montserrat', sans-serif; }
-    .admin-header { background: #f8f9fa; padding: 15px 25px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
-    .admin-header h2 { margin: 0; font-size: 18px; color: #333; font-family: 'Montserrat', sans-serif; }
-    .admin-actions { display: flex; gap: 10px; }
-    .admin-btn { padding: 8px 16px; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; font-size: 13px; }
-    .admin-btn.green { background: #10b981; color: white; }
-    .admin-btn.gold { background: #bd9654; color: white; }
-    .admin-btn.red { background: #ef4444; color: white; }
-    .admin-body { padding: 25px; }
-    .admin-section-title { font-size: 16px; font-weight: 600; color: #333; margin-bottom: 15px; display: flex; align-items: center; gap: 8px; }
-    .form-group { margin-bottom: 15px; display: flex; flex-direction: column; }
-    .form-group label { font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #555; }
-    .form-group input, .form-group textarea, .form-group select { padding: 10px; border: 1px solid #ccc; border-radius: 4px; font-family: 'Montserrat', sans-serif; font-size: 14px; }
-    #passwordBox { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #fff; padding: 30px; border-radius: 8px; z-index: 10001; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); width: 300px; }
-    #passwordBox h3 { margin-top: 0; font-size: 16px; color: #333; }
-    #passwordBox input { width: 100%; padding: 10px; margin-bottom: 15px; border: 1px solid #ccc; border-radius: 4px; }
-    #passwordBox button { width: 100%; padding: 10px; background: #bd9654; color: white; border: none; border-radius: 4px; font-weight: bold; cursor: pointer; }
-  </style>
+    </style>
 </head>
+
 <body>
 
-  <!-- TOP BAR -->
-  <div class="top">
-    <div class="wrap">
-      <div class="brand" id="secretLogo">ALUSINDO<span></span></div>
-      <div>ARCHITECTURE • DESIGN • BUILD</div>
-    </div>
-  </div>
+    <!-- HEADER STICKY -->
+    <header>
+        <div class="header-content">
+            <a href="#" class="logo">DESAIN SIAP BANGUN</a>
+            <a href="#harga" class="btn">AMBIL BLUEPRINT</a>
+        </div>
+    </header>
 
-  <!-- HERO SECTION -->
-  <header class="hero">
-    <div class="wrap">
-      <div class="eyebrow"><b>DESAIN SIAP BANGUN</b></div>
-      <h1>Pilih Desainnya,  Sesuaikan Lahannya,  Mulai Bangun Rumah Impian Anda!</h1>
-      <p>Ribuan inspirasi mungkin membuat Anda bingung. Kami hadirkan pilihan desain rumah berdasarkan ukuran lahan dan berbagai tipe bangunan, sehingga Anda tidak perlu memulai semuanya dari nol.</p>
-      <p>Mulai rencanakan rumah impian Anda bersama tim desain profesional Alusindo.</p>
-      <a href="#katalog-produk" class="btn-promo">PILIH DESAIN MU SEKARANG ; <span>↓</span></a>
-    </div>
+    <!-- HERO SECTION -->
+    <section class="hero container">
+     
+        <h2 class="gold-text">Berhenti membangun pakai tebakan.<br><strong>Satu klik, Gambar kerja lengkap, Tukang tinggal eksekusi</strong></h2>
+        <p>Satu garis yang salah di gambar bisa berubah jadi jutaan rupiah yang hilang di lapangan.
+            Desain Siap Bangun memberi Anda gambar kerja (shop drawing) siap cetak: denah,
+            tampak, potongan, struktur, sampai instalasi air dan listrik. <br>Pilih tipe, Pilih ukuran,
+            Cetak, Serahkan ke mandor. Rumah Anda berdiri sesuai gambar, bukan sesuai perasaan
+            tukang.. </p>
+        <a href="#harga" class="btn" style="margin-top: 20px;">PILIH DESAIN IMPIANMU</a>
+<p class="hero-note">
+    Bayar sekali · Download langsung · PDF + DWG · Siap cetak A3/A1
+</p>
+    </section>
 
-    <div class="hero-slider">
-      <div class="slider-track" id="heroSliderTrack"></div>
-      <button class="slider-nav prev" onclick="moveSlide(-1)">❮</button>
-      <button class="slider-nav next" onclick="moveSlide(1)">❯</button>
-    </div>
-  </header>
-
-  <!-- SECTION 1: MASALAH -->
-  <section class="section">
-    <div class="wrap">
-      <div class="kicker">1. APA MASALAH YANG KAMI SELESAIKAN?</div>
-      <h2 class="heading">Bayangkan Anda ingin membangun rumah, tetapi harus menghadapi berbagai kendala:</h2>
-      
-      <ul class="custom-list" style="margin-top:20px; margin-bottom:30px;">
-        <li>Bingung mencari arsitek yang cocok.</li>
-        <li>Tidak tahu desain apa yang sesuai dengan ukuran tanah.</li>
-        <li>Harus mengeluarkan biaya tambahan untuk membuat desain dari awal.</li>
-        <li>Harus menunggu proses perencanaan desain.</li>
-        <li>Takut desain yang dibuat ternyata tidak sesuai keinginan.</li>
-      </ul>
-
-      <p class="lead" style="color: var(--blue); font-weight: 800;">Sekarang, Anda tidak harus memulai dari nol!</p>
-      <p>Cukup pilih desain rumah yang paling Anda sukai, sesuaikan dengan ukuran lahan dan kebutuhan Anda, kemudian persiapkan pembangunan dengan dokumen desain yang tersedia.</p>
-    </div>
-  </section>
-
-  <!-- SECTION 2: UKURAN LAHAN & KONSEP DESAIN -->
-  <section class="section soft">
-    <div class="wrap">
-      <div class="kicker">2. PILIHAN DESAIN & UKURAN LAHAN</div>
-      <h2 class="heading">Tersedia berbagai pilihan desain dan ukuran lahan</h2>
-      <p>Konsumen tidak perlu bingung menentukan konsep rumah. Kami menyediakan katalog berbagai tipe dan ukuran desain yang bisa dipilih sesuai kebutuhan.</p>
-
-      <!-- KOTAK UKURAN LAHAN -->
-      <div style="margin-top:30px; background:#fff; border:1px solid #eee; padding:25px; border-radius:8px; box-shadow: 0 4px 15px rgba(0,0,0,0.03);">
-        <p style="margin:0 0 15px 0; font-weight:600; font-size:15px;">Kategori Berdasarkan Ukuran Lahan:</p>
-        <ul style="margin:0; padding-left:20px; color:var(--muted); font-size:14.5px;">
-          <li><b>6 × 10 meter:</b> Desain rumah minimalis untuk lahan terbatas, dengan pengaturan ruang yang efisien.</li>
-          <li><b>7 × 12 meter:</b> Pilihan rumah modern dengan tata ruang yang lebih fleksibel.</li>
-          <li><b>8 × 15 meter:</b> Desain rumah keluarga dengan pilihan satu maupun dua lantai.</li>
-          <li><b>10 × 20 meter:</b> Desain rumah lebih luas dengan tampilan modern dan elegan.</li>
-        </ul>
-        <p class="notice" style="margin-bottom:0;">*Ukuran di atas merupakan contoh kategori katalog, bukan daftar desain yang sudah dipastikan tersedia.</p>
-      </div>
-
-      <!-- TAMBAHAN: KONSEP DESAIN BERDASARKAN GAYA -->
-      <h3 class="heading" style="font-size: 22px; margin-top: 50px; margin-bottom: 20px;">Pilihan Konsep Desain</h3>
-      <div class="product-grid" style="margin-top: 0;">
-        
-        <!-- Konsep 1: Minimalis Modern -->
-        <div class="product-card" style="border-radius: 8px;">
-          <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiyQAReRTVOxVo0maxg6ACfYIT5tY_HtFYQBwK5InhxZT_gWlJhet0kvbs_212d_YZUP-YzFGokSDFqottmUrvdRV70itz2hGAchvcTyDDoWECU2I5vGujO7HgJTouh-CMhsGOgiSCq5Lz9pPPtZ8Y1pKnPsOVoHx49r_YhJJAUR0lMhL0izaMiwBZPvJQ/s1600/Desain%20Rumah%20Modern%20Dua%20Lantai%20dengan%20Aksen%20Kayu,%20Balkon%20Kaca,%20dan%20Fasad%20Minimalis.jpg" alt="Desain Minimalis Modern" class="product-img">
-          <div style="padding: 15px; background: #fff;">
-            <h4 style="margin: 0; font-family: var(--font-title); font-size: 15px; color: #111;">Minimalis Modern</h4>
-          </div>
+    <!-- PROBLEM SECTION -->
+    <section class="container">
+        <div class="text-center">
+            <div class="eyebrow">PERHATIKAN INI</div>
+            <h2>Rumah bermasalah bukan selalu karena tukang, tetapi sering kali karena gambar kerja yang tidak jelas.</h2>
+            <p style="max-width: 700px; margin: 0 auto;">Polanya selalu sama Kasih sketsa ke tukang <em>"tukang ngarang sendiri &rarr; beli material asal &rarr; ketahuan salah &rarr; bayar lagi"</em><strong> Ulangi sampai tabungan habis</strong></p>
+            <p>Berhenti sebentar dan lihat siapa yang sebenarnya rugi. Bukan tukang. Bukan penjual material.<strong> Tetapi Anda</strong></p>
         </div>
 
-        <!-- Konsep 2: Modern Tropis -->
-        <div class="product-card" style="border-radius: 8px;">
-          <img src="URL_GAMBAR_MODERN_TROPIS" alt="Desain Modern Tropis" class="product-img">
-          <div style="padding: 15px; background: #fff;">
-            <h4 style="margin: 0; font-family: var(--font-title); font-size: 15px; color: #111;">Modern Tropis</h4>
-          </div>
+        <div class="problem-grid">
+            <div class="card">
+                <div class="icon-box">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                    </svg>
+                </div>
+                <h3>Tukang bingung, Anda yang bayar </h3>
+                <p>Gambar tidak detail membuat tukang menebak. Tebakan yang meleset berarti<strong> bongkar ulang, material sisa menumpuk atau malah kurang,</strong> dan Anda dipaksa keluar biaya ekstra. Setiap hari.</p>
+            </div>
+            <div class="card">
+                <div class="icon-box">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                        <line x1="2" y1="10" x2="22" y2="10"></line>
+                        <path d="M16 15h2"></path>
+                    </svg>
+                </div>
+                <h3>Arsitek custom: mahal dan lama</h3>
+                <p><strong>Desain custom</strong> bisa puluhan sampai <strong>ratusan juta rupiah,</strong> belum termasuk revisi yang memakan waktu berbulan-bulan. Sementara tanah Anda menganggur dan cicilan jalan terus.</p>
+            </div>
+            <div class="card">
+                <div class="icon-box">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                    </svg>
+                </div>
+                <h3>Hasil akhir bukan rumah yang Anda bayangkan </h3>
+                <p>Tanpa perencanaan struktur dan dimensi yang matang, <strong>rumah impian</strong> bisa berujung mengecewakan, <strong>tidak nyaman,</strong> atau bahkan tidak aman.</p>
+            </div>
+        </div><br>
+        <div class="text-center">
+            <div class="eyebrow">Bayangkan enam bulan dari sekarang. Anda berdiri di depan rumah yang sudah jadi dan sadar ruang tamunya sempit, dapurnya salah posisi, dan dindingnya terlanjur difinishing.</div></div>
+    </section>
+
+    <!-- SOLUTION SECTION -->
+    <section class="solution container">
+        <h2 class="gold-text">SOLUSINYA BUKAN TUKANG YANG LEBIH PINTAR,<br> SOLUSINYA GAMBAR YANG TIDAK BISA DISALAH ARTIKAN</h2>
+        <p style="max-width: 800px; margin: 0 auto; color: var(--text-light);"><strong>Desain Siap Bangun</strong> memberi Anda akses instan ke <em>shop drawing </em> tingkat profesional. <br>Dimensi sudah dihitung &rarr; struktur sudah direncanakan &rarr; detail sudah digambar.</p>
+     <div class="solution-steps-grid">
+
+        <!-- LANGKAH 1 -->
+        <div class="solution-step-card">
+
+            <div class="solution-step-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <path d="M3 9h18M9 21V9"/>
+                </svg>
+            </div>
+
+            <h3>01.  Pilih tipe dan ukuran rumah.</h3>
         </div>
 
-        <!-- Konsep 3: Futuristik -->
-        <div class="product-card" style="border-radius: 8px;">
-          <img src="URL_GAMBAR_FUTURISTIK" alt="Desain Futuristik" class="product-img">
-          <div style="padding: 15px; background: #fff;">
-            <h4 style="margin: 0; font-family: var(--font-title); font-size: 15px; color: #111;">Futuristik</h4>
-          </div>
+        <!-- LANGKAH 2 -->
+        <div class="solution-step-card">
+
+            <div class="solution-step-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <path d="M7 10l5 5 5-5"/>
+                    <path d="M12 15V3"/>
+                </svg>
+            </div>
+
+            <h3>02. Download desain gambar siap bangun setelah pembayaran.</h3>
+
         </div>
 
-        <!-- Konsep 4: Industrial -->
-        <div class="product-card" style="border-radius: 8px;">
-          <img src="URL_GAMBAR_INDUSTRIAL" alt="Desain Industrial" class="product-img">
-          <div style="padding: 15px; background: #fff;">
-            <h4 style="margin: 0; font-family: var(--font-title); font-size: 15px; color: #111;">Industrial</h4>
-          </div>
-        </div>
+        <!-- LANGKAH 3 -->
+        <div class="solution-step-card">
 
-        <!-- Konsep 5: Scandinavian -->
-        <div class="product-card" style="border-radius: 8px;">
-          <img src="URL_GAMBAR_SCANDINAVIAN" alt="Desain Scandinavian" class="product-img">
-          <div style="padding: 15px; background: #fff;">
-            <h4 style="margin: 0; font-family: var(--font-title); font-size: 15px; color: #111;">Scandinavian</h4>
-          </div>
-        </div>
+            <div class="solution-step-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 10l9-7 9 7"/>
+                    <path d="M5 9v12h14V9"/>
+                    <path d="M9 21v-8h6v8"/>
+                </svg>
+            </div>
 
-        <!-- Konsep 6: Kontemporer -->
-        <div class="product-card" style="border-radius: 8px;">
-          <img src="URL_GAMBAR_KONTEMPORER" alt="Desain Kontemporer" class="product-img">
-          <div style="padding: 15px; background: #fff;">
-            <h4 style="margin: 0; font-family: var(--font-title); font-size: 15px; color: #111;">Kontemporer</h4>
-          </div>
+            <h3>03. SERAHKAN KE MANDOR</h3>
         </div>
-
-        <!-- Konsep 7: Klasik Modern -->
-        <div class="product-card" style="border-radius: 8px;">
-          <img src="URL_GAMBAR_KLASIK_MODERN" alt="Desain Klasik Modern" class="product-img">
-          <div style="padding: 15px; background: #fff;">
-            <h4 style="margin: 0; font-family: var(--font-title); font-size: 15px; color: #111;">Klasik Modern</h4>
-          </div>
-        </div>
-
-        <!-- Konsep 8: Luxury -->
-        <div class="product-card" style="border-radius: 8px;">
-          <img src="URL_GAMBAR_LUXURY" alt="Desain Luxury" class="product-img">
-          <div style="padding: 15px; background: #fff;">
-            <h4 style="margin: 0; font-family: var(--font-title); font-size: 15px; color: #111;">Luxury</h4>
-          </div>
-        </div>
-
-      </div>
     </div>
-  </section>
 
-  <!-- SECTION 3: APA SAJA YANG DIDAPATKAN -->
-  <section class="section">
-    <div class="wrap">
-      <div class="kicker">3. APA SAJA YANG DIDAPATKAN?</div>
-      <h2 class="heading">Dokumen Perencanaan Lengkap</h2>
-      <p>Setiap desain dapat ditawarkan dalam satu paket dokumen perencanaan, dengan cakupan yang disesuaikan dengan produk yang benar-benar tersedia.</p>
-
-      <ul class="custom-list" style="margin-top:30px">
-       <li><b>Gambar denah rumah</b> – pembagian ruangan dan tata letak.</li>
-        <li><b>Gambar tampak depan, samping, dan belakang</b> – panduan visual bentuk potongan tiap detail bangunan.</li>
-        <li><b>Gambar 3D fasad</b> – gambaran realistis tampilan rumah area dalam dan luar.</li>
-        <li><b>Gambar potongan bangunan</b> – informasi hubungan ruang dan ketinggian.</li>
-        <li><b>Gambar detail teknis</b> – detail konstruksi sesuai detail shop drawing.</li>
-        <li><b>Gambar struktur</b> – Detail struktur dari bangunan meliputi Strauss Pile, Bor Pile, Pilecap.</li>
-        <li><b>Gambar instalasi listrik dan plumbing</b> – detail titik dan instalasi Mekanikal Elektrikal serta Jalur Pemipaan .</li>
-         <li><b>3D Animasi</b> – Tampilan visual video yang meemperlihatkan tampilan facade bangunan pilihan.</li>
-      </ul>
-      
-      <p class="lead" style="margin-top:30px; font-size:15px;">Bukan hanya mendapatkan inspirasi gambar rumah, tetapi mendapatkan dokumen perencanaan yang dapat menjadi acuan pekerjaan tukang dan pelaksana pembangunan.</p>
+    <div class="solution-bottom-note">
+        Tidak ada rapat berminggu-minggu. Tidak ada revisi tanpa ujung. Tidak ada tukang 
+yang bertanya "ini maksudnya apa, Pak?"
     </div>
-  </section>
 
-  <!-- SECTION 4: PERBANDINGAN (SEBELUM & SESUDAH) -->
-  <section class="section soft">
-    <div class="wrap">
-      <div class="kicker">4. MENGAPA PRODUK INI SANGAT MENGUNTUNGKAN?</div>
-      <h2 class="heading">Bandingkan Manfaatnya!</h2>
-      
-      <table class="comparison-table">
-        <thead>
-          <tr>
-            <th class="col-before">
-              <span class="label">SEBELUM</span>
-              <span class="title">Mencari desain dari nol</span>
-            </th>
-            <th class="col-after">
-              <span class="label">SESUDAH</span>
-              <span class="title">Menggunakan katalog desain</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Memulai proses konsultasi.</td>
-            <td class="highlight-col">Pilihan desain sudah tersedia.</td>
-          </tr>
-          <tr>
-            <td>Menentukan konsep.</td>
-            <td class="highlight-col">Bisa membandingkan beberapa tipe.</td>
-          </tr>
-          <tr>
-            <td>Menunggu proses desain.</td>
-            <td class="highlight-col">Lebih cepat menentukan konsep.</td>
-          </tr>
-          <tr>
-            <td>Mengeluarkan biaya perencanaan.</td>
-            <td class="highlight-col">Memiliki dokumen desain sesuai paket.</td>
-          </tr>
-        </tbody>
-      </table>
-      <p class="lead" style="margin-top:20px; font-size:15px;">Keuntungan terbesar: Anda tidak harus mengulang proses pencarian inspirasi dan perencanaan konsep dari awal.</p>
-    </div>
-  </section>
+</section>
 
-  <!-- SECTION 5: HEMAT BIAYA -->
-  <section class="section">
-    <div class="wrap">
-      <div class="kicker">5. HEMAT BIAYA, HINDARI KESALAHAN PERENCANAAN</div>
-      <h2 class="heading">Perencanaan yang baik mengurangi risiko</h2>
-      <p>Pernah membayangkan berapa banyak biaya yang bisa terbuang akibat salah menentukan desain, salah memperkirakan kebutuhan material, atau harus membongkar pekerjaan karena gambar tidak jelas?</p>
-      <p>Dengan perencanaan yang baik, Anda dapat mengurangi risiko tersebut. Dokumen desain yang lengkap membantu tukang dan pelaksana memahami apa yang harus dikerjakan.</p>
-      
-      <div style="padding: 30px; text-align: left; background: #fff; border-left: 4px solid var(--blue); margin-top: 30px; border-radius: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
-        <p style="color: var(--ink); font-weight: 600; margin: 0; font-size: 16px;">Ingat, penghematan terbesar bukan sekadar membeli desain murah, tetapi menghindari kesalahan mahal saat pembangunan.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- SECTION 6: PENAWARAN PRODUK & KATALOG GRID -->
-  <section class="section soft" id="katalog-produk">
-    <div class="wrap">
-      <div class="kicker">6. SAATNYA MEMILIH DESAIN RUMAH ANDA</div>
-      
-       <!-- <h2 class="heading">DESAIN RUMAH SIAP PILIH</h2>
-      <p>Wujudkan rumah impian anda sekarang, tanpa repot mulai dari nol!</p>
-      
-      <p style="margin-top:20px; font-weight:600;">Yang Anda dapatkan:</p>
-      <ul class="custom-list" style="margin-bottom:30px;">
-        <li>Pilihan desain lengkap & Siap pakai.</li>
-        <li>Tersedia berbagai tipe dan ukuran lahan.</li>
-        <li>Desain modern, fungsional dan estetis.</li>
-        <li>Dokumen gambar lengkap & rapi.</li>
-        <li>Cocok untuk rumah tinggal, kos atau investasi.</li>
-        <li>Hemat waktu perencanaan, langsung bangun.</li>
-      </ul> -->
-
-      <h3 style="font-family:var(--font-title); font-size:18px; margin-bottom:10px;">PILIH DESAIN DIBAWAH INI SESUAI KEBUTUHAN</h3>
-      <p>Cukup pilih desain yang Anda sukai, konsultasikan penyesuaian dengan kondisi lahan, kemudian siapkan pembangunan Anda.</p>
-
-      <!-- KATALOG PRODUK GRID (Maks 10 Produk Pertama) -->
-      <div class="product-grid" id="productGrid">
-        <!-- Diisi via JS -->
-      </div>
-
-      <!-- SLIDER PRODUK EKSTRA (Produk ke-11 dst) -->
-      <div class="extra-products-container" id="extraProductsContainer">
-        <h4 style="margin-top: 0; margin-bottom: 15px; font-family: var(--font-title); color: var(--gold-dark); font-size: 14px;">Pilihan Desain Lainnya:</h4>
-        <button class="extra-slider-btn prev" onclick="document.getElementById('extraSliderTrack').scrollBy({left: -300, behavior: 'smooth'})">❮</button>
-        <button class="extra-slider-btn next" onclick="document.getElementById('extraSliderTrack').scrollBy({left: 300, behavior: 'smooth'})">❯</button>
-        <div class="extra-slider-track" id="extraSliderTrack">
-          <!-- Diisi via JS -->
+    <!-- DELIVERABLES SECTION -->
+    <section class="container">
+        <div class="text-center">
+            <h2>SAAT ANDA KLIK <strong>"AMBIL BLUEPRINT"</strong>, <br>ANDA TIDAK CUMA DAPAT GAMBAR TAMPAK DEPAN</h2>
+            <p>Anda mendapat <strong>Paket Lengkap Desain Siap Bangun:</strong></p>
         </div>
-      </div>
+        <div class="deliverables-grid">
+            <div>
+                <h3>📐 ARSITEKTUR</h3>
+                <p class="deliverable-note">
+    Rumah yang indah dan nyaman untuk ditinggali.
+</p>
+                <ul class="deliverables-list">
+                    <li>Gambar Perspektif 3D</li>
+                    <li>Siteplan dan blokplan </li>
+                    <li>Denah lengkap: pola lantai, plafon, kusen, dinding</li>
+                    <li>Tampak depan, samping, dan belakang</li>
+                    <li>Potongan melintang dan memanjang</li>
+                </ul>
+            </div>
+            <div>
+                <h3>🏗️ STRUKTUR</h3>
+                <p class="deliverable-note">
+    kokoh dan aman
+</p>
+                <ul class="deliverables-list">
+                    <li>Denah Pondasi & Sloof</li>
+                    <li>Denah Kolom & Balok</li>
+                    <li>Detail Plat Lantai & Ring Balok</li>
+                    <li>Denah balok latei</li>
+                    <li>Detail panel </li>
+                    <li>Detail pembesian: bore pile, sloof, kolom, dan balok</li>
+                    <li>Detail pondasi</li>
+                </ul>
+            </div>
+            <div>
+                <h3>🔌 UTILITAS</h3><p class="deliverable-note">
+     (Fungsional & Rapi)
+</p>
+                <ul class="deliverables-list">
+                    <li>Denah Titik Lampu, Saklar, dan Stop Kontak, Titik AC </li>
+                    <li>Instalasi Air Bersih & Air Kotor</li>
+                    <li>Detail SeptikTank dan Peresapan</li>
+                </ul>
+            </div>
+             <div>
+                <h3>🏗  FORMAT FILE</h3>
+                <p class="deliverable-note">
+    File Desain Siap Bangun
+</p>
+                <ul class="deliverables-list">
+                    <li>PDF siap cetak ukuran A3/A1 </li>
+                    <li>DWG yang Bisa dibuka di AutoCAD</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+
+
+<!-- SECTION 5: CREDIBILITY & GUARANTEE -->
+<section class="container trust-section">
+
+    <div class="trust-intro">
+
+        <div class="eyebrow">
+            KREDIBILITAS & TANGGUNG JAWAB
+        </div>
+
+        <h2 class="gold-text">
+           GAMBAR DIRANCANG OLEH ORANG YANG TAHU APA YANG MEREKA KERJAKAN..
+        </h2>
+
+        <p style="color: var(--text-light);">
+            Gambar desain siap bangun disiapkan sebagai panduan
+            pembangunan, dengan memperhatikan aspek
+            arsitektur, struktur, dan kebutuhan teknis bangunan.
+        </p>
+
     </div>
-  </section>
 
-  <!-- SECTION 7 & 8: PENUTUP & CTA -->
-  <section class="section">
-    <div class="wrap">
-      <div class="kicker">7. BAYANGKAN KEMUDAHANNYA</div>
-      <h2 class="heading">BAYANGKAN, ANDA BISA MEMILIKI DESAIN RUMAH LENGKAP TANPA HARUS REPOT MEMULAI DARI NOL!</h2>
-      <p>Tidak perlu menghabiskan waktu berhari-hari mencari referensi desain di internet. Tidak perlu bingung menentukan konsep rumah. Tidak perlu memulai proses perencanaan dari halaman kosong.</p>
-      <p>Kami telah menyiapkan berbagai pilihan desain rumah berdasarkan tipe dan ukuran lahan. Anda tinggal memilih desain yang paling sesuai dengan selera, kebutuhan keluarga, dan ukuran tanah Anda.</p>
-      <p>Setelah itu, Anda mendapatkan dokumen gambar sesuai paket yang dapat digunakan sebagai acuan pekerjaan pembangunan. Lebih praktis, lebih terencana, dan berpotensi menghemat biaya perencanaan serta mengurangi risiko kesalahan pembangunan.</p>
-      
-      <div class="cta-box" style="margin-top:40px;">
-        <div class="kicker" style="color:#e3c58f; margin-bottom:10px;">8. TANAH SUDAH ADA, DESAIN RUMAH BELUM ADA?</div>
-        <p>Jangan sampai uang ratusan juta yang Anda investasikan untuk membangun rumah justru terbuang karena perencanaan yang kurang matang.</p>
-        <p>Jangan tunda rencana membangun rumah impian Anda. Temukan desain yang sesuai dengan ukuran lahan Anda melalui katalog desain rumah kami.</p>
-        
-        <a href="#katalog-produk" class="btn-cta">LIHAT KATALOG DESAIN SEKARANG &rarr;</a>
-      </div>
+
+ 
+<div class="trust-evidence-list">
+
+    <!-- PENGALAMAN ALUSINDO -->
+    <div class="trust-evidence-card">
+        <div class="trust-evidence-content">
+            <div class="trust-icon">🏗️</div>
+
+            <h3>PENGALAMAN DI BIDANG KONSTRUKSI</h3>
+            <p>
+                Semua desain disusun oleh
+                <strong>Alusindo Kontraktor</strong>
+                dengan pengalaman 18 tahun di bidang
+                desain dan konstruksi.
+            </p>
+
+            <p>
+                Pengalaman lapangan menjadi salah satu
+                dasar dalam menyiapkan gambar kerja
+                yang lebih terarah dan mudah dipahami.
+            </p>
+
+        </div>
+
+        <div class="evidence-slider">
+            <div class="evidence-track">
+                <img src="URL_FOTO_BLOGSPOT_1"
+                     alt="Dokumentasi proyek Alusindo 1">
+
+                <img src="URL_FOTO_BLOGSPOT_2"
+                     alt="Dokumentasi proyek Alusindo 2">
+
+                <img src="URL_FOTO_BLOGSPOT_3"
+                     alt="Dokumentasi proyek Alusindo 3">
+            </div>
+            <button class="evidence-arrow prev"
+                    aria-label="Foto sebelumnya"
+                    type="button">‹</button>
+
+            <button class="evidence-arrow next"
+                    aria-label="Foto berikutnya"
+                    type="button">›</button>
+
+            <div class="evidence-caption">
+                DOKUMENTASI PROYEK ALUSINDO
+            </div>
+        </div>
     </div>
-  </section>
+    <!-- PERENCANAAN -->
+    <div class="trust-evidence-card">
+        <div class="trust-evidence-content">
+            <div class="trust-icon">📐</div>
+            <h3>PERENCANAAN YANG BERTANGGUNG JAWAB</h3>
+            <p>
+                Untuk Struktur di rancang berdasarkan desain dan konstruksi bangunan, pekerjaan struktur akan berbeda dengan asumsi jenis lahan tanah yang ada,
+            </p>
+            <p>
+                <strong>Untuk kondisi tanah yang ekstrem,</strong> kami sarankan konsultasi singkat dengan ahli struktur setempat sebelum pondasi dikerjakan. 
+                tetap perlu diperiksa sebelum pekerjaan
+                pondasi dilaksanakan.
+            </p>
 
-  <!-- FOOTER -->
-  <footer class="footer">
-    <div class="wrap">
-      <b>IBES STORE by ALUSINDO</b><br>
-      Architecture • Design • Build<br>
-      <span>Halaman penawaran digital · Pembayaran resmi diproses melalui Lynk.id.</span>
-    </div>
-  </footer>
+        </div>
 
-  <!-- ========================================================
-       ADMIN PANEL & MODAL PASSWORD
-  ======================================================== -->
-  
-  <div id="adminOverlay"></div>
+        <div class="evidence-slider">
 
-  <div id="passwordBox">
-    <h3>Masukkan Password Admin</h3>
-    <input type="password" id="adminPassword" placeholder="Password..." onkeypress="if(event.key === 'Enter') checkPassword()">
-    <button onclick="checkPassword()">Masuk</button>
-  </div>
+            <div class="evidence-track">
 
-  <div id="adminPanel">
-    <div class="admin-header">
-      <h2>⚙️ Panel Kelola Toko & Database</h2>
-      <div class="admin-actions">
-        <button class="admin-btn green" onclick="downloadHTML()">⬇️ Unduh index.html</button>
-        <button class="admin-btn red" onclick="closeAdmin()">✖ Keluar</button>
-      </div>
+                <img src="URL_FOTO_BLOGSPOT_4"
+                     alt="Gambar perencanaan arsitektur">
+
+                <img src="URL_FOTO_BLOGSPOT_5"
+                     alt="Gambar detail struktur">
+
+                <img src="URL_FOTO_BLOGSPOT_6"
+                     alt="Dokumentasi gambar kerja">
+
+            </div>
+
+            <button class="evidence-arrow prev"
+                    aria-label="Foto sebelumnya"
+                    type="button">‹</button>
+
+            <button class="evidence-arrow next"
+                    aria-label="Foto berikutnya"
+                    type="button">›</button>
+
+            <div class="evidence-caption">
+                PROSES PERENCANAAN & GAMBAR KERJA
+            </div>
+
+        </div>
+
     </div>
     
-    <div class="admin-body">
-      <h3 class="admin-section-title">🖼️ Edit Gambar Slider Hero (Pisahkan dengan Koma)</h3>
-      <div class="form-group">
-        <textarea id="inputSliderImages" rows="3" placeholder="https://blogger.com/gambar1.jpg, https://blogger.com/gambar2.jpg"></textarea>
-      </div>
-      <button class="admin-btn gold" onclick="saveSlider()">Simpan Slider</button>
-      
-      <hr style="margin: 25px 0; border: 0; border-top: 1px solid #ddd;">
+    <!-- JAMINAN KELENGKAPAN FILE -->
+    <div class="trust-evidence-card">
 
-      <h3 class="admin-section-title">➕ Tambah Produk Baru</h3>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
-        <div class="form-group">
-          <label>Nama Produk</label>
-          <input type="text" id="prodName" placeholder="Contoh: Desain Rumah Modern">
+        <div class="trust-evidence-content">
+
+            <div class="trust-icon">🛡️</div>
+
+            <h3>JAMINAN KELENGKAPAN FILE</h3>
+
+            <p>
+                Garansi kami: <strong>jika file tidak bisa dibuka,</strong> rusak, atau tidak sesuai dengan yang dijanjikan, <strong>kami ganti</strong> dan akan kami kirim ke anda Kembali. 
+            </p>
+
+            <p>
+                 Hemat puluhan sampai ratusan juta dibandingkan jasa desain custom. Tanpa menunggu berbulan-bulan
+            </p>
+
         </div>
-        <div class="form-group">
-          <label>Harga Display (Teks)</label>
-          <input type="text" id="prodPrice" placeholder="Rp 699.000">
+
+        <div class="evidence-slider">
+
+            <div class="evidence-track">
+
+                <img src="URL_FOTO_FILE_1"
+                     alt="Contoh file desain PDF">
+
+                <img src="URL_FOTO_FILE_2"
+                     alt="Contoh gambar kerja DWG">
+
+                <img src="URL_FOTO_FILE_3"
+                     alt="Contoh paket lengkap gambar kerja">
+
+            </div>
+
+            <button class="evidence-arrow prev"
+                    aria-label="Foto sebelumnya"
+                    type="button">‹</button>
+
+            <button class="evidence-arrow next"
+                    aria-label="Foto berikutnya"
+                    type="button">›</button>
+
+            <div class="evidence-caption">
+                CONTOH FILE DESAIN YANG DITERIMA
+            </div>
+
         </div>
-      </div>
-      <div class="form-group">
-        <label>Link Pembelian (Lynk.id / WA)</label>
-        <input type="text" id="prodLink" placeholder="https://lynk.id/...">
-      </div>
-      <div class="form-group">
-        <label>Link Gambar Blogspot</label>
-        <input type="text" id="prodImage" placeholder="https://blogger.googleusercontent.com/...">
-      </div>
-      <div class="form-group">
-        <label>Kategori Label Kecil</label>
-        <input type="text" id="prodCategory" placeholder="DESIGN STUDIO" value="DESIGN STUDIO">
-      </div>
-      <button class="admin-btn gold" onclick="addNewProduct()">Tambah ke Katalog</button>
-
-      <hr style="margin: 25px 0; border: 0; border-top: 1px solid #ddd;">
-
-      <h3 class="admin-section-title">📦 Daftar Produk Saat Ini</h3>
-      <div id="adminProductList" style="display: flex; flex-direction: column; gap: 10px;"></div>
 
     </div>
-  </div>
 
-  <script>
-    // ==========================================
-    // DATA STATE (Semua data produk Anda aman di sini)
-    // ==========================================
-    let heroImages = ["https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhW5ZcGa6f8NqToba-CYzB4S2raYjgEkqflr2MxQpNE2ETp0dnn_qxXdJEfR30yS2IWfsY8elWuBEa5HpL-96o0FohKELU3nUe2-TjGV42RD0Vmuy9oNRXcsfaKAqdv5wRGdhbbvJRKm_vLTnrbgnV6v42ovWmlVLdIj7WFqhY6uUe1oksWiW1SK6y6g6c/s1600/Design%20Studio%20Project%20with%20Architect%20Presenter.png","https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEggE8uuYSwoqVbYyhCQQbCU9AWsUP1vSxL53RgIiiRKLfDn9xNgw5kIPOSMOb2NXDrlrF4zgyQ_Lj332-MzYvyyKUpvZ9rArlh8blSHaNJ8riaGUVvgxhmbnTpCu3RcjIgPHO5LgnqmP5of3UGw-muFlT2Otm74HwsXAPOjBC6h6kCqEoN2jF6vOs-02ng/s1600/Screenshot%202026-11-24%20105213.png","https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjGkuegqLPYU8454gx3vTWQo2ttaUqBOGrceAmkkpm5QtnhhfD7l1WAW7JCwjVUGpS6_hPHU-6lxPQ8WQHQ4RLkE2ZEUb4zxBJXB5uilI6u4llUOiD18fKi1tKhOyf7JTILz4P1rJQBxOUTXmlO1QhdOdW3iCzaOr5blAtOjNofws20yA-20-WJaPzl4Q0/s1600/Screenshot%202026-11-26%20114857.png","https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi7G6OHABUIv1SbSSQJ7JIrOZpOOtLeiXhkpsF-FRbgzHdkzNfhr58WfGiRo0NUu96dSvwnvBwCH3v9SpA-qMJFEpJiLeuRxAeqd8ndIYwyIxTD75xYF3DHqAG3zF77D7id-CBDl9E5SKbykkrTej5wsGfzrlbtZPGmLW3uCNNAz9ZTnYweM7MwKweZ7so/s1600/Screenshot%202026-10-24%20031341.png"];
-    
-    let products = [{"id":1795769298044,"category":"DESIGN STUDIO","name":"DESIGN KOS 12 KAMAR","price":"Rp. 399.000","link":"http://lynk.id/ibes-store/egx1qwvxvjwv","image":"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg_mOjzPUal8kIRLQJ4qgzBFD_pb_RfDusIDbRjnV91Gi3OfEx5WSVMD8WMoI6vMxdsn15LY15qQCVZ6dWh-K-GT0GRO0gI8JcJCxtvVDzwVDfFA3k46s2_O8J3rzZIvMIrO1IFM0tavILljsnIlv_hdwvbrQBT4sDvavZnSBTs-FvbixYiIOFKw65B1xIP/s1600/Modern%20Tropical%20Guest%20House%20Design.png"},{"id":1795769337324,"category":"DESIGN STUDIO","name":"DESIGN KOS 24 KAMAR","price":"Rp. 499.000","link":"http://lynk.id/ibes-store/p1ve64zoo3lj","image":"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgIEdEu9ytif8RPezyg_otUlPvi9JvudsIMWiqs1lHLSamNr_71fFYFi3sPFD1tkT2tMbzRH1kRv6GqmsB-T7b3XRphZnfThXWqI-pWdGLUZHggb8XM_8x3LQARQDgaYlquqO1kPRRMNNOoQEjsTVrzeR54d8t2w9_VO0GFGNAQo0SK_8c5OWFrZRAkB9Kg/s1600/Modern%20Kos-Kosan%20Design%20Package%20Poster.png"},{"id":1795769374047,"category":"DESIGN STUDIO","name":"DESIGN RUMAH MODERN TROPIS","price":"Rp. 699.000","link":"http://lynk.id/ibes-store/5re657zrr5zp","image":"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiJ39SLw0Wj8mvaVjlSpTusiZ37qvE2TY3vvrEoehj8S_xR5zSSprN6XbheHK9idnib02TdAnBbOt8F2bk5V-RC3jEyy9XOglxTMTntg6yAW22beHBQNR_bUI91RT2H9W2vzXBqTLdBQvMkUZ7EC56KG9BU8LHqyJa1cY3qu5FEltWAfo6K7bCfuQavVZA/s1600/rumah_modern_tropis_fullbleed_1054x1492.jpg"},{"id":1795769407607,"category":"DESIGN STUDIO","name":"DESIGN RUMAH AMERICAN KLASIK","price":"Rp. 699.000","link":"http://lynk.id/ibes-store/23zymg888o38","image":"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjmyGK4o-4p31c810qPcHiT0_EK-9DFmoM1jnbrH2djDcV5ZFN9EtTFH0lh-X2gp1hDoog3sFAB0Zl6ktZEesVaDJBLb-uQ_PIgLJZGnHPbbwxEf-lNTcvD7Q_R2upN1Y7eey5ukdRRicDnWriX6LB_il7By39taWgmgTY3IadBrJGyXOzH8KJVE5znrs5_/s1600/American%20Classic%20House%20Design%20Package%20%281%29.png"}];
+</div>
+    <div class="trust-highlight"><p>ANDA MEMBELI BUKAN HANYA GAMBAR, TETAPI JUGA PANDUAN UNTUK MEMULAI PEMBANGUNAN DENGAN LEBIH TERARAH.</p>
+    </div>
 
-    // ==========================================
-    // RENDER FUNCTIONS
-    // ==========================================
-    function renderSlider() {
-      const track = document.getElementById('heroSliderTrack');
-      track.innerHTML = '';
-      heroImages.forEach(url => {
-        const img = document.createElement('img');
-        img.src = url;
-        track.appendChild(img);
-      });
-    }
+</section>
 
-    function createProductCard(prod) {
-      const div = document.createElement('div');
-      div.className = 'product-card';
-      div.innerHTML = `
-        <img src="${prod.image}" alt="${prod.name}" class="product-img">
-        <div class="product-info">
-          <h4>${prod.category}</h4>
-          <h3>${prod.name}</h3>
-          <div class="product-price-row">
-            <span class="product-price">${prod.price}</span>
-            <a href="${prod.link}" target="_blank" class="btn-arrow">&rsaquo;</a>
-          </div>
+
+    <!-- PRODUCT CATALOG SECTION -->
+    <section class="products-section container" id="katalog">
+        <div class="text-center" style="margin-bottom: 20px;">
+            <div class="eyebrow">SAATNYA MEMILIH DESAIN RUMAH ANDA</div>
+            <h2 class="gold-text">PILIH DESAIN DIBAWAH INI SESUAI KEBUTUHAN</h2>
+            <p style="max-width: 700px; margin: 0 auto;">Cukup pilih desain yang Anda suka, konsultasikan penyesuaian dengan kondisi lahan, kemudian siapkan pembangunan Anda.</p>
         </div>
-      `;
-      return div;
-    }
 
-    function renderProducts() {
-      const grid = document.getElementById('productGrid');
-      const extraContainer = document.getElementById('extraProductsContainer');
-      const extraTrack = document.getElementById('extraSliderTrack');
-      
-      grid.innerHTML = '';
-      extraTrack.innerHTML = '';
+        <div class="search-wrapper">
+            <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="searchInput" class="search-input" placeholder="Cari konsep desain (cth: Modern Tropis, Kos 24)...">
+        </div>
 
-      const maxGrid = 10;
-      
-      if (products.length <= maxGrid) {
-        products.forEach(prod => {
-          grid.appendChild(createProductCard(prod));
+        <div class="product-scroll-container" id="productContainer">
+            <!-- Produk 1 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x400/1a1a1a/DAAF08?text=Gambar+Guest+House" alt="Desain Guest House" class="product-img">
+                <div class="product-info">
+                    <span class="product-category">Design Studio</span>
+                    <h3 class="product-title">DESIGN GUEST HOUSE MODERN TROPIS</h3>
+                    <div class="product-bottom">
+                        <span class="product-price">Rp. 399.000</span>
+                        <a href="#harga" class="product-btn-arrow">&rarr;</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Produk 2 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x400/1a1a1a/DAAF08?text=Gambar+Kos+12" alt="Desain Kos 12 Kamar" class="product-img">
+                <div class="product-info">
+                    <span class="product-category">Design Studio</span>
+                    <h3 class="product-title">DESIGN KOS 12 KAMAR</h3>
+                    <div class="product-bottom">
+                        <span class="product-price">Rp. 399.000</span>
+                        <a href="#harga" class="product-btn-arrow">&rarr;</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Produk 3 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x400/1a1a1a/DAAF08?text=Gambar+Kos+24" alt="Desain Kos 24 Kamar" class="product-img">
+                <div class="product-info">
+                    <span class="product-category">Design Studio</span>
+                    <h3 class="product-title">DESIGN KOS 24 KAMAR</h3>
+                    <div class="product-bottom">
+                        <span class="product-price">Rp. 499.000</span>
+                        <a href="#harga" class="product-btn-arrow">&rarr;</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Produk 4 -->
+            <div class="product-card">
+                <img src="https://via.placeholder.com/300x400/1a1a1a/DAAF08?text=Gambar+American+Classic" alt="Desain American Classic" class="product-img">
+                <div class="product-info">
+                    <span class="product-category">Design Studio</span>
+                    <h3 class="product-title">DESIGN RUMAH AMERICAN CLASSIC</h3>
+                    <div class="product-bottom">
+                        <span class="product-price">Rp. 699.000</span>
+                        <a href="#harga" class="product-btn-arrow">&rarr;</a>
+                    </div>
+                </div>
+            </div>
+            <!-- Pesan Jika Tidak Ditemukan -->
+            <div class="no-result" id="noResult">Desain tidak ditemukan. Silakan hubungi admin untuk request desain custom.</div>
+        </div>
+    </section>
+
+
+<!-- NONAKTIF SEMENTARA - PRICING SECTION
+
+<section class="pricing container" id="harga">
+    <h2>AMBIL KEPUTUSAN SEKARANG</h2>
+    <p style="max-width: 600px; margin: 0 auto;">
+        Jangan tunda pembangunan karena desain. Harga akses
+        <em>blueprint</em> ini jauh lebih murah dari pada risiko
+        salah hitung material.
+    </p>
+
+    <div class="price-box">
+        <div class="old-price">Rp 899.000</div>
+        <div class="new-price">Rp 499.000</div>
+        <p style="font-size: 0.9rem;">
+            (Sekali Bayar / Tanpa Biaya Bulanan)
+        </p>
+    </div>
+
+    <a href="#" class="btn"
+       style="font-size: 1.2rem; padding: 20px 40px;">
+        KUNCI HARGA & BELI SEKARANG
+    </a>
+</section>
+
+AKHIR NONAKTIF PRICING SECTION -->
+
+
+    <!-- FAQ SECTION -->
+    <section class="container">
+        <h2 class="text-center">TANYA JAWAB</h2>
+        <div class="faq-container">
+            <details>
+                <summary> Apakah saya perlu bisa pakai AutoCAD? </summary>
+                <p> Tidak. Anda bisa langsung print file PDF-nya dan berikan ke tukang. File DWG hanya bonus jika Anda/arsitek Anda ingin melakukan revisi kecil.</p>
+            </details>
+            <details>
+                <summary>Apakah bisa direvisi ukurannya?</summary>
+                <p>Desain ini sudah fix dan terukur. Namun, file DWG memungkinkan Anda/tukang untuk menggeser sedikit letak pintu atau jendela tanpa merusak struktur utama</p>
+            </details>
+            <details>
+                <summary>Bagaimana cara mengaksesnya?</summary>
+                <p>Setelah melakukan pembayaran, Anda akan langsung diarahkan ke halaman download file. Akses berlaku selamanya.</p>
+            </details>
+        </div>
+    </section>
+    <!-- FOMO / LAST CHANCE SECTION -->
+    <section class="fomo-section">
+        <div class="container text-center">
+            <h2 class="fomo-headline">Stop Sebentar.</h2>
+            <p class="fomo-sub">Kalau Anda menutup halaman ini sekarang, kemungkinan besar yang terjadi adalah:</p>
+
+            <ul class="fomo-list">
+                <li>Anda kembali mengandalkan tukang untuk "ngarang" desain sendiri. Ujung-ujungnya <strong>salah hitung material</strong> dan biaya membengkak.</li>
+                <li>Denah rumah tetap <strong>berantakan dan tidak nyaman</strong>, padahal Anda sudah menghabiskan tabungan puluhan hingga ratusan juta.</li>
+                <li>Sementara itu, tetangga atau kompetitor Anda sudah mulai membangun dengan <strong>desain rapi</strong> yang punya nilai jual tinggi.</li>
+                <li>Beberapa bulan kemudian, Anda mungkin masih di tahap yang sama sambil berkata:</li>
+            </ul>
+
+            <div class="fomo-quote">"Harusnya dari awal gue pakai blueprint yang jelas."</div>
+
+            <p class="text-center" style="color: var(--text-muted); margin-bottom: 40px; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Dan itu yang paling nyesek. Bukan karena mahalnya biaya arsitek, tapi karena <strong>waktu dan uang Anda terbuang percuma</strong> akibat salah perencanaan.
+            </p>
+
+            <div class="highlight-box">
+                <p style="margin: 0;">Anda nggak butuh ijazah arsitek untuk membangun rumah impian. Anda butuh <strong>blueprint yang jelas dan terukur</strong> agar tukang tinggal eksekusi. <strong>Desain Bangun</strong> adalah solusinya.</p>
+            </div>
+
+            <div class="highlight-box fact">
+                <p style="margin: 0; font-weight: 600;">FAKTA: Tukang nggak peduli seberapa mahal lahan Anda. Mereka cuma peduli <strong>seberapa detail gambar kerja</strong> yang Anda berikan agar mereka nggak salah kerja.</p>
+            </div>
+
+            <a href="#harga" class="btn" style="margin-top: 30px; font-size: 1.1rem; padding: 18px 35px;">AMBIL BLUEPRINT SEKARANG</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+
+            <p style="margin-top: 40px; font-size: 0.8rem;">&copy; 2026 Desain Siap Bangun. By ALUSINDO KONTRAKTOR.</p>
+        </div>
+    </footer>
+
+    <!-- MOBILE STICKY BOTTOM BAR -->
+    <div class="mobile-sticky">
+        <div>
+            <div class="price-label">Pilih Desain Anda Mulai Dari</div>
+            <div class="price-val">Rp 399.000</div>
+        </div>
+        <!-- Ganti href dengan link pembayaran Anda -->
+        <a href="#harga" class="btn" style="padding: 10px 20px; font-size: 0.9rem;">BELI SEKARANG</a>
+    </div>
+
+    <!-- SCRIPT FITUR PENCARIAN -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const searchInput = document.getElementById('searchInput');
+            const productContainer = document.getElementById('productContainer');
+            const productCards = productContainer.querySelectorAll('.product-card');
+            const noResultMessage = document.getElementById('noResult');
+
+            searchInput.addEventListener('input', function(e) {
+                const searchTerm = e.target.value.toLowerCase();
+                let hasVisibleProducts = false;
+
+                productCards.forEach(card => {
+                    const title = card.querySelector('.product-title').textContent.toLowerCase();
+                    const category = card.querySelector('.product-category').textContent.toLowerCase();
+
+                    if (title.includes(searchTerm) || category.includes(searchTerm)) {
+                        card.style.display = 'flex';
+                        hasVisibleProducts = true;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                if (hasVisibleProducts) {
+                    noResultMessage.style.display = 'none';
+                } else {
+                    noResultMessage.style.display = 'block';
+                }
+            });
         });
-        extraContainer.classList.remove('active');
-      } else {
-        const gridProducts = products.slice(0, maxGrid);
-        gridProducts.forEach(prod => {
-          grid.appendChild(createProductCard(prod));
+    </script>
+    
+
+<script>
+// TRUST SECTION PHOTO SLIDER
+document.querySelectorAll('.evidence-slider').forEach(slider => {
+
+    const track = slider.querySelector('.evidence-track');
+    const next = slider.querySelector('.evidence-arrow.next');
+    const prev = slider.querySelector('.evidence-arrow.prev');
+
+    if (!track || !next || !prev) return;
+
+    next.addEventListener('click', () => {
+        track.scrollBy({
+            left: track.clientWidth,
+            behavior: 'smooth'
         });
-
-        const extraProducts = products.slice(maxGrid);
-        extraProducts.forEach(prod => {
-          extraTrack.appendChild(createProductCard(prod));
-        });
-        extraContainer.classList.add('active');
-      }
-    }
-
-    function renderAdminProductList() {
-      const list = document.getElementById('adminProductList');
-      list.innerHTML = '';
-      products.forEach((prod, index) => {
-        const item = document.createElement('div');
-        item.style = 'display:flex; justify-content:space-between; align-items:center; background:#f9f9f9; padding:10px; border:1px solid #ddd; border-radius:4px;';
-        item.innerHTML = `
-          <span><b>${prod.name}</b> (${prod.price})</span>
-          <button class="admin-btn red" onclick="deleteProduct(${index})">Hapus</button>
-        `;
-        list.appendChild(item);
-      });
-    }
-
-    renderSlider();
-    renderProducts();
-
-    // ==========================================
-    // LOGIKA PASSWORD & PANEL ADMIN
-    // ==========================================
-    let clickCount = 0;
-    let clickTimer;
-
-    document.getElementById('secretLogo').addEventListener('click', () => {
-      clickCount++;
-      clearTimeout(clickTimer);
-      clickTimer = setTimeout(() => { clickCount = 0; }, 1000);
-
-      if (clickCount >= 5) {
-        clickCount = 0;
-        document.getElementById('adminOverlay').style.display = 'block';
-        document.getElementById('passwordBox').style.display = 'block';
-      }
     });
 
-    function checkPassword() {
-      const pass = document.getElementById('adminPassword').value;
-      if (pass === 'admin123') {
-        document.getElementById('passwordBox').style.display = 'none';
-        document.getElementById('adminPanel').style.display = 'block';
-        document.getElementById('inputSliderImages').value = heroImages.join(', ');
-        renderAdminProductList();
-      } else {
-        alert('Password Salah!');
-      }
-    }
+    prev.addEventListener('click', () => {
+        track.scrollBy({
+            left: -track.clientWidth,
+            behavior: 'smooth'
+        });
+    });
 
-    function closeAdmin() {
-      document.getElementById('adminOverlay').style.display = 'none';
-      document.getElementById('adminPanel').style.display = 'none';
-      document.getElementById('adminPassword').value = '';
-    }
+});
+</script>
 
-    // ==========================================
-    // FUNGSI EDIT DATA
-    // ==========================================
-    function saveSlider() {
-      const val = document.getElementById('inputSliderImages').value;
-      heroImages = val.split(',').map(url => url.trim()).filter(url => url !== '');
-      renderSlider();
-      alert('Slider Berhasil Diperbarui di Layar! Klik "Unduh index.html" untuk menyimpannya permanen.');
-    }
 
-    function addNewProduct() {
-      const name = document.getElementById('prodName').value;
-      const price = document.getElementById('prodPrice').value;
-      const link = document.getElementById('prodLink').value;
-      const image = document.getElementById('prodImage').value;
-      const category = document.getElementById('prodCategory').value;
-
-      if (!name || !price || !link || !image) {
-        alert('Mohon isi semua kolom produk!');
-        return;
-      }
-
-      products.push({ id: Date.now(), category, name, price, link, image });
-      renderProducts();
-      renderAdminProductList();
-
-      document.getElementById('prodName').value = '';
-      document.getElementById('prodPrice').value = '';
-      document.getElementById('prodLink').value = '';
-      document.getElementById('prodImage').value = '';
-
-      alert('Produk Berhasil Ditambahkan di Layar!');
-    }
-
-    function deleteProduct(index) {
-      if (confirm('Yakin ingin menghapus produk ini?')) {
-        products.splice(index, 1);
-        renderProducts();
-        renderAdminProductList();
-      }
-    }
-
-    // ==========================================
-    // FITUR UNDUH HTML
-    // ==========================================
-    function downloadHTML() {
-      document.getElementById('adminOverlay').style.display = 'none';
-      document.getElementById('adminPanel').style.display = 'none';
-      
-      let htmlContent = document.documentElement.outerHTML;
-      const newDataScript = `
-        let heroImages = ${JSON.stringify(heroImages)};
-        let products = ${JSON.stringify(products)};
-      `;
-      const regexData = /let heroImages = \[[\s\S]*?\];\s*let products = \[[\s\S]*?\];/;
-      
-      if (regexData.test(htmlContent)) {
-        htmlContent = htmlContent.replace(regexData, newDataScript);
-      } else {
-        alert("Peringatan: Gagal menyuntikkan data baru secara otomatis.");
-      }
-
-      const blob = new Blob([htmlContent], { type: 'text/html' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'index.html';
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      
-      setTimeout(() => {
-        alert('File berhasil diunduh. Silakan upload ke GitHub.');
-      }, 500);
-    }
-
-    // ==========================================
-    // SLIDER NAVIGATION LOGIC
-    // ==========================================
-    let currentSlide = 0;
-    
-    function moveSlide(direction) {
-      const track = document.getElementById('heroSliderTrack');
-      const total = track.children.length;
-      if(total === 0) return;
-
-      currentSlide += direction;
-      if (currentSlide < 0) currentSlide = total - 1;
-      else if (currentSlide >= total) currentSlide = 0;
-      
-      track.style.transform = `translateX(-${currentSlide * 100}%)`;
-    }
-
-    setInterval(() => { moveSlide(1); }, 4000);
-  </script>
 </body>
+
 </html>
