@@ -1546,7 +1546,140 @@ html {
     scroll-behavior: smooth;
 }
 
-    </style>
+    
+/* =========================================
+   ADMIN PANEL - BLACK & GOLD
+   ========================================= */
+.home-admin-icon{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;margin-right:7px;border:1px solid var(--gold-solid);border-radius:6px;color:var(--gold-solid);font-family:Arial,sans-serif;font-size:21px;line-height:1;vertical-align:middle;cursor:pointer}
+.catalog-loading{width:100%;padding:35px;text-align:center;color:var(--gold-solid)}
+.product-card .product-description{font-size:.82rem;line-height:1.6;color:var(--text-muted);margin:0 0 16px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.product-card .product-bestseller{display:inline-block;align-self:flex-start;margin:0 0 9px;padding:4px 8px;border:1px solid var(--gold-solid);border-radius:20px;color:var(--gold-solid);font-size:.65rem;letter-spacing:.5px}
+.product-card .product-btn-arrow{font-size:0;width:auto;min-width:40px;padding:0 13px;border-radius:20px}
+.product-card .product-btn-arrow::after{content:'BELI';font-size:10px;font-weight:700;letter-spacing:.5px}
+.admin-modal{display:none;position:fixed;inset:0;z-index:5000;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);padding:20px;overflow-y:auto;align-items:center;justify-content:center}
+.admin-modal.is-open{display:flex}
+.admin-login-card,.admin-panel-card{position:relative;width:min(100%,520px);background:linear-gradient(145deg,#19160f,#0d0d0d);border:1px solid rgba(218,175,8,.55);border-radius:16px;padding:30px;box-shadow:0 20px 70px rgba(0,0,0,.7)}
+.admin-panel-card{width:min(100%,1180px);max-height:92vh;overflow-y:auto}
+.admin-close{position:absolute;right:16px;top:12px;border:0;background:transparent;color:#d6ad45;font-size:30px;cursor:pointer}
+.admin-eyebrow{font-size:.72rem;letter-spacing:2px;color:var(--gold-solid);font-weight:700;margin-bottom:8px}
+.admin-login-card h2,.admin-panel-head h2{font-size:1.35rem;color:var(--text-light);margin:0 35px 8px 0}
+.admin-login-card p,.admin-panel-head p{font-size:.88rem;color:var(--text-muted);margin-bottom:22px}
+.admin-modal label{display:block;color:#e8dfc8;font-size:.82rem;margin-bottom:14px}
+.admin-modal input:not([type=checkbox]),.admin-modal textarea{display:block;width:100%;margin-top:7px;padding:12px 13px;border:1px solid rgba(218,175,8,.28);border-radius:8px;background:#090909;color:#fff;font:inherit;font-size:.9rem;outline:none}
+.admin-modal input:focus,.admin-modal textarea:focus{border-color:var(--gold-solid);box-shadow:0 0 0 2px rgba(218,175,8,.1)}
+.admin-modal textarea{resize:vertical;line-height:1.5}
+.admin-submit{width:100%;margin-top:7px}
+.admin-message{min-height:20px;margin-top:12px;color:var(--gold-solid);font-size:.82rem;line-height:1.5}
+.admin-panel-head{position:relative;border-bottom:1px solid rgba(218,175,8,.2);padding-bottom:15px;margin-bottom:20px}
+.admin-panel-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr);gap:24px}
+.admin-form-section,.admin-list-section{background:rgba(255,255,255,.025);border:1px solid rgba(218,175,8,.18);border-radius:12px;padding:20px;min-width:0}
+.admin-form-section h3,.admin-list-section h3{font-family:var(--font-body);font-size:1rem;color:var(--gold-solid);margin-bottom:18px}
+.admin-two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-check{display:flex!important;align-items:center;gap:9px}.admin-check input{accent-color:var(--gold-solid);width:17px;height:17px}
+.admin-form-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.admin-secondary,.admin-logout{border:1px solid rgba(218,175,8,.45);background:transparent;color:#e6d7aa;border-radius:7px;padding:11px 14px;cursor:pointer;font:inherit;font-size:.8rem}
+.admin-list-title{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.admin-product-list{display:flex;flex-direction:column;gap:10px;max-height:650px;overflow:auto}
+.admin-product-row{display:flex;gap:12px;align-items:center;padding:10px;background:rgba(0,0,0,.35);border:1px solid rgba(218,175,8,.15);border-radius:9px}
+.admin-product-row img{width:62px;height:62px;object-fit:cover;border-radius:6px;background:#222}
+.admin-product-row-info{flex:1;min-width:0}.admin-product-row-info strong{display:block;color:#fff;font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.admin-product-row-info small{color:var(--gold-solid);font-size:.75rem}
+.admin-row-actions{display:flex;gap:6px;flex-shrink:0}.admin-row-actions button{border:1px solid rgba(218,175,8,.35);background:#17130a;color:#e8d28b;padding:7px 9px;border-radius:6px;cursor:pointer;font-size:.72rem}.admin-row-actions .delete{border-color:rgba(255,80,80,.4);color:#ff9999}
+.admin-panel-footer{display:flex;justify-content:space-between;align-items:center;gap:12px;border-top:1px solid rgba(218,175,8,.2);margin-top:20px;padding-top:15px;color:var(--text-muted);font-size:.78rem}
+.admin-logout{border-color:#a33;color:#ffaaaa}
+body.admin-open{overflow:hidden}
+@media(max-width:760px){.admin-modal{padding:8px;align-items:flex-start}.admin-login-card,.admin-panel-card{padding:20px 14px;margin:10px 0}.admin-panel-card{max-height:none}.admin-panel-grid{grid-template-columns:1fr}.admin-two-col{grid-template-columns:1fr;gap:0}.admin-product-row{align-items:flex-start}.admin-product-row img{width:48px;height:48px}.admin-row-actions{flex-direction:column}.admin-form-actions .btn{width:100%}}
+
+
+/* FINAL OVERRIDE: PERTAHANKAN DESAIN ASLI, CEGAH HERO TERTUTUP HEADER */
+@media (max-width: 768px) {
+    .hero.container {
+        padding-top: 135px !important;
+        padding-right: 15px !important;
+        padding-bottom: 100px !important;
+        padding-left: 15px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .hero.container {
+        padding-top: 125px !important;
+        padding-bottom: 85px !important;
+    }
+}
+
+
+
+/* PERBAIKAN HEADER MOBILE DAN JARAK HERO - TANPA MENGUBAH DESAIN LAIN */
+@media (max-width: 768px) {
+    header {
+        padding: 9px 10px !important;
+    }
+
+    .header-content {
+        width: 100% !important;
+        gap: 8px !important;
+    }
+
+    .header-content .logo {
+        display: flex !important;
+        align-items: center !important;
+        flex: 1 1 auto !important;
+        min-width: 0 !important;
+        gap: 7px !important;
+        overflow: visible !important;
+        white-space: nowrap !important;
+        font-size: clamp(10px, 2.8vw, 13px) !important;
+    }
+
+    .header-content .logo .home-admin-icon {
+        flex: 0 0 29px !important;
+        width: 29px !important;
+        height: 29px !important;
+        margin: 0 !important;
+        font-size: 19px !important;
+    }
+
+    .header-content .logo .brand-name {
+        display: inline-block !important;
+        flex: 0 1 auto !important;
+        min-width: max-content !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        white-space: nowrap !important;
+        letter-spacing: 0 !important;
+    }
+
+    .header-content > .btn {
+        flex: 0 0 auto !important;
+        max-width: none !important;
+        padding: 9px 8px !important;
+        margin: 0 !important;
+        font-size: clamp(9px, 2.3vw, 11px) !important;
+        line-height: 1.2 !important;
+        white-space: nowrap !important;
+    }
+
+    .hero.container {
+        padding-top: 155px !important;
+        padding-right: 15px !important;
+        padding-bottom: 85px !important;
+        padding-left: 15px !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .header-content { gap: 5px !important; }
+    .header-content .logo { font-size: 10px !important; }
+    .header-content .logo .home-admin-icon {
+        flex-basis: 25px !important; width: 25px !important; height: 25px !important;
+    }
+    .header-content .logo .brand-name { font-size: 10px !important; }
+    .header-content > .btn {
+        padding: 8px 6px !important; font-size: 8.5px !important;
+    }
+    .hero.container { padding-top: 145px !important; }
+}
+</style>
 </head>
 
 <body>
@@ -1554,7 +1687,7 @@ html {
     <!-- HEADER STICKY -->
     <header>
         <div class="header-content">
-            <a href="#" class="logo">DESAIN SIAP BANGUN</a>
+            <a href="#" class="logo" id="adminHomeTrigger" aria-label="Beranda"><span class="home-admin-icon" aria-hidden="true">⌂</span><span class="brand-name">DESAIN SIAP BANGUN</span></a>
             <a href="#katalog" class="btn">AMBIL BLUEPRINT</a>
         </div>
     </header>
@@ -1932,55 +2065,7 @@ yang bertanya "ini maksudnya apa, Pak?"
         </div>
 
         <div class="product-scroll-container" id="productContainer">
-            <!-- Produk 1 -->
-            <div class="product-card">
-                <img src="https://via.placeholder.com/300x400/1a1a1a/DAAF08?text=Gambar+Guest+House" alt="Desain Guest House" class="product-img">
-                <div class="product-info">
-                    <span class="product-category">Design Studio</span>
-                    <h3 class="product-title">DESIGN GUEST HOUSE MODERN TROPIS</h3>
-                    <div class="product-bottom">
-                        <span class="product-price">Rp. 399.000</span>
-                        <a href="#" class="product-btn-arrow">&rarr;</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Produk 2 -->
-            <div class="product-card">
-                <img src="https://via.placeholder.com/300x400/1a1a1a/DAAF08?text=Gambar+Kos+12" alt="Desain Kos 12 Kamar" class="product-img">
-                <div class="product-info">
-                    <span class="product-category">Design Studio</span>
-                    <h3 class="product-title">DESIGN KOS 12 KAMAR</h3>
-                    <div class="product-bottom">
-                        <span class="product-price">Rp. 399.000</span>
-                        <a href="#" class="product-btn-arrow">&rarr;</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Produk 3 -->
-            <div class="product-card">
-                <img src="https://via.placeholder.com/300x400/1a1a1a/DAAF08?text=Gambar+Kos+24" alt="Desain Kos 24 Kamar" class="product-img">
-                <div class="product-info">
-                    <span class="product-category">Design Studio</span>
-                    <h3 class="product-title">DESIGN KOS 24 KAMAR</h3>
-                    <div class="product-bottom">
-                        <span class="product-price">Rp. 499.000</span>
-                        <a href="#" class="product-btn-arrow">&rarr;</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Produk 4 -->
-            <div class="product-card">
-                <img src="https://via.placeholder.com/300x400/1a1a1a/DAAF08?text=Gambar+American+Classic" alt="Desain American Classic" class="product-img">
-                <div class="product-info">
-                    <span class="product-category">Design Studio</span>
-                    <h3 class="product-title">DESIGN RUMAH AMERICAN CLASSIC</h3>
-                    <div class="product-bottom">
-                        <span class="product-price">Rp. 699.000</span>
-                        <a href="#" class="product-btn-arrow">&rarr;</a>
-                    </div>
-                </div>
-            </div>
-            <!-- Pesan Jika Tidak Ditemukan -->
+            <div class="catalog-loading" id="catalogLoading">Memuat katalog desain...</div>
             <div class="no-result" id="noResult">Desain tidak ditemukan. Silakan hubungi admin untuk request desain custom.</div>
         </div>
     </section>
@@ -2079,38 +2164,7 @@ AKHIR NONAKTIF PRICING SECTION -->
         <a href="#katalog" class="btn" style="padding: 10px 20px; font-size: 0.9rem;">BELI SEKARANG</a>
     </div>
 
-    <!-- SCRIPT FITUR PENCARIAN -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const searchInput = document.getElementById('searchInput');
-            const productContainer = document.getElementById('productContainer');
-            const productCards = productContainer.querySelectorAll('.product-card');
-            const noResultMessage = document.getElementById('noResult');
-
-            searchInput.addEventListener('input', function(e) {
-                const searchTerm = e.target.value.toLowerCase();
-                let hasVisibleProducts = false;
-
-                productCards.forEach(card => {
-                    const title = card.querySelector('.product-title').textContent.toLowerCase();
-                    const category = card.querySelector('.product-category').textContent.toLowerCase();
-
-                    if (title.includes(searchTerm) || category.includes(searchTerm)) {
-                        card.style.display = 'flex';
-                        hasVisibleProducts = true;
-                    } else {
-                        card.style.display = 'none';
-                    }
-                });
-
-                if (hasVisibleProducts) {
-                    noResultMessage.style.display = 'none';
-                } else {
-                    noResultMessage.style.display = 'block';
-                }
-            });
-        });
-    </script>
+<!-- SEARCH + ADMIN CATALOG SCRIPT ADA DI BAWAH -->
     
 
 <script>
@@ -2140,6 +2194,148 @@ document.querySelectorAll('.evidence-slider').forEach(slider => {
 });
 </script>
 
+
+
+<!-- ADMIN PANEL DESAIN SIAP BANGUN -->
+<div id="adminAuthModal" class="admin-modal" aria-hidden="true">
+  <div class="admin-login-card">
+    <button type="button" class="admin-close" data-admin-close aria-label="Tutup">×</button>
+    <div class="admin-eyebrow">AREA TERBATAS</div>
+    <h2>LOGIN ADMIN</h2>
+    <p>Masuk untuk mengelola katalog Desain Siap Bangun.</p>
+    <form id="adminLoginForm">
+      <label>Username<input name="username" autocomplete="username" required></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn admin-submit" type="submit">MASUK PANEL ADMIN</button>
+      <div class="admin-message" id="loginMessage" role="status"></div>
+    </form>
+  </div>
+</div>
+
+<div id="adminPanel" class="admin-modal" aria-hidden="true">
+  <div class="admin-panel-card">
+    <div class="admin-panel-head">
+      <div><div class="admin-eyebrow">DESAIN SIAP BANGUN</div><h2>Panel Kelola Produk</h2><p>Kelola katalog tanpa mengubah HTML secara manual.</p></div>
+      <button type="button" class="admin-close" data-admin-close aria-label="Tutup">×</button>
+    </div>
+    <div class="admin-panel-grid">
+      <section class="admin-form-section">
+        <h3 id="productFormTitle">Tambah Produk Baru</h3>
+        <form id="productForm">
+          <input type="hidden" name="id">
+          <label>Nama Produk *<input name="name" required maxlength="120" placeholder="Contoh: Design Rumah Modern Tropis"></label>
+          <div class="admin-two-col">
+            <label>Kategori *<input name="category" required placeholder="Contoh: Rumah Tinggal"></label>
+            <label>Harga Display *<input name="price" required placeholder="Rp 399.000"></label>
+          </div>
+          <label>Link Pembelian / Pembayaran *<input name="paymentUrl" type="url" required placeholder="https://..." ></label>
+          <label>Link Gambar (utama lalu tambahan, pisahkan dengan koma atau baris baru) *<textarea name="imageUrls" rows="3" required placeholder="https://.../utama.jpg&#10;https://.../tampak-depan.jpg"></textarea></label>
+          <label>Deskripsi Lengkap *<textarea name="description" rows="5" required placeholder="Jelaskan isi paket desain, ukuran, fasilitas, dan file yang diterima..."></textarea></label>
+          <label class="admin-check"><input name="bestseller" type="checkbox"> Tandai sebagai Produk Terlaris</label>
+          <div class="admin-form-actions"><button class="btn" type="submit" id="saveProductBtn">SIMPAN PRODUK</button><button class="admin-secondary" type="button" id="resetProductBtn">BATAL / KOSONGKAN</button></div>
+          <div class="admin-message" id="productMessage" role="status"></div>
+        </form>
+      </section>
+      <section class="admin-list-section">
+        <div class="admin-list-title"><h3>Daftar Produk</h3><button type="button" class="admin-secondary" id="refreshProductsBtn">↻ Muat Ulang</button></div>
+        <div id="adminProductList" class="admin-product-list"><p>Memuat data...</p></div>
+      </section>
+    </div>
+    <div class="admin-panel-footer"><span id="adminSessionInfo">Sesi admin aktif</span><button type="button" class="admin-logout" id="adminLogoutBtn">Keluar</button></div>
+  </div>
+</div>
+
+<iframe name="adminApiFrame" id="adminApiFrame" title="API admin" hidden></iframe>
+
+
+<script>
+(() => {
+  'use strict';
+  // Isi setelah Web App Apps Script selesai di-deploy.
+  const API_URL = 'https://script.google.com/macros/s/AKfycbyefoIX9TD9Zig7TrkTY5E7Fog0H0I1nsXRo_kkKT1PZssRyxBjhYCcggeRAazz8eex/exec';
+  const SESSION_KEY = 'dsb_admin_session_v1';
+  const $ = (id) => document.getElementById(id);
+  let products = [];
+  let homeClicks = 0;
+  let homeClickTimer = null;
+  let pendingNonce = null;
+
+  function showModal(id){ $(id).classList.add('is-open'); $(id).setAttribute('aria-hidden','false'); document.body.classList.add('admin-open'); }
+  function hideModal(id){ $(id).classList.remove('is-open'); $(id).setAttribute('aria-hidden','true'); if(!document.querySelector('.admin-modal.is-open')) document.body.classList.remove('admin-open'); }
+  function session(){ try{return JSON.parse(sessionStorage.getItem(SESSION_KEY)||'null')}catch(e){return null} }
+  function setMessage(id,msg,isError=false){ const el=$(id); el.textContent=msg; el.style.color=isError?'#ff9b9b':'var(--gold-solid)'; }
+  function escapeHtml(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+  function validApi(){if(!API_URL.startsWith('https://script.google.com/macros/s/')){alert('URL Apps Script belum dipasang. Ikuti petunjuk di file PETUNJUK-INTEGRASI.txt.');return false;}return true;}
+
+  // GET JSONP untuk membaca katalog publik dari Google Sheets.
+  function jsonp(action,extra={}){return new Promise((resolve,reject)=>{
+    if(!validApi()) return reject(new Error('URL API belum disetel'));
+    const cb='dsbJsonp_'+Date.now()+'_'+Math.floor(Math.random()*100000);
+    const script=document.createElement('script'); const timer=setTimeout(()=>finish(new Error('Koneksi ke database timeout')),15000);
+    function finish(err,data){clearTimeout(timer);delete window[cb];script.remove();err?reject(err):resolve(data);}
+    window[cb]=(data)=>finish(null,data);script.onerror=()=>finish(new Error('Gagal menghubungi database Google Sheets'));
+    const params=new URLSearchParams({action,callback:cb,_:String(Date.now()),...extra});script.src=API_URL+'?'+params.toString();document.head.appendChild(script);
+  });}
+
+  // POST melalui iframe: menghindari CORS preflight pada GitHub Pages.
+  function postAction(action,data={}){return new Promise((resolve,reject)=>{
+    if(!validApi()) return reject(new Error('URL API belum disetel'));
+    const iframe=$('adminApiFrame'); const nonce='n'+Date.now()+Math.random().toString(36).slice(2); pendingNonce=nonce;
+    const form=document.createElement('form');form.method='POST';form.action=API_URL;form.target='adminApiFrame';form.style.display='none';
+    const values={action,nonce,...data};Object.entries(values).forEach(([k,v])=>{const input=document.createElement('input');input.type='hidden';input.name=k;input.value=String(v??'');form.appendChild(input)});
+    const timeout=setTimeout(()=>{cleanup();reject(new Error('Server tidak merespons. Periksa deployment Apps Script.'))},20000);
+    function cleanup(){clearTimeout(timeout);window.removeEventListener('message',onMessage);form.remove();}
+function onMessage(ev){
+  if(!ev.data || typeof ev.data !== 'object') return;
+  if(ev.data.nonce !== nonce) return;
+
+  cleanup();
+
+  if(ev.data.ok) {
+    resolve(ev.data);
+  } else {
+    reject(new Error(ev.data.message || 'Permintaan gagal'));
+  }
+}
+    window.addEventListener('message',onMessage);document.body.appendChild(form);form.submit();
+  });}
+
+  function renderCatalog(list){
+    products=list||[];const container=$('productContainer');const noResult=$('noResult');const loading=$('catalogLoading');if(loading)loading.remove();
+    container.querySelectorAll('.product-card').forEach(el=>el.remove());
+    products.forEach(p=>{
+      const card=document.createElement('article');card.className='product-card';
+      const image=(p.imageUrls||[])[0]||'';
+      card.innerHTML=`<img class="product-img" src="${escapeHtml(image)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.style.opacity='.25';this.alt='Gambar tidak tersedia'">
+        <div class="product-info">${p.bestseller?'<span class="product-bestseller">★ BEST SELLER</span>':''}<span class="product-category">${escapeHtml(p.category)}</span><h3 class="product-title">${escapeHtml(p.name)}</h3><p class="product-description">${escapeHtml(p.description)}</p><div class="product-bottom"><span class="product-price">${escapeHtml(p.price)}</span><a class="product-btn-arrow" href="${escapeHtml(p.paymentUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Beli ${escapeHtml(p.name)}"></a></div></div>`;
+      container.insertBefore(card,noResult);
+    });
+    filterCatalog();
+  }
+  function filterCatalog(){const q=($('searchInput')?.value||'').trim().toLowerCase();let shown=0;document.querySelectorAll('#productContainer .product-card').forEach(card=>{const match=card.textContent.toLowerCase().includes(q);card.style.display=match?'flex':'none';if(match)shown++;});$('noResult').style.display=shown?'none':'block';}
+  async function loadCatalog(){try{const data=await jsonp('list');if(!data.ok)throw new Error(data.message||'Tidak dapat memuat katalog');renderCatalog(data.products||[]);}catch(err){const loading=$('catalogLoading');if(loading)loading.textContent='Katalog belum dapat dimuat. Silakan muat ulang halaman.';console.error(err);}}
+
+  function openAdmin(){if(session()?.token){showModal('adminPanel');loadAdminList();}else{showModal('adminAuthModal');$('loginMessage').textContent='';$('adminLoginForm').reset();}}
+  $('adminHomeTrigger')?.addEventListener('click',(e)=>{e.preventDefault();homeClicks++;clearTimeout(homeClickTimer);homeClickTimer=setTimeout(()=>homeClicks=0,2200);if(homeClicks>=5){homeClicks=0;openAdmin();}});
+  document.querySelectorAll('[data-admin-close]').forEach(b=>b.addEventListener('click',()=>{hideModal('adminAuthModal');hideModal('adminPanel');}));
+  document.querySelectorAll('.admin-modal').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)hideModal(m.id)}));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){hideModal('adminAuthModal');hideModal('adminPanel')}});
+
+  $('adminLoginForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.currentTarget);setMessage('loginMessage','Memeriksa akun...');try{const result=await postAction('login',{username:f.get('username'),password:f.get('password')});sessionStorage.setItem(SESSION_KEY,JSON.stringify({token:result.token,expiresAt:result.expiresAt}));hideModal('adminAuthModal');showModal('adminPanel');await loadAdminList();}catch(err){setMessage('loginMessage',err.message,true);}});
+
+  function fillForm(p){const f=$('productForm');f.elements.id.value=p?.id||'';f.elements.name.value=p?.name||'';f.elements.category.value=p?.category||'';f.elements.price.value=p?.price||'';f.elements.paymentUrl.value=p?.paymentUrl||'';f.elements.imageUrls.value=(p?.imageUrls||[]).join('\n');f.elements.description.value=p?.description||'';f.elements.bestseller.checked=!!p?.bestseller;$('productFormTitle').textContent=p?'Edit Produk':'Tambah Produk Baru';$('saveProductBtn').textContent=p?'UPDATE PRODUK':'SIMPAN PRODUK';}
+  function resetForm(){ $('productForm').reset();fillForm(null);setMessage('productMessage',''); }
+  $('resetProductBtn').addEventListener('click',resetForm);
+  $('productForm').addEventListener('submit',async e=>{e.preventDefault();const s=session();if(!s?.token){setMessage('productMessage','Sesi admin berakhir. Login kembali.',true);return;}const f=new FormData(e.currentTarget);const data={token:s.token,id:f.get('id'),name:f.get('name'),category:f.get('category'),price:f.get('price'),paymentUrl:f.get('paymentUrl'),imageUrls:String(f.get('imageUrls')).split(/[\n,]+/).map(x=>x.trim()).filter(Boolean).join('\n'),description:f.get('description'),bestseller:f.get('bestseller')?'true':'false'};setMessage('productMessage','Menyimpan produk...');try{await postAction('save',data);setMessage('productMessage','Produk berhasil disimpan.');resetForm();await loadAdminList();await loadCatalog();}catch(err){setMessage('productMessage',err.message,true);}});
+
+  async function loadAdminList(){const s=session();if(!s?.token)return;const box=$('adminProductList');box.innerHTML='<p>Memuat produk...</p>';try{const data=await jsonp('adminList',{token:s.token});if(!data.ok)throw new Error(data.message||'Gagal memuat daftar produk');products=data.products||[];if(!products.length){box.innerHTML='<p>Belum ada produk. Tambahkan produk pertama melalui form.</p>';return;}box.innerHTML=products.map(p=>`<div class="admin-product-row"><img src="${escapeHtml((p.imageUrls||[])[0]||'')}" alt="" onerror="this.style.visibility='hidden'"><div class="admin-product-row-info"><strong>${escapeHtml(p.name)}</strong><small>${escapeHtml(p.category)} · ${escapeHtml(p.price)}${p.bestseller?' · BEST SELLER':''}</small></div><div class="admin-row-actions"><button type="button" data-edit="${escapeHtml(p.id)}">Edit</button><button type="button" class="delete" data-delete="${escapeHtml(p.id)}">Hapus</button></div></div>`).join('');}catch(err){box.textContent=err.message;}}
+  $('adminProductList').addEventListener('click',async e=>{const edit=e.target.closest('[data-edit]');const del=e.target.closest('[data-delete]');if(edit){const p=products.find(x=>x.id===edit.dataset.edit);if(p){fillForm(p);$('productForm').scrollIntoView({behavior:'smooth',block:'start'});}return;}if(del){const p=products.find(x=>x.id===del.dataset.delete);if(!p||!confirm('Hapus produk "'+p.name+'"?'))return;try{await postAction('delete',{token:session()?.token,id:p.id});await loadAdminList();await loadCatalog();setMessage('productMessage','Produk dihapus.');}catch(err){setMessage('productMessage',err.message,true);}}});
+  $('refreshProductsBtn').addEventListener('click',loadAdminList);
+  $('adminLogoutBtn').addEventListener('click',async()=>{const s=session();try{if(s?.token)await postAction('logout',{token:s.token});}catch(e){}sessionStorage.removeItem(SESSION_KEY);hideModal('adminPanel');});
+  $('searchInput')?.addEventListener('input',filterCatalog);
+  document.addEventListener('DOMContentLoaded',loadCatalog);if(document.readyState!=='loading')loadCatalog();
+})();
+</script>
 
 </body>
 
