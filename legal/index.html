@@ -1,369 +1,676 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Legal Kontraktor | Premium Project Legal Solutions</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10100e">
+  <meta name="description" content="Legal Kontraktor Sakti — paket dokumen legal siap pakai untuk membantu kontraktor mengelola kesepakatan, invoice, perizinan, survey, dan serah terima proyek.">
+  <title>Legal Kontraktor Sakti | Dokumen Proyek Siap Pakai</title>
+
+  <!-- Typography: Michroma untuk judul, Montserrat untuk seluruh isi -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#10100e;
+      --bg-2:#171713;
+      --panel:#1d1d18;
+      --panel-soft:#24231d;
+      --ink:#f5f1e8;
+      --muted:#b7b1a4;
+      --gold:#e0b84f;
+      --gold-light:#fff0ad;
+      --gold-dark:#9b6b19;
+      --cream:#f4f0e7;
+      --cream-ink:#24231f;
+      --line:rgba(198,166,107,.23);
+      --title:'Michroma',sans-serif;
+      --body:'Montserrat',sans-serif;
+      --max:1160px;
+      --radius:14px;
+      --shadow:0 22px 70px rgba(0,0,0,.32);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:92px}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.75}
+    body,button,a{ -webkit-tap-highlight-color:transparent }
+    img{max-width:100%;display:block}
+    a{color:inherit}
+    .wrap{width:min(var(--max),calc(100% - 44px));margin-inline:auto}
+    .font-title{font-family:var(--title);font-weight:400}
+    .gold{color:var(--gold-light)}
+    .muted{color:var(--muted)}
+    .eyebrow{display:inline-flex;align-items:center;gap:10px;color:var(--gold-light);font:10px var(--title);letter-spacing:.18em;text-transform:uppercase;text-shadow:0 0 14px rgba(255,220,120,.24)}
+    /* Eyebrow pada section terang: teks NILAI LEBIH dibuat hitam agar terbaca */
+    .section.light .eyebrow{color:#111111;text-shadow:none}
+    .eyebrow:before{content:"";width:28px;height:1px;background:var(--gold)}
+    .section{padding:100px 0;position:relative}
+    .section.alt{background:#151510}
+    .section.light{background:var(--cream);color:var(--cream-ink)}
+    .section-head{max-width:790px;margin-bottom:42px}
+    .section-head.center{text-align:center;margin-inline:auto}
+    .section-head.center .eyebrow{justify-content:center}
+    h1,h2,h3,h4,p{margin-top:0}
+    h1,h2,h3{font-family:var(--title);font-weight:400;line-height:1.45;letter-spacing:-.035em}
+    h1{font-size:clamp(27px,4.3vw,53px);max-width:850px;margin:20px 0}
+    h2{font-size:clamp(21px,3vw,34px);margin:14px 0 18px}
+    h3{font-size:17px;line-height:1.55}
+    p{color:var(--muted);margin-bottom:16px}
+    .light p{color:#625e55}
+    .lead{font-size:16px;max-width:760px}
+    .gold-line{width:74px;height:2px;background:linear-gradient(90deg,var(--gold-dark),var(--gold-light));margin:22px 0}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 23px;border:1px solid var(--gold);border-radius:5px;background:linear-gradient(115deg,#8f641b 0%,#d4a83d 18%,#fff0a6 38%,#d8ad43 55%,#fff3bd 68%,#a97922 100%);color:#17130a;text-decoration:none;font:800 12px var(--body);letter-spacing:.045em;text-align:center;border:1px solid #f6df91;box-shadow:0 0 0 1px rgba(255,226,139,.18),0 8px 22px rgba(224,184,79,.25),0 0 30px rgba(224,184,79,.16),inset 0 1px 0 rgba(255,255,255,.75);transition:transform .2s,box-shadow .2s,filter .2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 0 0 1px rgba(255,238,174,.35),0 14px 38px rgba(224,184,79,.38),0 0 34px rgba(255,220,110,.22);filter:brightness(1.08)}
+    .btn.outline{background:transparent;color:var(--gold-light);box-shadow:none}
+    .btn.outline:hover{background:rgba(198,166,107,.08)}
+    .small-note{font-size:11px;color:#a9a294;margin:12px 0 0}
+    .nav{position:sticky;top:0;z-index:50;background:rgba(16,16,14,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(198,166,107,.18)}
+    .nav-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px}
+    .nav-brand{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+    .brand{font:14px var(--title);letter-spacing:.12em;color:#fff;text-decoration:none;white-space:nowrap}
+    .brand span{color:var(--gold)}
+    .top-meta{font-size:9px;letter-spacing:.14em;color:#a9a294;text-transform:uppercase;white-space:nowrap}
+    .nav-links{display:flex;align-items:center;gap:25px}
+    .nav-links a{font-size:11px;font-weight:600;color:#d0c9bb;text-decoration:none;transition:color .2s}
+    .nav-links a:hover{color:var(--gold-light)}
+    .nav .btn{padding:11px 16px;font-size:10px}
+    .menu-toggle{display:none;border:1px solid var(--line);background:transparent;color:var(--gold-light);border-radius:4px;padding:9px 12px;font:600 11px var(--body)}
+    .hero{position:relative;overflow:hidden;min-height:690px;display:flex;align-items:center;background:
+      radial-gradient(ellipse at 78% 40%,rgba(255,202,82,.23),transparent 34%),
+      radial-gradient(ellipse at 8% 90%,rgba(218,164,55,.13),transparent 38%),
+      radial-gradient(ellipse at 52% 0%,rgba(255,231,155,.07),transparent 28%),
+      linear-gradient(110deg,#10100e 0%,#171611 58%,#10100e 100%)}
+    .hero:before{content:"";position:absolute;inset:0;opacity:.16;background-image:linear-gradient(rgba(198,166,107,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(198,166,107,.1) 1px,transparent 1px);background-size:66px 66px;mask-image:linear-gradient(90deg,black,transparent 85%)}
+    .hero:after{content:"";position:absolute;width:470px;height:470px;border:1px solid rgba(198,166,107,.16);border-radius:50%;right:-120px;top:80px;box-shadow:0 0 0 42px rgba(198,166,107,.025),0 0 0 86px rgba(198,166,107,.02)}
+    .hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.12fr .88fr;gap:50px;align-items:center;padding:88px 0}
+    .hero-copy{max-width:720px}
+    .hero h1 span{color:var(--gold-light)}
+    .hero-copy>p{font-size:15px;max-width:650px;color:#c4beb1}
+    .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:13px;margin-top:28px}
+    .hero-trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:25px;color:#c0b9ab;font-size:11px}
+    .hero-trust span:before{content:"✓";color:var(--gold-light);margin-right:8px;font-weight:800}
+    .hero-visual{position:relative;min-height:440px;display:grid;place-items:center}
+    .document-stack{position:relative;width:min(100%,430px);height:390px}
+    .doc-sheet{position:absolute;width:260px;height:340px;background:#e9e3d5;color:#25231e;padding:27px 24px;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid #fff}
+    .doc-sheet.back{right:5px;top:8px;transform:rotate(8deg);background:#d8cfbd}
+    .doc-sheet.mid{left:18px;top:25px;transform:rotate(-7deg);background:#f4f0e7}
+    .doc-sheet.front{left:85px;top:35px;transform:rotate(2deg);z-index:2}
+    .doc-brand{font:10px var(--title);letter-spacing:.1em;color:#80643b;border-bottom:1px solid #c9b88e;padding-bottom:12px}
+    .doc-title{font:13px var(--title);line-height:1.7;margin:20px 0 16px}
+    .doc-rule{height:5px;background:#cfc8b9;margin:10px 0;border-radius:2px}
+    .doc-rule.short{width:58%}
+    .doc-rule.midline{width:78%}
+    .doc-stamp{position:absolute;right:18px;bottom:26px;border:2px solid #9e7b43;color:#9e7b43;border-radius:50%;width:68px;height:68px;display:grid;place-items:center;text-align:center;font:8px var(--title);transform:rotate(-14deg)}
+    .hero-visual-label{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;padding:10px 17px;background:rgba(16,16,14,.88);border:1px solid rgba(255,222,137,.55);color:var(--gold-light);font:9px var(--title);letter-spacing:.13em;box-shadow:0 0 24px rgba(224,184,79,.12),inset 0 0 18px rgba(224,184,79,.05)}
+    .hero-offer{display:flex;flex-direction:column;gap:15px;margin-top:22px;padding:14px;border:1px solid rgba(255,218,128,.62);background:linear-gradient(145deg,rgba(39,32,17,.94),rgba(15,15,12,.96));border-radius:8px;box-shadow:0 0 24px rgba(224,184,79,.12),inset 0 0 18px rgba(224,184,79,.045);max-width:510px}
+    .hero-offer-main{display:flex;align-items:center;justify-content:center;width:100%;min-height:42px;text-align:center;padding:8px 18px;font:600 12px var(--body);letter-spacing:.06em;color:var(--gold-light);margin-inline:auto;cursor:default}
+    .hero-offer-prices{display:flex;align-items:stretch;gap:12px}
+    .hero-old-wrap{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:8px 10px}
+    .hero-offer small{display:block;color:#c6b995;font-size:10px;letter-spacing:.07em;margin-bottom:5px}
+    .old-price{text-decoration:line-through;text-decoration-color:#ed5148;text-decoration-thickness:3px;color:#e36a60;font-size:clamp(22px,2.5vw,28px);line-height:1.2;font-weight:900;letter-spacing:-.045em;white-space:nowrap}
+    .hero-buy-price{flex:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:10px 14px;border:1px solid #ffe59a;border-radius:6px;text-decoration:none;color:#21190a;background:linear-gradient(115deg,#a97820 0%,#fff0a8 38%,#d5a33c 68%,#f8df91 100%);box-shadow:0 0 18px rgba(255,213,100,.3),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .2s,box-shadow .2s}
+    .hero-buy-price:hover{transform:translateY(-2px);box-shadow:0 0 26px rgba(255,213,100,.48)}
+    .hero-buy-price small{color:#34260e;font-weight:800}
+    .hero-buy-price strong{font-size:clamp(20px,2.3vw,26px);line-height:1.1;font-weight:900;letter-spacing:-.04em;white-space:nowrap}
+    .trust-strip{background:#1a1914;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .trust-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+    .trust-item{padding:22px 15px;text-align:center;border-right:1px solid var(--line);font-size:11px;color:#d4cbb9}
+    .trust-item:last-child{border:0}
+    .trust-item strong{display:block;font:10px var(--title);color:var(--gold-light);margin-bottom:5px}
+    .problem-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:36px}
+    .problem-card{padding:24px;border:1px solid var(--line);background:linear-gradient(145deg,#1c1c17,#151510);border-radius:9px;display:grid;grid-template-columns:42px 1fr;gap:15px}
+    .problem-icon{width:40px;height:40px;border:1px solid rgba(198,166,107,.4);display:grid;place-items:center;color:var(--gold-light);font-size:17px;border-radius:7px}
+    .problem-card h3{font:600 14px var(--body);margin:0 0 7px;color:#f1eadc}
+    .problem-card p{font-size:12px;margin:0;line-height:1.7}
+    .callout{margin-top:32px;padding:23px 26px;border-left:3px solid var(--gold);background:rgba(198,166,107,.07);color:#e8dfcd}
+    .callout p{margin:0;color:#d1c7b5}
+    .solution-intro{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:34px}
+    .solution-intro p{max-width:500px;margin:0}
+    .doc-groups{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .doc-group{padding:27px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,#202019,#171712)}
+    .doc-group.wide{grid-column:1/-1}
+    .group-head{display:flex;align-items:center;gap:13px;margin-bottom:18px}
+    .group-icon{width:43px;height:43px;border-radius:8px;background:rgba(198,166,107,.1);border:1px solid var(--line);display:grid;place-items:center;color:var(--gold-light);font-size:19px}
+    .group-head h3{margin:0;font-size:14px;color:var(--gold-light)}
+    .doc-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+    .doc-list li{display:flex;gap:11px;color:#d8d1c4;font-size:12px;line-height:1.65}
+    .doc-list li:before{content:"✓";color:var(--gold);font-weight:800}
+    .doc-list b{color:#fff}
+    .group-note{font-size:12px;color:#aaa394;margin:-5px 0 15px}
+    .mid-cta{text-align:center;margin-top:40px}
+    .mid-cta p{font-size:11px;margin:12px 0 0}
+    .comparison{width:100%;border-collapse:collapse;margin-top:32px;border:1px solid #ddd5c5;background:#fff}
+    .comparison th,.comparison td{padding:17px 18px;text-align:left;border:1px solid #ded8cc;vertical-align:top;font-size:12px;line-height:1.7}
+    .comparison th{background:#e8e0d0;color:#403a2e;font:10px var(--title);letter-spacing:.04em}
+    .comparison td:first-child{color:#706b61;width:50%}
+    .comparison td:last-child{color:#3d392f}
+    .comparison strong{color:#846536}
+    .benefit-note{margin-top:30px;padding:27px;border:1px solid #d9cfbb;background:#fffdf8}
+    .benefit-note p{color:#555047;margin:0}
+    .benefit-note strong{color:#80643b}
+    .price-section{background:radial-gradient(ellipse at 50% 0%,rgba(198,166,107,.12),transparent 55%),#11110e}
+    .price-card{display:grid;grid-template-columns:1.1fr .9fr;border:1px solid rgba(255,218,126,.62);border-radius:13px;overflow:hidden;background:linear-gradient(145deg,#211d12,#17150f);box-shadow:0 0 0 1px rgba(224,184,79,.12),0 20px 75px rgba(0,0,0,.42),0 0 42px rgba(224,184,79,.10)}
+    .price-main{padding:43px}
+    .price-side{padding:43px;background:linear-gradient(145deg,#272319,#191811);border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center}
+    .price-main h2{color:#f7f0e2}
+    .included{list-style:none;padding:0;margin:25px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .included li{font-size:12px;color:#d9d1c2}
+    .included li:before{content:"✓";color:var(--gold-light);margin-right:9px}
+    .price-label{font-size:10px;color:#bcb3a3;letter-spacing:.12em;text-transform:uppercase}
+    .price-old{font-size:clamp(34px,5vw,48px);line-height:1.2;font-weight:800;letter-spacing:-.04em;color:#b7a987;text-decoration:line-through;margin:7px 0;white-space:nowrap}
+    .price-now{font-size:clamp(34px,5vw,48px);line-height:1.2;font-weight:800;color:var(--gold-light);letter-spacing:-.04em;text-shadow:0 0 24px rgba(255,215,105,.24),0 2px 0 rgba(105,70,15,.35)}
+    .price-detail{font-size:12px;color:#c2baaa;margin:15px 0 23px}
+    .bonus{margin-top:23px;padding-top:20px;border-top:1px solid var(--line)}
+    .bonus h3{font-size:13px;color:var(--gold-light);margin-bottom:12px}
+    .bonus ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+    .bonus li{font-size:11px;color:#d6cebf}
+    .bonus li:before{content:"＋";color:var(--gold);margin-right:8px}
+    .bonus-total{font-size:10px;color:var(--gold-light);margin-top:12px}
+    .notice{font-size:10px;color:#a49c8e;margin-top:18px;line-height:1.7}
+    .faq-wrap{max-width:850px;margin:auto}
+    .faq-item{border-bottom:1px solid var(--line)}
+    .faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:21px 0;border:0;background:transparent;color:#f0e9db;text-align:left;font:600 13px var(--body);cursor:pointer}
+    .faq-q span:last-child{font-size:20px;color:var(--gold-light);transition:transform .2s}
+    .faq-a{display:none;padding:0 35px 20px 0}
+    .faq-a p{font-size:12px;margin:0}
+    .faq-item.open .faq-a{display:block}
+    .faq-item.open .faq-q span:last-child{transform:rotate(45deg)}
+    .closing{position:relative;overflow:hidden;background:linear-gradient(130deg,#211d14,#11110e 65%);border-block:1px solid var(--line)}
+    .closing:after{content:"";position:absolute;width:360px;height:360px;border:1px solid rgba(198,166,107,.15);border-radius:50%;right:-110px;top:-150px;box-shadow:0 0 0 35px rgba(198,166,107,.025),0 0 0 75px rgba(198,166,107,.02)}
+    .closing-inner{position:relative;z-index:2;max-width:850px;margin:auto;text-align:center}
+    .closing h2{font-size:clamp(22px,3.5vw,38px)}
+    .closing p{max-width:730px;margin:0 auto 18px}
+    .choice-box{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:left;margin:30px auto;max-width:740px}
+    .choice{padding:19px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:7px}
+    .choice strong{display:block;color:var(--gold-light);font-size:14px;margin-bottom:5px}
+    .choice span{font-size:11px;color:#b9b1a2}
+    footer{padding:35px 0 105px;background:#090907;color:#a9a294;font-size:11px}
+    .footer-inner{display:flex;justify-content:space-between;align-items:center;gap:20px}
+    .footer-brand{font:13px var(--title);color:#fff;letter-spacing:.1em}
+    .footer-brand span{color:var(--gold)}
+    .footer-copy{max-width:540px;text-align:right}
+    .sticky-buy{position:fixed;z-index:999;left:0;right:0;bottom:0;padding:11px 0 calc(11px + env(safe-area-inset-bottom));background:rgba(10,10,8,.96);backdrop-filter:blur(14px);border-top:1px solid rgba(198,166,107,.3);transform:translateY(0);visibility:visible;opacity:1;transition:none}
+    .sticky-buy.show{transform:translateY(0);visibility:visible;opacity:1}
+    .sticky-inner{display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .sticky-copy small{display:block;color:#aaa394;font-size:9px}
+    .sticky-copy strong{font-size:16px;color:var(--gold-light)}
+    .sticky-buy .btn{padding:13px 18px;font-size:10px;white-space:nowrap}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+    .reveal.visible{opacity:1;transform:none}
+
+    /* Gold luxury polish: metallic highlights and soft golden glow */
+    .gold, .hero h1 span, .solution-intro h2 span {
+      background:linear-gradient(105deg,#9b6b19 0%,#e4bd59 22%,#fff2b2 42%,#d5a63a 62%,#fff0a4 78%,#9b6b19 100%);
+      -webkit-background-clip:text;background-clip:text;color:transparent;
+      text-shadow:0 0 22px rgba(230,185,75,.10);
+    }
+    .problem-card,.doc-group,.choice,.benefit-note {
+      box-shadow:inset 0 1px 0 rgba(255,238,184,.035),0 10px 30px rgba(0,0,0,.12);
+    }
+    .problem-icon,.group-icon {
+      color:#ffe8a0;
+      border-color:rgba(255,218,126,.48);
+      background:linear-gradient(145deg,rgba(255,218,126,.16),rgba(153,105,28,.07));
+      box-shadow:0 0 20px rgba(224,184,79,.08),inset 0 1px 0 rgba(255,255,255,.10);
+    }
+    .hero-offer,.trust-strip,.sticky-buy {
+      border-color:rgba(255,218,126,.34);
+    }
+    .price-side {
+      background:radial-gradient(ellipse at 50% 0%,rgba(255,214,113,.13),transparent 55%),linear-gradient(145deg,#302719,#191811);
+    }
+    .price-now,.hero-price {
+      text-shadow:0 0 24px rgba(255,215,105,.28),0 2px 0 rgba(105,70,15,.35);
+    }
+    .btn:focus-visible,.faq-q:focus-visible {
+      outline:2px solid #fff0ad;outline-offset:4px;
+    }
+
+    @media(max-width:900px){
+      .hero-grid{grid-template-columns:1fr .8fr;gap:20px}
+      .hero-visual{transform:scale(.9)}
+      .nav-links{gap:14px}
+      .price-main,.price-side{padding:30px}
+    }
+    @media(max-width:700px){
+      body{font-size:14px}
+      .wrap{width:min(100% - 34px,var(--max))}
+      .nav-inner{min-height:66px;gap:10px}
+      .nav-brand{gap:5px}
+      .brand{font-size:10px;letter-spacing:.08em}
+      .top-meta{font-size:7px;letter-spacing:.055em}
+      .nav-links{display:flex;align-items:center;gap:0}
+      .nav-links a{padding:0;border:0}
+      .nav-links .nav-cta{margin:0}
+      .nav-links .btn{width:auto;white-space:nowrap;padding:11px 18px;font-size:10px}
+      .hero{min-height:auto}
+      .hero-grid{grid-template-columns:1fr;padding:66px 0 55px;gap:25px}
+      .hero h1{font-size:clamp(25px,7vw,36px);line-height:1.5}
+      .hero-copy>p{font-size:13px}
+      .hero-offer{width:100%;padding:12px;gap:12px}
+      .hero-offer-main{font-size:10px;min-height:38px;padding:8px 10px;text-align:center}
+      .hero-offer-prices{gap:8px}
+      .hero-old-wrap{padding:7px 4px}
+      .hero-offer small{font-size:8px}
+      .old-price{font-size:clamp(21px,5.8vw,26px)}
+      .hero-buy-price{padding:10px 8px}
+      .hero-buy-price strong{font-size:clamp(18px,5vw,22px)}
+      .hero-visual{min-height:330px;transform:none;margin-top:0}
+      .document-stack{height:305px;max-width:350px}
+      .doc-sheet{width:205px;height:270px;padding:20px}
+      .doc-sheet.front{left:65px}
+      .doc-sheet.mid{left:5px}
+      .doc-title{font-size:10px;margin:14px 0}
+      .doc-rule{height:4px;margin:8px 0}
+      .doc-stamp{width:54px;height:54px;font-size:6px}
+      .hero-visual-label{font-size:7px}
+      .hero-offer{width:100%;justify-content:space-between}
+      .hero-actions .btn{width:100%}
+      .trust-grid{grid-template-columns:1fr 1fr}
+      .trust-item{border-bottom:1px solid var(--line);font-size:10px;padding:16px 8px}
+      .trust-item:nth-child(2){border-right:0}
+      .trust-item:nth-child(3),.trust-item:nth-child(4){border-bottom:0}
+      .section{padding:68px 0}
+      .section-head{margin-bottom:30px}
+      .problem-grid,.doc-groups{grid-template-columns:1fr}
+      .doc-group.wide{grid-column:auto}
+      .problem-card{padding:19px}
+      .solution-intro{display:block}
+      .solution-intro p{margin-top:12px}
+      .comparison th,.comparison td{padding:12px 10px;font-size:10px}
+      .comparison th{font-size:8px}
+      .price-card{grid-template-columns:1fr}
+      .price-side{border-left:0;border-top:1px solid var(--line)}
+      .price-main,.price-side{padding:25px 21px}
+      .included{grid-template-columns:1fr}
+      .choice-box{grid-template-columns:1fr}
+      .footer-inner{display:block}
+      .footer-copy{text-align:left;margin-top:14px}
+      footer{padding-bottom:100px}
+      .sticky-inner{width:calc(100% - 24px)}
+      .sticky-copy small{font-size:8px}
+      .sticky-copy strong{font-size:14px}
+      .sticky-buy .btn{padding:12px 12px;font-size:9px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      html{scroll-behavior:auto}
+      *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+      .reveal{opacity:1;transform:none}
+    }
     
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        /* --- CSS VARIABLES --- */
-        :root {
-            --bg-dark: #0a0a0a;
-            --bg-panel: #121212;
-            --bg-panel-light: #1a1a1a;
-            --gold-primary: #D4AF37;
-            --gold-light: #F3E5AB;
-            --gold-dark: #AA7F1B;
-            --text-light: #E0E0E0;
-            --text-muted: #A0A0A0;
-            --border-gold: rgba(212, 175, 55, 0.3);
-            --gold-gradient: linear-gradient(135deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);
-        }
 
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: start;
+  padding: 45px 0 25px;
+}
 
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
-            line-height: 1.7;
-            overflow-x: hidden;
-            background-image: radial-gradient(circle at 50% 0%, #1a1a1a 0%, #0a0a0a 70%);
-        }
+/* Kolom kiri */
+.footer-brand {
+  text-align: left;
+  justify-self: start;
+  max-width: 300px;
+}
 
-        h1, h2, h3, h4, .logo, .hero-badge { font-family: 'Michroma', sans-serif; font-weight: 400; letter-spacing: 1px; }
-        a { text-decoration: none; color: inherit; }
-        .container { width: 90%; max-width: 1200px; margin: 0 auto; padding: 0 15px; }
+/* Kolom kanan */
+.footer-copy {
+  text-align: right;
+  justify-self: end;
+  max-width: 520px;
+  font-size: 12px;
+  line-height: 1.8;
+  color: #aaa394;
+}
 
-        /* --- BUTTONS --- */
-        .btn-gold {
-            display: inline-block; background: var(--gold-gradient); color: #111; padding: 16px 40px;
-            font-family: 'Montserrat', sans-serif; font-size: 1rem; font-weight: 700; border-radius: 2px;
-            text-transform: uppercase; letter-spacing: 2px; transition: all 0.4s ease;
-            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.2); border: 1px solid #D4AF37; cursor: pointer; position: relative; overflow: hidden;
-        }
-        .btn-gold:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4); color: #000; }
+/* Copyright tetap di tengah */
+.footer-copyright {
+  grid-column: 1 / -1;
+  text-align: center;
+  border-top: 1px solid rgba(198,166,107,.15);
+  padding-top: 20px;
+  margin-top: 15px;
+}
 
-        .btn-outline-gold {
-            display: inline-block; background: transparent; color: var(--gold-primary); padding: 14px 35px;
-            font-family: 'Montserrat', sans-serif; font-size: 0.95rem; font-weight: 600; border-radius: 2px;
-            text-transform: uppercase; letter-spacing: 2px; border: 1px solid var(--gold-primary); transition: all 0.4s ease; cursor: pointer;
-        }
-        .btn-outline-gold:hover { background: rgba(212, 175, 55, 0.1); color: var(--gold-light); border-color: var(--gold-light); }
+/* Tampilan mobile */
+@media (max-width: 700px) {
+  .footer-inner {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
 
-        /* --- NAVBAR --- */
-        nav { background: rgba(10, 10, 10, 0.9); backdrop-filter: blur(10px); padding: 20px 0; position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--border-gold); }
-        .nav-content { display: flex; justify-content: space-between; align-items: center; }
-        .logo { color: var(--text-light); font-size: 1.2rem; }
-        .logo span { color: var(--gold-primary); }
+  .footer-brand {
+    text-align: center;
+    justify-self: center;
+  }
 
-        /* =========================================
-           PERBAIKAN HERO SECTION (GRID SYSTEM)
-           ========================================= */
-        .hero {
-            padding: 80px 0 100px;
-            position: relative;
-            border-bottom: 1px solid var(--border-gold);
-            display: flex;
-            align-items: center;
-            min-height: 80vh;
-        }
-        .hero::before {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-            background: url('https://www.transparenttextures.com/patterns/stardust.png');
-            opacity: 0.3; pointer-events: none;
-        }
-        
-        /* Grid untuk membagi kiri (teks) dan kanan (gambar) di Desktop */
-        .hero-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr; /* 2 kolom sama besar */
-            gap: 50px;
-            align-items: center;
-            position: relative;
-            z-index: 2;
-        }
+  .footer-copy {
+    text-align: center;
+    justify-self: center;
+  }
 
-        .hero-text { text-align: left; }
-        
-        .hero-badge {
-            display: inline-block; color: var(--gold-primary); font-size: 0.75rem; letter-spacing: 3px;
-            text-transform: uppercase; margin-bottom: 25px; border-bottom: 1px solid var(--gold-primary); padding-bottom: 5px;
-        }
-        
-        .hero h1 { font-size: 2.8rem; margin-bottom: 25px; line-height: 1.3; color: var(--text-light); }
-        .hero h1 span { color: var(--gold-primary); background: var(--gold-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-        .hero p { font-size: 1rem; margin-bottom: 35px; color: var(--text-muted); font-weight: 300; }
-
-        /* Gambar di Kanan */
-        .hero-image-wrapper {
-            position: relative;
-            display: flex;
-            justify-content: flex-end; /* Gambar merapat ke kanan */
-        }
-        
-        .hero-image {
-            width: 100%;
-            max-width: 600px;
-            border-radius: 10px;
-            border: 2px solid var(--gold-dark);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 30px rgba(212, 175, 55, 0.15);
-            transition: transform 0.4s ease;
-        }
-        .hero-image:hover { transform: translateY(-5px) scale(1.02); }
-
-
-        /* =========================================
-           RESPONSIVE (TAMPILAN HP)
-           ========================================= */
-        @media (max-width: 900px) {
-            .hero {
-                padding: 60px 0 80px;
-                text-align: center;
-            }
-            /* Ubah grid menjadi 1 kolom agar gambar turun ke bawah */
-            .hero-container {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-            .hero-text { text-align: center; }
-            .hero-image-wrapper { justify-content: center; }
-            .hero h1 { font-size: 1.8rem; }
-            .hero p { font-size: 0.95rem; }
-            .hero-image { max-width: 100%; }
-        }
-
-        /* CSS Untuk Section Lainnya (Tetap sama) */
-        .section-title { text-align: center; font-size: 2rem; margin-bottom: 20px; color: var(--text-light); line-height: 1.4; }
-        .section-title span { color: var(--gold-primary); }
-        .section-divider { width: 80px; height: 2px; background: var(--gold-gradient); margin: 0 auto 50px; }
-        
-        .pain-points { padding: 100px 0; background-color: var(--bg-panel); }
-        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .luxury-card { background: var(--bg-panel-light); border: 1px solid #2a2a2a; position: relative; overflow: hidden; }
-        .card-image { width: 100%; height: 180px; object-fit: cover; border-bottom: 1px solid #2a2a2a; filter: grayscale(30%) brightness(0.8); }
-        .card-content { padding: 30px; }
-        .luxury-card i { font-size: 1.8rem; color: var(--gold-primary); margin-bottom: 20px; }
-        .luxury-card h3 { font-size: 1rem; margin-bottom: 15px; color: var(--gold-light); line-height: 1.5; }
-        .luxury-card p { color: var(--text-muted); font-size: 0.95rem; }
-
-        .paket-section { padding: 100px 0; background-color: var(--bg-dark); border-top: 1px solid var(--border-gold); border-bottom: 1px solid var(--border-gold); }
-        .paket-preview-image { display: block; max-width: 100%; width: 900px; margin: 0 auto 50px; border-radius: 8px; border: 1px solid var(--border-gold); }
-        .grid-paket { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
-        .paket-box { background: linear-gradient(180deg, #141414 0%, #0a0a0a 100%); padding: 30px; border: 1px solid #2a2a2a; border-top: 3px solid var(--gold-primary); }
-        .paket-box h3 { font-size: 0.85rem; margin-bottom: 20px; color: var(--gold-primary); text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #2a2a2a; padding-bottom: 15px; }
-        .paket-box ul { list-style: none; }
-        .paket-box ul li { margin-bottom: 12px; font-size: 0.9rem; display: flex; align-items: flex-start; gap: 12px; color: var(--text-muted); }
-        .paket-box ul li i { color: var(--gold-primary); margin-top: 3px; }
-
-        .benefit { padding: 100px 0; background-color: var(--bg-panel); }
-        .benefit-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
-        .benefit-image-wrapper { border: 2px solid var(--gold-dark); border-radius: 5px; overflow: hidden; }
-        .benefit-image { width: 100%; display: block; }
-        .grid-benefit { display: grid; grid-template-columns: 1fr; gap: 30px; }
-        .benefit-item { display: flex; gap: 20px; align-items: flex-start; }
-        .benefit-icon { font-size: 1.2rem; color: var(--gold-primary); background: rgba(212, 175, 55, 0.1); padding: 15px; border: 1px solid var(--border-gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; min-width: 50px; min-height: 50px; }
-        .benefit-item h4 { font-size: 0.95rem; margin-bottom: 5px; color: var(--text-light); }
-        .benefit-item p { color: var(--text-muted); font-size: 0.9rem; }
-
-        .cta-penutup { padding: 100px 0; background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%); text-align: center; border-top: 1px solid var(--gold-dark); }
-        .cta-penutup h2 { font-size: 2rem; margin-bottom: 20px; color: var(--gold-light); }
-        .cta-penutup p { font-size: 1.1rem; margin-bottom: 40px; color: var(--text-muted); font-weight: 300; }
-
-        footer { background-color: #050505; color: #666; text-align: center; padding: 40px 0; font-size: 0.85rem; border-top: 1px solid #1a1a1a; letter-spacing: 1px; }
-
-        @media (max-width: 900px) {
-            .benefit-wrapper { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 768px) {
-            .section-title { font-size: 1.4rem; }
-            .cta-penutup h2 { font-size: 1.4rem; }
-            .nav-content { flex-direction: column; gap: 15px; }
-            .btn-gold { padding: 14px 25px; font-size: 0.85rem; }
-            .logo { font-size: 1rem; }
-        }
-    </style>
+  .footer-copyright {
+    grid-column: 1;
+  }
+}
+  </style>
 </head>
 <body>
+  <!-- GANTI LINK_CHECKOUT di bagian konfigurasi JavaScript paling bawah -->
+  <nav class="nav" aria-label="Navigasi utama">
+    <div class="wrap nav-inner">
+      <div class="nav-brand">
+        <a class="brand" href="#top">LEGAL <span>KONTRAKTOR SAKTI</span></a>
+        <div class="top-meta">Dokumen Proyek • Siap Pakai • Sekali Bayar</div>
+      </div>
+      <div class="nav-links">
+        <a class="nav-cta" href="#harga"><span class="btn">BELI SEKARANG ↗</span></a>
+      </div>
+    </div>
+  </nav>
 
-    <!-- NAVBAR -->
-    <nav>
-        <div class="container nav-content">
-            <div class="logo">LEGAL<span> KONTRAKTOR</span></div>
-            <div>ALUSINDO KONTRAKTOR</div>
-        </div>
-    </nav>
-
-    <!-- HERO SECTION (SUDAH DIPERBAIKI) -->
+  <main id="top">
     <header class="hero">
-        <div class="container hero-container">
-            
-            <!-- Bagian Kiri: Teks -->
-            <div class="hero-text">
-                <div class="hero-badge">99% masalah proyek karena legalnya berantakan</div>
-                <h1>Solusi Keamanan <span>Legalitas Proyek</span></h1>
-                <p>Amankan bisnis dan proyek Anda dengan perangkat hukum komprehensif. Mulai dari <strong>Surat Izin Tetangga, Kontrak Kerja Eksklusif, Sistem Termin & Retensi, hingga Berita Acara Serah Terima (BAST)</strong> yang dirancang dengan presisi.</p>
-                <a href="#beli" class="btn-gold">Ya, Saya Butuh Paket Ini</a>
-                <p style="margin-top: 25px; font-size: 0.8rem; color: #666; letter-spacing: 1px;">EXCLUSIVE ACCESS • INSTANT DOWNLOAD • PDF & WORD</p>
+      <div class="wrap hero-grid">
+        <div class="hero-copy reveal">
+          <h1>Proyek Jalan, <span>Legalitas Ambyar?</span> Stop Risiko Itu Sekarang.</h1>
+          <p>Ambil dokumen <strong>legal kontraktor sakti</strong>  siap pakai ini &rarr; SPK, Kontrak Kerja, Invoice Termin & Retensi, Surat Izin Tetangga, sampai BAST. <br>Tinggal download, isi identitas perusahaan, langsung pakai.</p>
+          <div class="hero-offer">
+            <div class="hero-offer-main" aria-label="Catatan paket">AMBIL LEGAL KONTRAKTOR SAKTI SEKARANG</div>
+            <div class="hero-offer-prices">
+              <div class="hero-old-wrap"><small>HARGA NORMAL</small><div class="old-price">Rp899.000</div></div>
+              <a class="hero-buy-price js-checkout" href="#harga"><small>BELI SEKARANG</small><strong>Rp499.000</strong></a>
             </div>
-
-            <!-- Bagian Kanan: Gambar -->
-            <div class="hero-image-wrapper">
-                <!-- GANTI URL INI DENGAN GAMBAR DARI BLOGSPOT -->
-                <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhWVG23BMBp6MIWYoZxpPF1lsgZfdqGKbcwZ0GV9tZ5GfJitjJrbpeitBX1KRYJproMWRjTIm2yWSZfiExxgVdkQi2FGrSOBoNQCGymGJcRB5Itsl_h48QXIDT47bLnEYnCmU1bMpisfWvFOxWLrQ7-e2LmCHgUiwwLpltVznKJltXsouKRiDG_7rHgWgA/s1600/Luxe%20Architectural%20Blueprint%20Workspace.png" class="hero-image">
-            </div>
-            
+          </div>
+          <div class="hero-trust">
+            <span>Sekali bayar</span><span>Akses instan</span><span>PDF, Word & Excel</span>
+          </div>
         </div>
+        <div class="hero-visual reveal" aria-label="Ilustrasi dokumen legal kontraktor">
+          <div class="document-stack">
+            <div class="doc-sheet back"><div class="doc-brand">LEGAL KONTRAKTOR SAKTI</div><div class="doc-title">SURAT PERINTAH KERJA</div><div class="doc-rule"></div><div class="doc-rule midline"></div><div class="doc-rule"></div><div class="doc-rule short"></div><div class="doc-rule"></div></div>
+            <div class="doc-sheet mid"><div class="doc-brand">LEGAL KONTRAKTOR SAKTI</div><div class="doc-title">INVOICE PEMBAYARAN PROYEK</div><div class="doc-rule midline"></div><div class="doc-rule"></div><div class="doc-rule short"></div><div class="doc-rule"></div><div class="doc-rule midline"></div></div>
+            <div class="doc-sheet front"><div class="doc-brand">LEGAL KONTRAKTOR SAKTI</div><div class="doc-title">KONTRAK KERJA<br>PROYEK</div><div class="doc-rule"></div><div class="doc-rule midline"></div><div class="doc-rule"></div><div class="doc-rule short"></div><div class="doc-rule"></div><div class="doc-rule midline"></div><div class="doc-stamp">READY<br>TO USE</div></div>
+          </div>
+          <div class="hero-visual-label">11 DOKUMEN • SATU PAKET</div>
+        </div>
+      </div>
     </header>
 
-    <!-- PAIN POINTS (Gambar di Dalam Card) -->
-    <section class="pain-points">
-        <div class="container">
-            <h2 class="section-title">Resiko <span>Tersembunyi</span> di Balik Proyek Anda</h2>
-            <div class="section-divider"></div>
-            <div class="grid-3">
-                <div class="luxury-card">
-                    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEihXSDI3UWWyd5Nh3l_50jj_huBStFZ0aSP6-OeEmA9wWIGh2NMy9gmWWDETAI1oxkrl4B1xaD7R15NzFh7wt8baHnYikgJLmVKRCYNPeKvtejxIw34l1J6B6TkYpxhwP5ikoFX1Jzg5yijq5KvlzFtEOnOEslfvJhFTgTlhtyybp1SdxVfoFKQ9bfhjnc/s1600/Golden%20Gavel%20on%20Sounding%20Block.png" alt="Kontrak" class="card-image">
-                    <div class="card-content">
-                        <i class="fas fa-file-contract"></i>
-                        <h3>Kontrak Tanpa Kekuatan Hukum</h3>
-                        <p>Tanpa SPK dan perjanjian yang kuat, klien atau vendor dapat bertindak di luar kesepakatan dan merugikan Anda secara finansial.</p>
-                    </div>
-                </div>
-                <div class="luxury-card">
-                    <img src="https://via.placeholder.com/400x180/1a1a1a/666666?text=Arus+Kas+Macet" alt="Arus Kas" class="card-image">
-                    <div class="card-content">
-                        <i class="fas fa-money-bill-wave"></i>
-                        <h3>Arus Kas Tidak Terkontrol</h3>
-                        <p>Tanpa sistem penagihan Termin dan Retensi yang rapi, cash flow proyek Anda berisiko macet dan sulit dipertanggungjawabkan.</p>
-                    </div>
-                </div>
-                <div class="luxury-card">
-                    <img src="https://via.placeholder.com/400x180/1a1a1a/666666?text=Izin+Proyek" alt="Izin" class="card-image">
-                    <div class="card-content">
-                        <i class="fas fa-users-slash"></i>
-                        <h3>Hambatan Sosial & Perizinan</h3>
-                        <p>Kelalaian dalam mengurus Surat Izin Tetangga dapat memicu protes warga dan menghentikan operasional proyek secara sepihak.</p>
-                    </div>
-                </div>
+    <div class="trust-strip">
+      <div class="wrap trust-grid">
+        <div class="trust-item"><strong>01</strong>Perjanjian & Kesepakatan</div>
+        <div class="trust-item"><strong>02</strong>Invoice & Arus Kas</div>
+        <div class="trust-item"><strong>03</strong>Perizinan Proyek</div>
+        <div class="trust-item"><strong>04</strong>Form Pendukung</div>
+      </div>
+    </div>
+
+    <section class="section" id="risiko">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow">KENALI RISIKONYA</div>
+          <h2>Sudah Gak Zaman Urus Legal Proyek Pakai Cara <span class="gold">“Yang Penting Percaya”.</span></h2>
+          <p class="lead">Proyek berantakan bukan gara-gara tukangnya kurang jago. Tapi sering kali karena <strong>dokumennya tidak pernah rapi dari awal.</strong></p>
+          <p>Sekarang jawab jujur. Mana yang pernah Anda alami, atau hampir Anda alami?</p>
+        </div>
+        <div class="problem-grid">
+          <article class="problem-card reveal"><div class="problem-icon">§</div><div><h3>Kontrak tanpa kekuatan hukum</h3><p>Pekerjaan sudah jalan, lalu klien bilang, “Dulu bukan begitu kesepakatannya.” Anda mau buktikan pakai apa? Chat WhatsApp?</p></div></article>
+          <article class="problem-card reveal"><div class="problem-icon">↗</div><div><h3>Arus kas kacau</h3><p>Tagihan termin dan retensi campur aduk. Uang sudah keluar untuk material dan upah, tapi uang masuk tidak jelas kapan. Cashflow berdarah, tapi proyek tidak boleh berhenti.</p></div></article>
+          <article class="problem-card reveal"><div class="problem-icon">⌂</div><div><h3>Izin tetangga terlewat</h3><p>Proyek digeruduk warga dan warga berdiri di depan proyek. Alat berhenti. Tukang menunggu. Tetapi tetap membayar harian tukang, padahal tidak bekerja</p></div></article>
+          <article class="problem-card reveal"><div class="problem-icon">✓</div><div><h3>BAST tidak jelas</h3><p>Serah terima tanpa berita acara yang rapi. Beberapa bulan kemudian ada keluhan, dan tidak ada yang tahu siapa yang bertanggung jawab atas apa, atau kapan masa retensi berlaku. </p></div></article>
+        </div>.
+        <div class="callout reveal"><p>Anda tidak perlu mengulang kesalahan yang sama. Cukup ambil legal kontraktor sakti ini, dan mulai proyek dengan fondasi legal yang benar.</p></div>
+      </div>
+    </section>
+
+    <section class="section alt" id="dokumen">
+      <div class="wrap">
+        <div class="solution-intro reveal">
+          <div><div class="eyebrow">SOLUSI: APA YANG ANDA DAPATKAN</div><h2>SATU LEGAL KONTRAKTOR SAKTI ADALAH PAKET DOKUMEN YANG DIPERLUKAN PROYEK ANDA<br><span class="gold">Tinggal Isi, Cetak, Pakai.</span></h2></div>
+          <p>Semua dokumen dirancang untuk <strong>kontraktor dan pemilik proyek</strong> yang ingin langsung eksekusi tanpa bolak-balik minta draf ke konsultan hukum</p>
+        </div>
+        <div class="doc-groups">
+          <article class="doc-group reveal">
+            <div class="group-head"><div class="group-icon">§</div><h3>Perjanjian & Kesepakatan</h3></div>
+            <ul class="doc-list">
+              <li><span><b>Surat Perintah Kerja (SPK) ke Vendor</b> — batasi ruang lingkup, harga, dan waktu, Vendor tidak punya ruang untuk main-main.</span></li>
+              <li><span><b>Surat Kesepakatan Kerja / Kontrak Kerja Project</b> — ikat kesepakatan hitam di atas putih, supaya "dulu katanya begitu" tidak berlaku lagi.</span></li>
+            </ul>
+          </article>
+          <article class="doc-group reveal">
+            <div class="group-head"><div class="group-icon">▤</div><h3>Invoice & Arus Kas</h3></div>
+            <p class="group-note">Template invoice yang sudah terstruktur. Anda tinggal masukkan angka dan kirim ke klien:</p>
+            <ul class="doc-list">
+              <li><span>Invoice Pembayaran <b>DP Project</b></span></li>
+              <li><span>Invoice Pembayaran <b>Termin 1</b></span></li>
+              <li><span>Invoice Pembayaran <b>Termin 2</b></span></li>
+              <li><span>Invoice Pembayaran <b>Termin 3</b></span></li>
+              <li><span>Invoice Pembayaran <b>Pelunasan</b></span></li>
+              <li><span>Invoice Pembayaran <b>Retensi</b></span></li>
+            </ul>
+          </article>
+          <article class="doc-group reveal">
+            <div class="group-head"><div class="group-icon">⌂</div><h3>Perizinan</h3></div>
+            <ul class="doc-list">
+              <li><span><b>Contoh Surat Izin Tetangga</b> — antisipasi protes warga sebelum proyek berjalan, bukan sesudah alat berhenti.</span></li>
+            </ul>
+          </article>
+          <article class="doc-group reveal">
+            <div class="group-head"><div class="group-icon">▧</div><h3>Form Pendukung</h3></div>
+            <ul class="doc-list">
+              <li><span><b>Form Survey Project</b> — catat kondisi lapangan sebelum pekerjaan dimulai, supaya kerusakan lama tidak dibebankan ke Anda.</span></li>
+              <li><span><b>Bonus: Format Berita Acara Serah Terima (BAST)</b> — serah terima tanpa drama dan tanpa sengketa tersisa. </span></li>
+            </ul>
+          </article>
+        </div>
+        <div class="mid-cta reveal">
+          <a class="btn js-checkout" href="#harga">YA, SAYA BUTUH LEGAL INI — AMBIL SEKARANG ↓</a>
+          <p>Siapkan dokumen proyek Anda sebelum masalah datang.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section light" id="manfaat">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div class="eyebrow" style="font-color:black">NILAI LEBIH</div>
+          <h2>Dengan Legal Kontraktor Sakti, <span style="color:#947341">Proyek berikutnya berjalan tanpa anda terus-terusan cemas</span></h2>
+          
+        </div>
+        <div class="reveal">
+          <table class="comparison">
+            <thead><tr><th>Sebelum Punya Paket Ini</th><th>Setelah Punya Paket Ini</th></tr></thead>
+            <tbody>
+              <tr><td>Bayar konsultan hukum jutaan rupiah hanya untuk drafting dokumen dasar.</td><td><strong>Sekali bayar.</strong> Semua template jadi milik Anda dan bisa dipakai berulang kali.</td></tr>
+              <tr><td>Kontrak ambigu, rawan sengketa.</td><td><strong>Hitam di atas putih.</strong> Kesepakatan lebih jelas dan ruang sengketa lebih sempit.</td></tr>
+              <tr><td>Tagihan termin dan retensi campur aduk.</td><td><strong>Sistem invoice rapi.</strong> Arus kas proyek lebih transparan dan profesional.</td></tr>
+              <tr><td>Takut klien besar ragu karena legalitas kurang.</td><td><strong>Citra profesional.</strong> Kredibilitas di mata klien dan vendor meningkat.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="benefit-note reveal"><p class="lead">Bayangkan klien besar membuka dokumen dari Anda dan melihat kontrak yang rapi, invoice yang tertata, dan BAST yang jelas. Mereka tidak lagi bertanya, “Perusahaan ini bisa dipercaya atau tidak?”</p><br> <p>Hemat biaya hukum. Perlindungan lebih kuat. Keuangan lebih rapi. Perusahaan terlihat profesional. Semua dalam satu paket Legal Kontraktor Sakti yang bisa Anda pakai berulang kali untuk proyek berikutnya.</p></div>
+      </div>
+    </section>
+
+    <section class="section price-section" id="harga">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <div class="eyebrow">PENAWARAN PAKET</div>
+          <h2>Amankan Reputasi & Proyek Anda Hari Ini.</h2>
+          <p>Investasi Kecil, Standar Legalitas Kontraktor Sakti</p>
+        </div>
+        <div class="price-card reveal">
+          <div class="price-main">
+            <div class="eyebrow">LEGAL KONTRAKTOR SAKTI</div>
+            <h2>Dokumen Proyek dalam Satu Paket.</h2>
+            <p>Dengan 11 dokumen di dalamnya, biaya paket ini setara kurang dari Rp46.000 per dokumen. Setiap dokumen dapat digunakan berkali-kali sesuai kebutuhan proyek Anda.</p>
+            <ul class="included">
+              <li>SPK ke Vendor</li><li>Kontrak Kerja Project</li>
+              <li>Invoice DP Project</li><li>Invoice Termin 1</li>
+              <li>Invoice Termin 2</li><li>Invoice Termin 3</li>
+              <li>Invoice Pelunasan</li><li>Invoice Retensi</li>
+              <li>Surat Izin Tetangga</li><li>Form Survey Project</li>
+              <li>Format BAST</li>
+            </ul>
+            <div class="bonus">
+              <h3>Bonus Pembelian</h3>
+              <ul>
+                <li>Format BAST (Berita Acara Serah Terima) — sudah termasuk</li>
+                <li>Panduan Pengisian Dokumen — langkah demi langkah</li>
+                <li>Update Template — penyesuaian jika ada perubahan regulasi dasar</li>
+                <li>Akses Grup Kontraktor — diskusi dan sharing pengalaman</li>
+              </ul>
+              <div class="bonus-total">Total nilai bonus: Rp450.000 — GRATIS</div>
             </div>
+          </div>
+          <div class="price-side">
+            <div class="price-label">Harga normal</div>
+            <div class="price-old">Rp899.000</div>
+            <div class="price-label">Harga penawaran</div>
+            <div class="price-now">Rp499.000</div>
+            <p class="price-detail">Sekali bayar. Tidak ada biaya bulanan. Akses instan setelah pembayaran.</p>
+            <a class="btn js-checkout" href="#harga">AMBIL LEGAL KONTRAKTOR SAKTI ↗</a>
+            <div class="notice">File tersedia dalam format PDF, Word, dan Excel sesuai jenis dokumennya. Detail konsultasi gratis, durasi, dan batas layanan perlu dikonfirmasi oleh penyedia sebelum dipublikasikan.</div>
+          </div>
         </div>
+      </div>
     </section>
 
-    <!-- ISI PAKET -->
-    <section class="paket-section" id="paket">
-        <div class="container">
-            <h2 class="section-title">Eksklusivitas <span>Paket Dokumen</span></h2>
-            <div class="section-divider"></div>
-            
-            <img src="https://via.placeholder.com/900x400/1a1a1a/D4AF37?text=Preview+Isi+Dokumen+SPK+Invoice+BAST" alt="Isi Dokumen" class="paket-preview-image">
-
-            <p style="text-align: center; margin-bottom: 50px; color: var(--text-muted); font-weight: 300;">Koleksi dokumen legal dan finansial kelas atas, siap disesuaikan dengan identitas perusahaan Anda.</p>
-            
-            <div class="grid-paket">
-                <div class="paket-box">
-                    <h3><i class="fas fa-gavel"></i> Perjanjian & Kesepakatan</h3>
-                    <ul>
-                        <li><i class="fas fa-file-pdf"></i> Contoh Surat Perintah Kerja (SPK) Ke Vendor</li>
-                        <li><i class="fas fa-file-pdf"></i> Contoh Surat Kesepakatan Kerja (Kontrak Kerja Project)</li>
-                    </ul>
-                </div>
-                <div class="paket-box">
-                    <h3><i class="fas fa-file-invoice-dollar"></i> Invoice Pembayaran</h3>
-                    <ul>
-                        <li><i class="fas fa-file-pdf"></i> Invoice Pembayaran DP Project</li>
-                        <li><i class="fas fa-file-pdf"></i> Invoice Pembayaran Termin 1 Project</li>
-                        <li><i class="fas fa-file-pdf"></i> Invoice Pembayaran Termin 2 Project</li>
-                        <li><i class="fas fa-file-pdf"></i> Invoice Pembayaran Termin 3 Project</li>
-                        <li><i class="fas fa-file-pdf"></i> Invoice Pembayaran Pelunasan Project</li>
-                        <li><i class="fas fa-file-pdf"></i> Invoice Pembayaran Retensi Project</li>
-                    </ul>
-                </div>
-                <div class="paket-box">
-                    <h3><i class="fas fa-id-card"></i> Perizinan</h3>
-                    <ul>
-                        <li><i class="fas fa-file-pdf"></i> Contoh Surat Izin Tetangga</li>
-                    </ul>
-                </div>
-                <div class="paket-box">
-                    <h3><i class="fas fa-clipboard-list"></i> Form Pendukung</h3>
-                    <ul>
-                        <li><i class="fas fa-file-pdf"></i> Form Survey Project</li>
-                        <li><i class="fas fa-star"></i> (Bonus) Format Berita Acara Serah Terima (BAST)</li>
-                    </ul>
-                </div>
-            </div>
+    <section class="section alt" id="faq">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <div class="eyebrow">PERTANYAAN UMUM</div>
+          <h2>Hal yang Perlu Anda Ketahui.</h2>
         </div>
+        <div class="faq-wrap reveal">
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>Apakah saya perlu paham hukum untuk memakainya?</span><span>＋</span></button>
+            <div class="faq-a"><p>Tidak. Setiap dokumen sudah terstruktur dan dilengkapi panduan pengisian langkah demi langkah. Anda tinggal mengisi identitas, angka, dan tanggal.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>Apakah dokumennya bisa diedit?</span><span>＋</span></button>
+            <div class="faq-a"><p>Bisa. Tersedia dalam format PDF, Word, dan Excel, sehingga mudah disesuaikan dengan proyek Anda.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>Apakah ini menggantikan pengacara?</span><span>＋</span></button>
+            <div class="faq-a"><p>Paket ini membantu Anda memulai dengan dokumen yang rapi dan standar. Untuk proyek bernilai besar atau kondisi yang rumit, tetap disarankan meminta tinjauan ahli hukum. Template ini adalah dokumen umum, bukan nasihat hukum untuk kasus spesifik Anda.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>Cocok untuk siapa?</span><span>＋</span></button>
+            <div class="faq-a"><p>Kontraktor, pemborong, vendor, dan pemilik proyek yang ingin kesepakatan, tagihan, dan serah terima mereka tertata.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-q" aria-expanded="false"><span>Bagaimana cara mengaksesnya?</span><span>＋</span></button>
+            <div class="faq-a"><p>Setelah pembayaran, Anda mendapatkan akses ke seluruh file. Tidak ada masa tenggang waktu akses.</p></div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- BENEFIT -->
-    <section class="benefit">
-        <div class="container">
-            <h2 class="section-title">Nilai Lebih <span>Bagi Anda</span></h2>
-            <div class="section-divider"></div>
-            
-            <div class="benefit-wrapper">
-                <div class="benefit-image-wrapper">
-                    <img src="https://via.placeholder.com/600x400/1a1a1a/D4AF37?text=Kesepakatan+Aman+dan+Nyaman" alt="Kesepakatan" class="benefit-image">
-                </div>
-                
-                <div class="grid-benefit">
-                    <div class="benefit-item">
-                        <div class="benefit-icon"><i class="fas fa-gem"></i></div>
-                        <div>
-                            <h4>Efisiensi Biaya Hukum</h4>
-                            <p>Hemat biaya konsultan hukum mahal untuk drafting dokumen dasar.</p>
-                        </div>
-                    </div>
-                    <div class="benefit-item">
-                        <div class="benefit-icon"><i class="fas fa-shield-alt"></i></div>
-                        <div>
-                            <h4>Proteksi Maksimal</h4>
-                            <p>Segala kesepakatan tertuang hitam di atas putih, meminimalisir sengketa.</p>
-                        </div>
-                    </div>
-                    <div class="benefit-item">
-                        <div class="benefit-icon"><i class="fas fa-chart-line"></i></div>
-                        <div>
-                            <h4>Manajemen Finansial</h4>
-                            <p>Sistem penagihan DP, Termin, dan Retensi yang transparan dan profesional.</p>
-                        </div>
-                    </div>
-                    <div class="benefit-item">
-                        <div class="benefit-icon"><i class="fas fa-crown"></i></div>
-                        <div>
-                            <h4>Citra Profesional</h4>
-                            <p>Tingkatkan kredibilitas Anda di mata klien besar dan vendor terpercaya.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <section class="section closing">
+      <div class="wrap closing-inner reveal">
+        <div class="eyebrow">JANGAN TUNDA KESIAPAN PROYEK ANDA</div>
+        <h2>Jangan Sampai Uang Ratusan Juta di Proyek Anda Terbuang karena <span class="gold">Legalitas yang Berantakan.</span></h2>
+        <p>Kalau Anda menutup halaman ini sekarang, proyek berikutnya akan dimulai dengan cara yang sama seperti proyek sebelumnya: percaya saja, berharap tidak ada masalah, dan menunggu sampai ada yang berubah pikiran. Dan kalau itu terjadi, Anda tidak punya apa-apa untuk dipegang.</p>
+        <div class="choice-box">
+          <div class="choice"><strong>Rp499.000 hari ini</strong><span>Proyek berikutnya dimulai dengan dokumen yang rapi, tagihan yang jelas, dan serah terima yang tertata.</span></div>
+          <div class="choice"><strong>Menunda persiapan</strong><span>Risiko masalah dokumen tetap ada, dan penyelesaiannya dapat membutuhkan biaya serta waktu lebih besar.</span></div>
         </div>
+        <a class="btn js-checkout" href="#harga">AMBIL LEGAL KONTRAKTOR SAKTI SEKARANG ↗</a>
+        <p class="small-note">Akses instan. Sekali bayar. PDF, Word & Excel.</p>
+      </div>
     </section>
+  </main>
 
-    <!-- CTA PENUTUP -->
-    <section class="cta-penutup" id="beli">
-        <div class="container">
-            <h2>Amankan Reputasi & Proyek Anda.</h2>
-            <p>Investasi kecil untuk standar legalitas kelas premium.<br>Dapatkan akses instan menuju ketenangan pikiran.</p>
-            <a href="https://wa.me/6281234567890?text=Halo,%20saya%20tertarik%20dengan%20Paket%20Legal%20Project%20Premium" target="_blank" class="btn-gold">
-                <i class="fab fa-whatsapp" style="margin-right: 8px;"></i> Dapatkan Paket via WhatsApp
-            </a>
-        </div>
-    </section>
 
-    <!-- FOOTER -->
-    <footer>
-        <div class="container">
-            <p>&copy; 2024 LEGAL KONTRAKTOR. All Rights Reserved.</p>
-            <p style="margin-top: 10px; font-size: 0.75rem; color: #333;">Elevating Construction Standards Through Legal Excellence.</p>
-        </div>
-    </footer>
+<footer>
+  <div class="wrap footer-inner">
 
+    <div class="footer-brand">
+      LEGAL <span>KONTRAKTOR SAKTI</span>
+      <p>Dokumen pendukung administrasi proyek konstruksi.</p>
+    </div>
+
+    <div class="footer-copy">
+      Template merupakan dokumen umum dan bukan nasihat hukum
+      untuk kasus spesifik. Sesuaikan isi dokumen dengan kondisi
+      proyek dan mintalah tinjauan ahli hukum bila diperlukan.
+    </div>
+
+    <div class="footer-copyright">
+      ©2026 Copyright By<br>
+      <strong>ALUSINDO KONTRAKTOR</strong>
+    </div>
+
+  </div>
+</footer>
+
+
+  <div class="sticky-buy" id="stickyBuy">
+    <div class="wrap sticky-inner">
+      <div class="sticky-copy"><small>LEGAL KONTRAKTOR SAKTI</small><strong>Rp499.000</strong></div>
+      <a class="btn js-checkout" href="#harga">AMBIL SEKARANG ↗</a>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================
+       KONFIGURASI UTAMA
+       Ganti URL di bawah dengan link checkout resmi produk Anda.
+       ========================================================= */
+    const LINK_CHECKOUT = "https://lynk.id/ganti-link-checkout-anda";
+
+    // Terapkan link checkout ke semua tombol pembelian.
+    document.querySelectorAll(".js-checkout").forEach((button) => {
+      button.href = LINK_CHECKOUT;
+      button.target = "_blank";
+      button.rel = "noopener noreferrer";
+    });
+
+    // FAQ accordion.
+    document.querySelectorAll(".faq-q").forEach((button) => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".faq-item");
+        const wasOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach((row) => {
+          row.classList.remove("open");
+          row.querySelector(".faq-q").setAttribute("aria-expanded", "false");
+        });
+        if (!wasOpen) {
+          item.classList.add("open");
+          button.setAttribute("aria-expanded", "true");
+        }
+      });
+    });
+
+    // Scroll reveal.
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+    // Sticky CTA: tampil setelah hero mulai terlewati.
+    const stickyBuy = document.getElementById("stickyBuy");
+    const hero = document.querySelector(".hero");
+    const priceSection = document.getElementById("harga");
+    const updateSticky = () => {
+      const heroBottom = hero.getBoundingClientRect().bottom;
+      const priceTop = priceSection.getBoundingClientRect().top;
+      const shouldShow = heroBottom < 0 && priceTop > window.innerHeight * 0.45;
+      stickyBuy.classList.toggle("show", shouldShow);
+    };
+    window.addEventListener("scroll", updateSticky, { passive: true });
+    window.addEventListener("resize", updateSticky);
+    updateSticky();
+  </script>
 </body>
 </html>
