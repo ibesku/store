@@ -69,8 +69,9 @@
     .nav{position:sticky;top:0;z-index:50;background:rgba(16,16,14,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(198,166,107,.18)}
     .nav-inner{min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:22px}
     .nav-brand{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
-    .brand{font:14px var(--title);letter-spacing:.12em;color:#fff;text-decoration:none;white-space:nowrap}
-    .brand span{color:var(--gold)}
+    .brand{display:flex;align-items:center;gap:.28em;font:14px var(--title);letter-spacing:.12em;color:#fff;text-decoration:none;white-space:nowrap}
+    .brand-top{color:#fff}
+    .brand-bottom{color:var(--gold)}
     .top-meta{font-size:9px;letter-spacing:.14em;color:#a9a294;text-transform:uppercase;white-space:nowrap}
     .nav-links{display:flex;align-items:center;gap:25px}
     .nav-links a{font-size:11px;font-weight:600;color:#d0c9bb;text-decoration:none;transition:color .2s}
@@ -159,7 +160,7 @@
     .included li{font-size:12px;color:#d9d1c2}
     .included li:before{content:"✓";color:var(--gold-light);margin-right:9px}
     .price-label{font-size:10px;color:#bcb3a3;letter-spacing:.12em;text-transform:uppercase}
-    .price-old{font-size:clamp(34px,5vw,48px);line-height:1.2;font-weight:800;letter-spacing:-.04em;color:#b7a987;text-decoration:line-through;margin:7px 0;white-space:nowrap}
+    .price-old{font-size:clamp(34px,5vw,48px);line-height:1.2;font-weight:900;letter-spacing:-.04em;color:#e36a60;text-decoration:line-through;text-decoration-color:#ed5148;text-decoration-thickness:4px;margin:7px 0;white-space:nowrap}
     .price-now{font-size:clamp(34px,5vw,48px);line-height:1.2;font-weight:800;color:var(--gold-light);letter-spacing:-.04em;text-shadow:0 0 24px rgba(255,215,105,.24),0 2px 0 rgba(105,70,15,.35)}
     .price-detail{font-size:12px;color:#c2baaa;margin:15px 0 23px}
     .bonus{margin-top:23px;padding-top:20px;border-top:1px solid var(--line)}
@@ -237,14 +238,15 @@
     @media(max-width:700px){
       body{font-size:14px}
       .wrap{width:min(100% - 34px,var(--max))}
-      .nav-inner{min-height:66px;gap:10px}
-      .nav-brand{gap:5px}
-      .brand{font-size:10px;letter-spacing:.08em}
-      .top-meta{font-size:7px;letter-spacing:.055em}
-      .nav-links{display:flex;align-items:center;gap:0}
+      .nav-inner{min-height:72px;gap:8px}
+      .nav-brand{gap:5px;flex:1;min-width:0}
+      .brand{display:flex;flex-direction:column;align-items:flex-start;gap:2px;font-size:10px;letter-spacing:.065em;line-height:1.35}
+      .brand-bottom{align-self:center}
+      .top-meta{font-size:6px;letter-spacing:.025em;white-space:normal;line-height:1.35}
+      .nav-links{display:flex;align-items:center;gap:0;flex-shrink:0}
       .nav-links a{padding:0;border:0}
       .nav-links .nav-cta{margin:0}
-      .nav-links .btn{width:auto;white-space:nowrap;padding:11px 18px;font-size:10px}
+      .nav-links .btn{width:auto;white-space:nowrap;padding:10px 12px;font-size:9px}
       .hero{min-height:auto}
       .hero-grid{grid-template-columns:1fr;padding:66px 0 55px;gap:25px}
       .hero h1{font-size:clamp(25px,7vw,36px);line-height:1.5}
@@ -363,7 +365,7 @@
   <nav class="nav" aria-label="Navigasi utama">
     <div class="wrap nav-inner">
       <div class="nav-brand">
-        <a class="brand" href="#top">LEGAL <span>KONTRAKTOR SAKTI</span></a>
+        <a class="brand" href="#top"><span class="brand-top">LEGAL KONTRAKTOR</span><span class="brand-bottom">SAKTI</span></a>
         <div class="top-meta">Dokumen Proyek • Siap Pakai • Sekali Bayar</div>
       </div>
       <div class="nav-links">
@@ -622,7 +624,7 @@
        KONFIGURASI UTAMA
        Ganti URL di bawah dengan link checkout resmi produk Anda.
        ========================================================= */
-    const LINK_CHECKOUT = "http://lynk.id/ibes-store/jg61n7j192ey";
+    const LINK_CHECKOUT = "https://lynk.id/ganti-link-checkout-anda";
 
     // Terapkan link checkout ke semua tombol pembelian.
     document.querySelectorAll(".js-checkout").forEach((button) => {
