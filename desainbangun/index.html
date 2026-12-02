@@ -1679,6 +1679,115 @@ body.admin-open{overflow:hidden}
     }
     .hero.container { padding-top: 145px !important; }
 }
+
+.dsb-testimonials {
+  --dsb-gold: #d6ad45;
+  --dsb-bg: #090909;
+  background: var(--dsb-bg);
+  color: #f4f1e9;
+  padding: 75px 0 85px;
+  overflow: hidden;
+}
+.dsb-testimonials__heading {
+  max-width: 820px;
+  margin: 0 auto 38px;
+  padding: 0 20px;
+  text-align: center;
+}
+.dsb-testimonials__eyebrow {
+  display: inline-block;
+  color: var(--dsb-gold);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+.dsb-testimonials__heading h2 {
+  margin: 0 0 14px;
+  color: #f7f4ed;
+  font-size: clamp(25px, 4vw, 38px);
+  line-height: 1.25;
+}
+.dsb-testimonials__heading h2 em {
+  color: var(--dsb-gold);
+  font-style: normal;
+}
+.dsb-testimonials__heading p {
+  color: #aaa6a0;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 0;
+}
+.dsb-marquee {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+}
+.dsb-marquee__track {
+  display: flex;
+  width: max-content;
+  gap: 18px;
+  animation: dsb-testimonial-scroll 48s linear infinite;
+  will-change: transform;
+}
+.dsb-marquee:hover .dsb-marquee__track {
+  animation-play-state: paused;
+}
+.dsb-marquee__group {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 18px;
+}
+.dsb-testimonial-card {
+  flex: 0 0 230px;
+  width: 230px;
+  height: 410px;
+  margin: 0;
+  padding: 7px;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(145deg, #292319, #111);
+  border: 1px solid rgba(214, 173, 69, .55);
+  border-radius: 14px;
+  box-shadow: 0 8px 28px rgba(0,0,0,.35);
+}
+.dsb-testimonial-card img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #080808;
+}
+@keyframes dsb-testimonial-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 9px)); }
+}
+@media (max-width: 768px) {
+  .dsb-testimonials { padding: 55px 0 60px; }
+  .dsb-testimonials__heading { margin-bottom: 27px; }
+  .dsb-testimonials__heading p { font-size: 12px; }
+  .dsb-marquee__track,
+  .dsb-marquee__group { gap: 12px; }
+  .dsb-testimonial-card {
+    flex-basis: 190px;
+    width: 190px;
+    height: 340px;
+    padding: 5px;
+    border-radius: 11px;
+  }
+  @keyframes dsb-testimonial-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-50% - 6px)); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dsb-marquee__track { animation: none; }
+  .dsb-marquee { overflow-x: auto; }
+}
 </style>
 </head>
 
