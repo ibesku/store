@@ -9,7 +9,7 @@
     <!-- Import Fonts: Michroma (Judul) & Montserrat (Isi) -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Michroma&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Michroma&amp;family=Montserrat:wght@300;400;600;700&amp;display=swap" rel="stylesheet">
 
     <style>
         /* =========================================
@@ -1788,6 +1788,43 @@ body.admin-open{overflow:hidden}
   .dsb-marquee__track { animation: none; }
   .dsb-marquee { overflow-x: auto; }
 }
+
+
+/* =========================================
+   SCROLL REVEAL - SELURUH KONTEN HALAMAN
+   Tidak diterapkan ke header, sticky bar, atau panel admin.
+   ========================================= */
+html.js-scroll-reveal .page-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity .75s ease, transform .75s ease;
+  will-change: opacity, transform;
+}
+html.js-scroll-reveal .page-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  html.js-scroll-reveal .page-reveal,
+  html.js-scroll-reveal .page-reveal.is-visible {
+    opacity: 1;
+    transform: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
+/* Jeda testimoni saat diarahkan dengan mouse atau dijeda melalui sentuhan/klik */
+.dsb-marquee:hover .dsb-marquee__track,
+.dsb-marquee.is-paused .dsb-marquee__track {
+  animation-play-state: paused !important;
+}
+.dsb-marquee { cursor: pointer; }
+.dsb-marquee:focus-visible {
+  outline: 2px solid var(--dsb-gold, #d6ad45);
+  outline-offset: 5px;
+}
+
 </style>
 </head>
 
@@ -2220,7 +2257,7 @@ AKHIR NONAKTIF PRICING SECTION -->
     <p>Lihat pengalaman pelanggan setelah menerima dan menggunakan gambar kerja Desain Siap Bangun.</p>
   </div>
 
-  <div class="dsb-marquee" aria-label="Testimoni pelanggan melalui WhatsApp">
+  <div class="dsb-marquee" aria-label="Testimoni pelanggan melalui WhatsApp. Ketuk atau tekan Enter untuk jeda atau lanjutkan animasi." role="button" tabindex="0" aria-pressed="false">
     <div class="dsb-marquee__track">
       <div class="dsb-marquee__group">
         <figure class="dsb-testimonial-card"><img src="images/testimoni-1.jpeg" alt="Percakapan testimoni pelanggan 1" loading="lazy"></figure>
@@ -2294,7 +2331,7 @@ AKHIR NONAKTIF PRICING SECTION -->
     <footer>
 
             <p style="margin-top: 40px; font-size: 0.8rem;">&copy; 2026 Desain Siap Bangun. By ALUSINDO KONTRAKTOR.</p>
-        </div>
+        
     </footer>
 
     <!-- MOBILE STICKY BOTTOM BAR -->
@@ -2338,6 +2375,73 @@ document.querySelectorAll('.evidence-slider').forEach(slider => {
 </script>
 
 
+
+
+<script>
+(() => {
+  'use strict';
+
+  // FAQ: hanya satu pertanyaan yang dapat terbuka pada satu waktu.
+  document.querySelectorAll('.faq-container').forEach(container => {
+    container.addEventListener('toggle', event => {
+      const opened = event.target;
+      if (!(opened instanceof HTMLDetailsElement) || !opened.open) return;
+      container.querySelectorAll('details[open]').forEach(item => {
+        if (item !== opened) item.open = false;
+      });
+    }, true);
+  });
+
+  // Testimoni: hover untuk desktop, klik/tap atau keyboard untuk jeda/lanjut.
+  document.querySelectorAll('.dsb-marquee').forEach(marquee => {
+    const togglePause = () => {
+      const paused = marquee.classList.toggle('is-paused');
+      marquee.setAttribute('aria-pressed', String(paused));
+    };
+    marquee.addEventListener('click', togglePause);
+    marquee.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        togglePause();
+      }
+    });
+  });
+
+  // Reveal seluruh section utama dan blok konten di dalamnya ketika masuk viewport.
+  const revealTargets = new Set();
+  document.querySelectorAll('body > section, body > footer').forEach(section => {
+    revealTargets.add(section);
+    section.querySelectorAll(
+      ':scope > .container > *, :scope > .container > div > *, ' +
+      ':scope > .dsb-testimonials__heading, :scope > .dsb-marquee'
+    ).forEach(el => {
+      // Jangan memberi transform pada elemen yang menggerakkan slider/marquee.
+      if (!el.matches('.dsb-marquee, .dsb-marquee__track, .evidence-track, .product-scroll-container')) {
+        revealTargets.add(el);
+      }
+    });
+  });
+
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  document.documentElement.classList.add('js-scroll-reveal');
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -35px 0px' });
+
+  revealTargets.forEach(el => {
+    el.classList.add('page-reveal');
+    observer.observe(el);
+  });
+})();
+</script>
 
 <!-- ADMIN PANEL DESAIN SIAP BANGUN -->
 <div id="adminAuthModal" class="admin-modal" aria-hidden="true">
