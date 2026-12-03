@@ -110,7 +110,39 @@
     .hero-offer-prices{display:flex;align-items:stretch;gap:12px}
     .hero-old-wrap{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:8px 10px}
     .hero-offer small{display:block;color:#c6b995;font-size:10px;letter-spacing:.07em;margin-bottom:5px}
-    .old-price{text-decoration:line-through;text-decoration-color:#ed5148;text-decoration-thickness:3px;color:#e36a60;font-size:clamp(22px,2.5vw,28px);line-height:1.2;font-weight:900;letter-spacing:-.045em;white-space:nowrap}
+.old-price {
+  font-family: var(--font-body);
+  font-weight: 1000;
+  position: relative;
+  display: inline-block;
+  padding: 4px 12px;
+  border: 1px dashed rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  color: #d0d0d0;
+  font-size: clamp(22px, 3vw, 32px);
+  letter-spacing: -0.04em;
+  white-space: nowrap;
+}
+.old-price::before,
+.old-price::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 50%;
+  height: 2px;
+  background: #ff473d;
+  border-radius: 2px;
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
+}
+
+.old-price::before {
+  transform: translateY(-50%) rotate(-9deg);
+}
+
+.old-price::after {
+  transform: translateY(-50%) rotate(9deg);
+}
     .hero-buy-price{flex:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:10px 14px;border:1px solid #ffe59a;border-radius:6px;text-decoration:none;color:#21190a;background:linear-gradient(115deg,#a97820 0%,#fff0a8 38%,#d5a33c 68%,#f8df91 100%);box-shadow:0 0 18px rgba(255,213,100,.3),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .2s,box-shadow .2s}
     .hero-buy-price:hover{transform:translateY(-2px);box-shadow:0 0 26px rgba(255,213,100,.48)}
     .hero-buy-price small{color:#34260e;font-weight:800}
@@ -383,8 +415,8 @@
           <div class="hero-offer">
             <div class="hero-offer-main" aria-label="Catatan paket">AMBIL LEGAL KONTRAKTOR SAKTI SEKARANG</div>
             <div class="hero-offer-prices">
-              <div class="hero-old-wrap"><small>HARGA NORMAL</small><div class="old-price">Rp899.000</div></div>
-              <a class="hero-buy-price js-checkout" href="#harga"><small>BELI SEKARANG</small><strong>Rp499.000</strong></a>
+              <div class="hero-old-wrap"><small>HARGA NORMAL</small><div class="old-price">Rp 2.000.000</div></div>
+              <a class="hero-buy-price js-checkout" href="#harga"><small>BELI SEKARANG</small><strong>Rp 499.000</strong></a>
             </div>
           </div>
           <div class="hero-trust">
