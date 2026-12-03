@@ -1826,6 +1826,21 @@ html.js-scroll-reveal .page-reveal.is-visible {
 }
 
 </style>
+
+<style id="dsb-live-notice-style">
+#dsbLiveNotice{position:fixed;z-index:9990;left:22px;bottom:22px;width:min(360px,calc(100vw - 32px));padding:15px 16px 14px;background:linear-gradient(135deg,#171717,#090909);border:1px solid rgba(218,175,8,.62);border-radius:13px;box-shadow:0 12px 42px rgba(0,0,0,.48),0 0 22px rgba(218,175,8,.10);color:#f7f2df;display:grid;grid-template-columns:38px minmax(0,1fr) 24px;gap:11px;align-items:start;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .32s ease,transform .32s ease,visibility .32s}
+#dsbLiveNotice.is-visible{opacity:1;visibility:visible;transform:translateY(0)}
+#dsbLiveNotice .dsb-notice-icon{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(218,175,8,.13);border:1px solid rgba(218,175,8,.42);color:#e2bd39;font-size:17px}
+#dsbLiveNotice .dsb-notice-kicker{display:block;margin:1px 0 5px;color:#d9b83f;font-size:10px;font-weight:800;letter-spacing:1.15px;text-transform:uppercase}
+#dsbLiveNotice .dsb-notice-title{display:block;color:#fff;font-size:13px;line-height:1.45;font-weight:700;margin:0 0 4px}
+#dsbLiveNotice .dsb-notice-copy{display:block;color:#c9c3b2;font-size:11px;line-height:1.55}
+#dsbLiveNotice .dsb-notice-link{display:inline-block;margin-top:8px;color:#e6c34e;font-size:10px;font-weight:800;letter-spacing:.65px;text-decoration:none;border-bottom:1px solid rgba(230,195,78,.5);padding-bottom:2px}
+#dsbLiveNotice .dsb-notice-close{border:0;background:transparent;color:#a9a28f;font-size:19px;line-height:1;cursor:pointer;padding:0}
+#dsbLiveNotice .dsb-notice-close:hover{color:#fff}
+@media(max-width:600px){#dsbLiveNotice{left:12px;bottom:12px;width:calc(100vw - 24px);padding:12px 13px;grid-template-columns:34px minmax(0,1fr) 22px;gap:9px}#dsbLiveNotice .dsb-notice-icon{width:34px;height:34px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){#dsbLiveNotice{transition:none}}
+</style>
+
 </head>
 
 <body>
@@ -2492,6 +2507,18 @@ document.querySelectorAll('.evidence-slider').forEach(slider => {
   </div>
 </div>
 
+
+<div id="dsbLiveNotice" role="status" aria-live="polite" aria-atomic="true">
+  <div class="dsb-notice-icon" aria-hidden="true">✦</div>
+  <div>
+    <span class="dsb-notice-kicker" id="dsbNoticeKicker">INSPIRASI DESAIN</span>
+    <strong class="dsb-notice-title" id="dsbNoticeTitle">Temukan desain yang sesuai kebutuhan Anda</strong>
+    <span class="dsb-notice-copy" id="dsbNoticeCopy">Jelajahi koleksi blueprint Desain Siap Bangun.</span>
+    <a class="dsb-notice-link" id="dsbNoticeLink" href="#katalog">LIHAT KATALOG</a>
+  </div>
+  <button class="dsb-notice-close" id="dsbNoticeClose" type="button" aria-label="Tutup notifikasi">×</button>
+</div>
+
 <iframe name="adminApiFrame" id="adminApiFrame" title="API admin" hidden></iframe>
 
 
@@ -2506,6 +2533,72 @@ document.querySelectorAll('.evidence-slider').forEach(slider => {
   let homeClicks = 0;
   let homeClickTimer = null;
   let pendingNonce = null;
+
+  // Popup rekomendasi memakai nama produk dari katalog Google Sheets.
+  // Tidak mengklaim ada pengunjung/pembeli tertentu atau transaksi yang belum diverifikasi.
+  let noticeTimer = null;
+  let noticeHideTimer = null;
+  let noticeStarted = false;
+  let lastNoticeProduct = '';
+  const NOTICE_FIRST_DELAY = 15000;
+  const NOTICE_INTERVAL = 60000;
+  const NOTICE_VISIBLE_TIME = 6000;
+
+  function hideProductNotice(){
+    const box=$('dsbLiveNotice');
+    if(!box)return;
+    box.classList.remove('is-visible');
+    clearTimeout(noticeHideTimer);
+  }
+
+  function showProductNotice(){
+    const box=$('dsbLiveNotice');
+    if(!box)return;
+    if(document.hidden || document.querySelector('.admin-modal.is-open')){
+      noticeTimer=setTimeout(showProductNotice,10000);
+      return;
+    }
+
+    const available=(products||[]).filter(p=>p && p.name);
+    const useProduct=available.length>0 && Math.random()<0.78;
+    const product=useProduct
+      ? (available.filter(p=>p.name!==lastNoticeProduct)[0] || available[0])
+      : null;
+
+    if(product){
+      lastNoticeProduct=product.name;
+      $('dsbNoticeKicker').textContent='INSPIRASI DESAIN';
+      $('dsbNoticeTitle').textContent=product.name;
+      $('dsbNoticeCopy').textContent='Lihat detail desain dan pilih blueprint yang sesuai kebutuhan proyek Anda.';
+      $('dsbNoticeLink').textContent='LIHAT DESAIN';
+      $('dsbNoticeLink').href='#katalog';
+    }else{
+      $('dsbNoticeKicker').textContent='DESAIN SIAP BANGUN';
+      $('dsbNoticeTitle').textContent='Punya rencana membangun atau renovasi?';
+      $('dsbNoticeCopy').textContent='Jelajahi koleksi blueprint dan temukan inspirasi untuk proyek Anda.';
+      $('dsbNoticeLink').textContent='JELAJAHI KATALOG';
+      $('dsbNoticeLink').href='#katalog';
+    }
+
+    box.classList.add('is-visible');
+    clearTimeout(noticeHideTimer);
+    noticeHideTimer=setTimeout(hideProductNotice,NOTICE_VISIBLE_TIME);
+    noticeTimer=setTimeout(showProductNotice,NOTICE_INTERVAL);
+  }
+
+  function startProductNotices(){
+    if(noticeStarted || !products || !products.length)return;
+    noticeStarted=true;
+    noticeTimer=setTimeout(showProductNotice,NOTICE_FIRST_DELAY);
+  }
+
+  $('dsbNoticeClose')?.addEventListener('click',()=>{
+    hideProductNotice();
+    clearTimeout(noticeTimer);
+    noticeTimer=setTimeout(showProductNotice,NOTICE_INTERVAL);
+  });
+  $('dsbNoticeLink')?.addEventListener('click',hideProductNotice);
+
 
   function showModal(id){ $(id).classList.add('is-open'); $(id).setAttribute('aria-hidden','false'); document.body.classList.add('admin-open'); }
   function hideModal(id){ $(id).classList.remove('is-open'); $(id).setAttribute('aria-hidden','true'); if(!document.querySelector('.admin-modal.is-open')) document.body.classList.remove('admin-open'); }
@@ -2558,6 +2651,7 @@ function onMessage(ev){
       container.insertBefore(card,noResult);
     });
     filterCatalog();
+    startProductNotices();
   }
   function filterCatalog(){const q=($('searchInput')?.value||'').trim().toLowerCase();let shown=0;document.querySelectorAll('#productContainer .product-card').forEach(card=>{const match=card.textContent.toLowerCase().includes(q);card.style.display=match?'flex':'none';if(match)shown++;});$('noResult').style.display=shown?'none':'block';}
   async function loadCatalog(){try{const data=await jsonp('list');if(!data.ok)throw new Error(data.message||'Tidak dapat memuat katalog');renderCatalog(data.products||[]);}catch(err){const loading=$('catalogLoading');if(loading)loading.textContent='Katalog belum dapat dimuat. Silakan muat ulang halaman.';console.error(err);}}
