@@ -809,8 +809,16 @@
       object-fit: contain;
     }
 
-    .testimonial-marquee.is-paused .testimonial-track {
+    .testimonial-marquee.is-paused .testimonial-track,
+    .testimonial-marquee.is-touching .testimonial-track {
       animation-play-state: paused;
+    }
+
+    /* Desktop: jeda saat kursor berada di area testimoni */
+    @media (hover: hover) and (pointer: fine) {
+      .testimonial-marquee:hover .testimonial-track {
+        animation-play-state: paused;
+      }
     }
 
     @keyframes testimonial-marquee-move {
@@ -1253,12 +1261,31 @@
     });
 
     // -------------------------------------------------------------------------
-    // TESTIMONI: JEDA / LANJUTKAN MARQUEE (klik, tap, Enter, atau Spasi)
+    // TESTIMONI: DESKTOP JEDA SAAT HOVER, PONSEL JEDA SAAT DISENTUH
     // -------------------------------------------------------------------------
     (() => {
       const marquee = document.getElementById('testimonialMarquee');
       if (!marquee) return;
 
+      // Pada layar sentuh, animasi berhenti selama jari menekan area testimoni.
+      marquee.addEventListener('pointerdown', (event) => {
+        if (event.pointerType === 'touch') {
+          marquee.classList.add('is-touching');
+        }
+      });
+
+      const resumeTouch = (event) => {
+        if (!event || event.pointerType === 'touch') {
+          marquee.classList.remove('is-touching');
+        }
+      };
+
+      marquee.addEventListener('pointerup', resumeTouch);
+      marquee.addEventListener('pointercancel', resumeTouch);
+      marquee.addEventListener('pointerleave', resumeTouch);
+      marquee.addEventListener('lostpointercapture', resumeTouch);
+
+      // Aksesibilitas keyboard: Enter atau Spasi untuk jeda/lanjutkan.
       const toggleMarquee = () => {
         const paused = marquee.classList.toggle('is-paused');
         marquee.setAttribute('aria-pressed', String(paused));
@@ -1268,7 +1295,6 @@
         );
       };
 
-      marquee.addEventListener('click', toggleMarquee);
       marquee.addEventListener('keydown', (event) => {
         if (event.key === 'Enter' || event.key === ' ') {
           event.preventDefault();
