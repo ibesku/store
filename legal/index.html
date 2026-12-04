@@ -110,51 +110,12 @@
     .hero-offer-prices{display:flex;align-items:stretch;gap:12px}
     .hero-old-wrap{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;padding:8px 10px}
     .hero-offer small{display:block;color:#c6b995;font-size:10px;letter-spacing:.07em;margin-bottom:5px}
-.old-price {
-  font-family: var(--font-body);
-  font-weight: 900;
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  width: 100%;
-  max-width: 290px;
-  padding: 8px 6px;
-  border: 1px dashed rgba(255, 255, 255, 0.4);
-  border-radius: 4px;
-  color: #ffffff;
-  font-size: clamp(25px, 3.5vw, 36px);
-  letter-spacing: -0.04em;
-  white-space: nowrap;
-}
-.old-price::before,
-.old-price::after {
-  content: "";
-  position: absolute;
-  left: -4px;
-  right: -4px;
-  top: 50%;
-  height: 2px;
-  background: #ff473d;
-  border-radius: 2px;
-  box-shadow: 0 0 4px rgba(0, 0, 0, 0.8);
-}
-
-.old-price::before {
-  transform: translateY(-50%) rotate(-9deg);
-}
-
-.old-price::after {
-  transform: translateY(-50%) rotate(9deg);
-}
-
-.price-legal {
-  font-size: 42px;
-  font-weight: 900;
-}
-
-    .hero-buy-price{flex:0.95;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:3px 7px;border:1px solid #ffe59a;border-radius:6px;text-decoration:none;color:#21190a;background:linear-gradient(115deg,#a97820 0%,#fff0a8 38%,#d5a33c 68%,#f8df91 100%);box-shadow:0 0 18px rgba(255,213,100,.3),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .2s,box-shadow .2s}
+    .old-price{font-size:clamp(25px,3vw,34px);line-height:1.2;font-weight:900;letter-spacing:-.045em;white-space:nowrap}
+    .strike-price{position:relative;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:5px 10px;border:1px dashed rgba(255,255,255,.42);border-radius:4px;color:#fff!important;text-decoration:none!important;white-space:nowrap}
+    .strike-price:before,.strike-price:after{content:"";position:absolute;left:-4px;right:-4px;top:50%;height:3px;background:#ff473d;border-radius:2px;box-shadow:0 0 4px rgba(0,0,0,.8);pointer-events:none}
+    .strike-price:before{transform:translateY(-50%) rotate(-9deg)}
+    .strike-price:after{transform:translateY(-50%) rotate(9deg)}
+    .hero-buy-price{flex:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;padding:10px 14px;border:1px solid #ffe59a;border-radius:6px;text-decoration:none;color:#21190a;background:linear-gradient(115deg,#a97820 0%,#fff0a8 38%,#d5a33c 68%,#f8df91 100%);box-shadow:0 0 18px rgba(255,213,100,.3),inset 0 1px 0 rgba(255,255,255,.8);transition:transform .2s,box-shadow .2s}
     .hero-buy-price:hover{transform:translateY(-2px);box-shadow:0 0 26px rgba(255,213,100,.48)}
     .hero-buy-price small{color:#34260e;font-weight:800}
     .hero-buy-price strong{font-size:clamp(20px,2.3vw,26px);line-height:1.1;font-weight:900;letter-spacing:-.04em;white-space:nowrap}
@@ -203,7 +164,7 @@
     .included li{font-size:12px;color:#d9d1c2}
     .included li:before{content:"✓";color:var(--gold-light);margin-right:9px}
     .price-label{font-size:10px;color:#bcb3a3;letter-spacing:.12em;text-transform:uppercase}
-    .price-old{font-size:clamp(34px,5vw,48px);line-height:1.2;font-weight:900;letter-spacing:-.04em;color:#e36a60;text-decoration:line-through;text-decoration-color:#ed5148;text-decoration-thickness:4px;margin:7px 0;white-space:nowrap}
+    .price-old{font-size:clamp(38px,5.2vw,54px);line-height:1.2;font-weight:900;letter-spacing:-.045em;margin:7px 0;white-space:nowrap}
     .price-now{font-size:clamp(34px,5vw,48px);line-height:1.2;font-weight:800;color:var(--gold-light);letter-spacing:-.04em;text-shadow:0 0 24px rgba(255,215,105,.24),0 2px 0 rgba(105,70,15,.35)}
     .price-detail{font-size:12px;color:#c2baaa;margin:15px 0 23px}
     .bonus{margin-top:23px;padding-top:20px;border-top:1px solid var(--line)}
@@ -272,6 +233,25 @@
       outline:2px solid #fff0ad;outline-offset:4px;
     }
 
+    /* TESTIMONI: marquee dari kiri ke kanan, pause saat hover / disentuh */
+    .testimonial-section{overflow:hidden;background:linear-gradient(145deg,#171611,#10100e)}
+    .testimonial-head{max-width:var(--max);margin:0 auto 28px}
+    .testimonial-marquee{width:100%;overflow:hidden;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+    .testimonial-track{display:flex;width:max-content;will-change:transform;animation:testimonial-move-right 42s linear infinite}
+    .testimonial-group{display:flex;align-items:center;gap:18px;padding:8px 9px;flex:0 0 auto}
+    .testimonial-shot{flex:0 0 auto;width:clamp(220px,28vw,340px);margin:0;padding:8px;border:1px solid rgba(255,218,126,.28);border-radius:10px;background:linear-gradient(145deg,#242117,#171611);box-shadow:0 12px 30px rgba(0,0,0,.24)}
+    .testimonial-shot img{display:block;width:100%;height:auto;max-height:460px;object-fit:contain;border-radius:5px;pointer-events:none;-webkit-user-drag:none;user-drag:none}
+    @keyframes testimonial-move-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+    .testimonial-marquee:hover .testimonial-track,.testimonial-marquee.is-touching .testimonial-track{animation-play-state:paused}
+    @media(max-width:700px){
+      .testimonial-section{padding:58px 0}
+      .testimonial-head{padding-inline:17px;margin-bottom:20px}
+      .testimonial-group{gap:12px;padding-inline:6px}
+      .testimonial-shot{width:clamp(205px,72vw,285px);padding:6px}
+      .testimonial-track{animation-duration:38s}
+    }
+    @media(prefers-reduced-motion:reduce){.testimonial-track{animation:none!important}}
+
     @media(max-width:900px){
       .hero-grid{grid-template-columns:1fr .8fr;gap:20px}
       .hero-visual{transform:scale(.9)}
@@ -299,7 +279,7 @@
       .hero-offer-prices{gap:8px}
       .hero-old-wrap{padding:7px 4px}
       .hero-offer small{font-size:8px}
-      .old-price{font-size:clamp(21px,5.8vw,26px)}
+      .old-price{font-size:clamp(21px,5.8vw,28px);padding:5px 7px}
       .hero-buy-price{padding:10px 8px}
       .hero-buy-price strong{font-size:clamp(18px,5vw,22px)}
       .hero-visual{min-height:330px;transform:none;margin-top:0}
@@ -426,8 +406,8 @@
           <div class="hero-offer">
             <div class="hero-offer-main" aria-label="Catatan paket">AMBIL LEGAL KONTRAKTOR SAKTI SEKARANG</div>
             <div class="hero-offer-prices">
-              <div class="hero-old-wrap"><small>HARGA NORMAL</small><div class="old-price">Rp 2.000.000</div></div>
-              <a class="section" href="#harga"><small>BELI SEKARANG</small><strong>Rp 499.000</strong></a>
+              <div class="hero-old-wrap"><small>HARGA NORMAL</small><div class="old-price strike-price">Rp 2.000.000</div></div>
+              <a class="hero-buy-price js-checkout" href="#harga"><small>BELI SEKARANG</small><strong>Rp499.000</strong></a>
             </div>
           </div>
           <div class="hero-trust">
@@ -513,7 +493,7 @@
           </article>
         </div>
         <div class="mid-cta reveal">
-          <a class="section" href="#harga">YA, SAYA BUTUH LEGAL INI — AMBIL SEKARANG ↓</a>
+          <a class="btn js-checkout" href="#harga">YA, SAYA BUTUH LEGAL INI — AMBIL SEKARANG ↓</a>
           <p>Siapkan dokumen proyek Anda sebelum masalah datang.</p>
         </div>
       </div>
@@ -574,12 +554,41 @@
           </div>
           <div class="price-side">
             <div class="price-label">Harga normal</div>
-            <div class="old-price price-legal">Rp 2.000.000</div>
+            <div class="price-old strike-price">Rp 2.000.000</div>
             <div class="price-label">Harga penawaran</div>
-            <div class="price-now">Rp 499.000</div>
+            <div class="price-now">Rp499.000</div>
             <p class="price-detail">Sekali bayar. Tidak ada biaya bulanan. Akses instan setelah pembayaran.</p>
             <a class="btn js-checkout" href="#harga">AMBIL LEGAL KONTRAKTOR SAKTI ↗</a>
             <div class="notice">File tersedia dalam format PDF, Word, dan Excel sesuai jenis dokumennya. Detail konsultasi gratis, durasi, dan batas layanan perlu dikonfirmasi oleh penyedia sebelum dipublikasikan.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONI: gambar diambil dari folder images pada GitHub -->
+    <section class="section testimonial-section" id="testimoni">
+      <div class="wrap">
+        <div class="section-head center testimonial-head reveal">
+          <div class="eyebrow">PENGALAMAN PELANGGAN</div>
+          <h2>Bukan Sekadar Dokumen, <span class="gold">Tapi Membantu di Lapangan.</span></h2>
+          <p>Lihat pengalaman pelanggan setelah menggunakan paket Legal Kontraktor Sakti dari ALUSINDO.</p>
+        </div>
+      </div>
+      <div class="testimonial-marquee" id="testimonialMarquee" aria-label="Testimoni pelanggan. Sentuh dan tahan untuk menghentikan gambar sementara.">
+        <div class="testimonial-track">
+          <div class="testimonial-group">
+          <figure class="testimonial-shot"><img src="https://ibesalusindo.com/proposal/images/testimoni-1.jpeg" alt="Screenshot testimoni pelanggan 1" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="testimonial-shot"><img src="https://ibesalusindo.com/proposal/images/testimoni-2.jpeg" alt="Screenshot testimoni pelanggan 2" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="testimonial-shot"><img src="https://ibesalusindo.com/proposal/images/testimoni-3.jpeg" alt="Screenshot testimoni pelanggan 3" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="testimonial-shot"><img src="https://ibesalusindo.com/proposal/images/testimoni-4.jpeg" alt="Screenshot testimoni pelanggan 4" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="testimonial-shot"><img src="https://ibesalusindo.com/proposal/images/testimoni-5.jpeg" alt="Screenshot testimoni pelanggan 5" loading="lazy" decoding="async" draggable="false"></figure>
+          </div>
+          <div class="testimonial-group" aria-hidden="true">
+          <figure class="testimonial-shot"><img src="https://ibesalusindo.com/proposal/images/testimoni-1.jpeg" alt="" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="testimonial-shot"><img src="https://ibesalusindo.com/proposal/images/testimoni-2.jpeg" alt="" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="testimonial-shot"><img src="https://ibesalusindo.com/proposal/images/testimoni-3.jpeg" alt="" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="testimonial-shot"><img src="https://ibesalusindo.com/proposal/images/testimoni-4.jpeg" alt="" loading="lazy" decoding="async" draggable="false"></figure>
+          <figure class="testimonial-shot"><img src="https://ibesalusindo.com/proposal/images/testimoni-5.jpeg" alt="" loading="lazy" decoding="async" draggable="false"></figure>
           </div>
         </div>
       </div>
@@ -625,7 +634,7 @@
           <div class="choice"><strong>Rp499.000 hari ini</strong><span>Proyek berikutnya dimulai dengan dokumen yang rapi, tagihan yang jelas, dan serah terima yang tertata.</span></div>
           <div class="choice"><strong>Menunda persiapan</strong><span>Risiko masalah dokumen tetap ada, dan penyelesaiannya dapat membutuhkan biaya serta waktu lebih besar.</span></div>
         </div>
-        <a class="section" href="#harga">AMBIL LEGAL KONTRAKTOR SAKTI SEKARANG ↗</a>
+        <a class="btn js-checkout" href="#harga">AMBIL LEGAL KONTRAKTOR SAKTI SEKARANG ↗</a>
         <p class="small-note">Akses instan. Sekali bayar. PDF, Word & Excel.</p>
       </div>
     </section>
@@ -658,7 +667,7 @@
   <div class="sticky-buy" id="stickyBuy">
     <div class="wrap sticky-inner">
       <div class="sticky-copy"><small>LEGAL KONTRAKTOR SAKTI</small><strong>Rp499.000</strong></div>
-      <a class="section" href="#harga">AMBIL SEKARANG ↗</a>
+      <a class="btn js-checkout" href="#harga">AMBIL SEKARANG ↗</a>
     </div>
   </div>
 
@@ -716,6 +725,24 @@
     window.addEventListener("scroll", updateSticky, { passive: true });
     window.addEventListener("resize", updateSticky);
     updateSticky();
+
+    // Testimoni: berhenti saat disentuh/ditahan, berjalan kembali saat jari dilepas.
+    // Gambar bukan tautan dan tidak memiliki aksi unduh.
+    const testimonialMarquee = document.getElementById("testimonialMarquee");
+    if (testimonialMarquee) {
+      testimonialMarquee.addEventListener("pointerdown", (event) => {
+        if (event.pointerType === "touch" || event.pointerType === "pen") {
+          testimonialMarquee.classList.add("is-touching");
+          if (testimonialMarquee.setPointerCapture) {
+            try { testimonialMarquee.setPointerCapture(event.pointerId); } catch (_) {}
+          }
+        }
+      });
+      const resumeTestimonials = () => testimonialMarquee.classList.remove("is-touching");
+      testimonialMarquee.addEventListener("pointerup", resumeTestimonials);
+      testimonialMarquee.addEventListener("pointercancel", resumeTestimonials);
+      testimonialMarquee.addEventListener("lostpointercapture", resumeTestimonials);
+    }
   </script>
 </body>
 </html>
