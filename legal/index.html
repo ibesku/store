@@ -229,6 +229,12 @@
     .price-now,.hero-price {
       text-shadow:0 0 24px rgba(255,215,105,.28),0 2px 0 rgba(105,70,15,.35);
     }
+    /* CTA tambahan: tombol menuju penawaran dan checkout */
+    .price-checkout{display:flex;width:100%;margin:8px 0 2px}
+    .mid-cta-link{margin:0 auto}
+    .closing-cta{min-width:min(100%,420px);margin:4px auto 0}
+    .sticky-price-link{display:inline-flex}
+
     .btn:focus-visible,.faq-q:focus-visible {
       outline:2px solid #fff0ad;outline-offset:4px;
     }
@@ -493,7 +499,7 @@
           </article>
         </div>
         <div class="mid-cta reveal">
-          <a class="mid-cta" href="#harga">YA, SAYA BUTUH LEGAL INI — AMBIL SEKARANG ↓</a>
+          <a class="btn mid-cta-link" href="#harga">YA, SAYA BUTUH LEGAL INI — AMBIL SEKARANG ↓</a>
           <p>Siapkan dokumen proyek Anda sebelum masalah datang.</p>
         </div>
       </div>
@@ -558,7 +564,7 @@
             <div class="price-label">Harga penawaran</div>
             <div class="price-now">Rp499.000</div>
             <p class="price-detail">Sekali bayar. Tidak ada biaya bulanan. Akses instan setelah pembayaran.</p>
-            <a class="price-side" href="#harga">AMBIL LEGAL KONTRAKTOR SAKTI ↗</a>
+            <a class="btn price-checkout js-checkout" href="#harga">AMBIL LEGAL KONTRAKTOR SAKTI ↗</a>
             <div class="notice">File tersedia dalam format PDF, Word, dan Excel sesuai jenis dokumennya. Detail konsultasi gratis, durasi, dan batas layanan perlu dikonfirmasi oleh penyedia sebelum dipublikasikan.</div>
           </div>
         </div>
@@ -634,7 +640,7 @@
           <div class="choice"><strong>Rp499.000 hari ini</strong><span>Proyek berikutnya dimulai dengan dokumen yang rapi, tagihan yang jelas, dan serah terima yang tertata.</span></div>
           <div class="choice"><strong>Menunda persiapan</strong><span>Risiko masalah dokumen tetap ada, dan penyelesaiannya dapat membutuhkan biaya serta waktu lebih besar.</span></div>
         </div>
-        <a class="choice" href="#harga">AMBIL LEGAL KONTRAKTOR SAKTI SEKARANG ↗</a>
+        <a class="btn closing-cta" href="#harga">AMBIL LEGAL KONTRAKTOR SAKTI SEKARANG ↗</a>
         <p class="small-note">Akses instan. Sekali bayar. PDF, Word & Excel.</p>
       </div>
     </section>
@@ -667,7 +673,7 @@
   <div class="sticky-buy" id="stickyBuy">
     <div class="wrap sticky-inner">
       <div class="sticky-copy"><small>LEGAL KONTRAKTOR SAKTI</small><strong>Rp499.000</strong></div>
-      <a class="btn js-checkout" href="#harga">AMBIL SEKARANG ↗</a>
+      <a class="btn sticky-price-link" href="#harga">AMBIL SEKARANG ↗</a>
     </div>
   </div>
 
