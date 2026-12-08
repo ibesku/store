@@ -858,6 +858,42 @@
   text-decoration: underline;
 }
 
+/* DESKTOP */
+.price-promo-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+}
+
+.price-orange {
+  flex: 1;
+  text-align: center;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .price-promo-wrapper {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .price-orange {
+    width: 100%;
+    flex: 0 0 100%;
+    box-sizing: border-box;
+  }
+
+  .price-orange a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    text-align: center;
+  }
+}
+
 
   </style>
 </head>
