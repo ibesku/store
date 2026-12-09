@@ -173,6 +173,19 @@
                     <p class="text-[11px] text-slate-500 mt-1">Jika diunggah, background hitam pada file logo otomatis dihilangkan dan dipasang ke atas & bawah.</p>
                 </div>
 
+                <!-- Upload QR Code Rute Seminar (Opsional) -->
+                <div>
+                    <label class="block text-sm font-semibold text-slate-700 mb-1.5">QR Code Rute Seminar</label>
+                    <label for="inputQrFile" class="flex items-center justify-center gap-2 w-full px-4 py-2 rounded-xl border border-dashed border-slate-300 bg-slate-50 hover:bg-slate-100 text-[#041e42] text-xs font-semibold cursor-pointer transition">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-[#041e42]" viewBox="0 0 20 20" fill="currentColor">
+                            <path fill-rule="evenodd" d="M3 4a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1V4zm2 2V5h1v1H5zM3 13a1 1 0 011-1h3a1 1 0 011 1v3a1 1 0 01-1 1H4a1 1 0 01-1-1v-3zm2 2v-1h1v1H5zM13 3a1 1 0 00-1 1v3a1 1 0 001 1h3a1 1 0 001-1V4a1 1 0 00-1-1h-3zm1 2v1h1V5h-1z" clip-rule="evenodd" />
+                            <path d="M11 4a1 1 0 10-2 0v1a1 1 0 002 0V4zM10 7a1 1 0 011 1v1h2a1 1 0 110 2h-3a1 1 0 01-1-1V8a1 1 0 011-1zM16 9a1 1 0 100 2 1 1 0 000-2zM9 13a1 1 0 011-1h1a1 1 0 110 2v2a1 1 0 11-2 0v-3zM7 11a1 1 0 100-2H4a1 1 0 100 2h3zM17 13a1 1 0 01-1 1h-2a1 1 0 110-2h2a1 1 0 011 1zM16 17a1 1 0 100-2h-3a1 1 0 100 2h3z" />
+                        </svg>
+                        <span id="qrUploadLabel">Ganti Gambar QR Code (Sudah Terpasang Default)</span>
+                    </label>
+                    <input type="file" id="inputQrFile" accept="image/*" class="hidden">
+                </div>
+
                 <!-- Info Default -->
                 <div class="bg-blue-50/70 border border-blue-100 rounded-xl p-3.5 text-xs text-slate-600 space-y-1">
                     <p class="font-semibold text-[#041e42]">Informasi Tetap (Default):</p>
@@ -359,39 +372,48 @@
                             <div class="absolute top-0 left-3 z-20 bg-[#08306b] text-white font-bold text-[14.5px] px-4 py-1 rounded-md shadow-sm transform -skew-x-12">
                                 <span class="inline-block transform skew-x-12">Detail Acara</span>
                             </div>
-                            <div class="w-full bg-white/85 border border-slate-300 rounded-xl p-4 pt-6 space-y-2.5 text-[14.5px]">
-                                <!-- Tanggal -->
-                                <div class="flex items-center gap-3">
-                                    <svg class="w-5 h-5 text-[#041e42] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                                        <line x1="16" y1="2" x2="16" y2="6"></line>
-                                        <line x1="8" y1="2" x2="8" y2="6"></line>
-                                        <line x1="3" y1="10" x2="21" y2="10"></line>
-                                        <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" stroke-linecap="round"></path>
-                                    </svg>
-                                    <span class="text-slate-900">Sabtu, <strong class="font-extrabold">19 Desember 2026</strong></span>
-                                </div>
-                                <!-- Waktu -->
-                                <div class="flex items-center gap-3">
-                                    <svg class="w-5 h-5 text-[#041e42] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                                        <circle cx="12" cy="12" r="9"></circle>
-                                        <polyline points="12 7 12 12 15 14"></polyline>
-                                    </svg>
-                                    <span class="text-slate-900 font-medium">Pukul 10.00 WIB</span>
-                                </div>
-                                <!-- Lokasi -->
-                                <div class="flex items-start gap-3">
-                                    <svg class="w-5 h-5 text-[#041e42] shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
-                                    </svg>
-                                    <div class="leading-snug">
-                                        <p class="font-extrabold text-slate-950 text-[15px]">Kantor Pusat Alusindo</p>
-                                        <p class="text-[12.5px] text-slate-700 mt-0.5">
-                                            Jl. Green Lake City Boulevard Ruko Crown Blk. L No.31,<br>
-                                            RT.001/RW.010, Petir, Kec. Cipondoh,<br>
-                                            Kota Tangerang, Banten 15147
-                                        </p>
+                            <div class="w-full bg-white/85 border border-slate-300 rounded-xl p-4 pt-6 flex items-center justify-between gap-3 text-[14px]">
+                                <!-- Kolom Informasi Tanggal, Waktu & Alamat -->
+                                <div class="space-y-2 flex-1 min-w-0">
+                                    <!-- Tanggal -->
+                                    <div class="flex items-center gap-2.5">
+                                        <svg class="w-4 h-4 text-[#041e42] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                                            <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01" stroke-linecap="round"></path>
+                                        </svg>
+                                        <span class="text-slate-900">Sabtu, <strong class="font-extrabold">19 Desember 2026</strong></span>
                                     </div>
+                                    <!-- Waktu -->
+                                    <div class="flex items-center gap-2.5">
+                                        <svg class="w-4 h-4 text-[#041e42] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                            <circle cx="12" cy="12" r="9"></circle>
+                                            <polyline points="12 7 12 12 15 14"></polyline>
+                                        </svg>
+                                        <span class="text-slate-900 font-medium">Pukul 10.00 WIB</span>
+                                    </div>
+                                    <!-- Lokasi -->
+                                    <div class="flex items-start gap-2.5">
+                                        <svg class="w-4 h-4 text-[#041e42] shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 24 24">
+                                            <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 010-5 2.5 2.5 0 010 5z"/>
+                                        </svg>
+                                        <div class="leading-snug">
+                                            <p class="font-extrabold text-slate-950 text-[14.5px]">Kantor Pusat Alusindo</p>
+                                            <p class="text-[11.5px] text-slate-700 mt-0.5">
+                                                Jl. Green Lake City Boulevard Ruko Crown Blk. L No.31, RT.001/RW.010, Petir, Kec. Cipondoh, Kota Tangerang, Banten 15147
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Kolom QR Code Rute Seminar di Samping Alamat -->
+                                <div id="qrRouteContainer" class="shrink-0 flex flex-col items-center justify-center bg-white border border-slate-200 rounded-lg p-1.5 shadow-xs">
+                                    <img id="qrRouteImage" class="w-[82px] h-[82px] object-contain" alt="QR Code Rute Seminar">
+                                    <span class="text-[7.5px] font-black text-[#041e42] tracking-tight mt-1 text-center leading-none uppercase">
+                                        SCAN RUTE SEMINAR
+                                    </span>
                                 </div>
                             </div>
                         </div>
@@ -625,6 +647,84 @@
 
         // Jalankan render logo saat halaman dimuat
         renderBuiltInLogo();
+
+        // Render QR Code Rute Seminar Presisi dari Gambar Referensi Anda (33x33 Modul)
+        function renderBuiltInQrCode() {
+            const qrMatrix = [
+                "111111101100011001101110001111111",
+                "100000101111011000110111101000001",
+                "101110100000101100100101101011101",
+                "101110101100011111011001001011101",
+                "101110100110001100110101101011101",
+                "100000100011100110010000101000001",
+                "111111101010101010101010101111111",
+                "000000000000011110100110000000000",
+                "101110110110100001101011101001010",
+                "000100011010001000010101011011010",
+                "110101111100111111111111101110011",
+                "001111010000001101010010100101101",
+                "011110110111001011100111111111010",
+                "011110001011100000100010001111111",
+                "100011111100000000000101011100000",
+                "110011000001000110011001100101010",
+                "010110110101001001000100111101101",
+                "101001000010110101100010010111111",
+                "111111110111101011101001111110000",
+                "000100011001100101111110111010110",
+                "111011100110011110100100101110100",
+                "110100011110010010110100011001101",
+                "011001110011110010101110001001000",
+                "000101001010110000100100001101001",
+                "000111111111100110111010111110111",
+                "000000001010010110001010100011010",
+                "111111101101011101001111101010000",
+                "100000100011001000111000100011110",
+                "101110100111100100111100111111010",
+                "101110100000011001100010001010001",
+                "101110100111111111110100100111111",
+                "100000100100010000100111111010001",
+                "111111101100010111111110110001101"
+            ];
+
+            const size = qrMatrix.length;
+            const scale = 10;
+            const quietZone = 20;
+            const canvas = document.createElement('canvas');
+            canvas.width = size * scale + quietZone * 2;
+            canvas.height = size * scale + quietZone * 2;
+            const ctx = canvas.getContext('2d');
+
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#000000';
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    if (qrMatrix[r][c] === '1') {
+                        ctx.fillRect(quietZone + c * scale, quietZone + r * scale, scale, scale);
+                    }
+                }
+            }
+
+            document.getElementById('qrRouteImage').src = canvas.toDataURL('image/png');
+        }
+
+        renderBuiltInQrCode();
+
+        // Proses Unggah QR Code Kustom (jika ingin diganti)
+        const inputQrFile = document.getElementById('inputQrFile');
+        inputQrFile.addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (event) {
+                document.getElementById('qrRouteImage').src = event.target.result;
+                document.getElementById('qrUploadLabel').textContent = `QR Terpasang: ${file.name}`;
+                showToast('QR Code Rute Seminar berhasil diperbarui!', 'success');
+            };
+            reader.readAsDataURL(file);
+        });
 
         // Proses Unggah Logo: Otomatis menghapus latar belakang hitam & memotong bagian monogram emas
         const inputLogoFile = document.getElementById('inputLogoFile');
